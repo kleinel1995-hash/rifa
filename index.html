@@ -8,16 +8,27 @@
 <title>Beltresolution | Rifas</title>
 
 <style>
-:root{--gold:#ffd21f;--gold2:#ff9d00;--bg:#050505;--panel:#101010;--line:#8b650e;--muted:#c6bda7}
+:root{
+ --gold:#ffd21f;
+ --gold2:#ff9d00;
+ --bg:#050505;
+ --panel:#101010;
+ --line:#8b650e;
+ --muted:#c6bda7
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#392600,#080705 48%,#030303);color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% -10%,#392600,#080705 48%,#030303);
+ color:#fff;
+ font-family:Arial,Helvetica,sans-serif
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-
 .app{max-width:760px;margin:auto;min-height:100vh;overflow:hidden}
 
-/* ENCABEZADO: LOGO A LA IZQUIERDA Y MENÚ A LA DERECHA */
+/* ENCABEZADO */
 .header{
  height:112px;
  position:sticky;
@@ -32,7 +43,6 @@ button{cursor:pointer}
  border-bottom:2px solid #9b6d09;
  box-shadow:0 5px 22px #000;
 }
-
 .logo{
  min-width:0;
  font-size:clamp(23px,6vw,42px);
@@ -42,45 +52,25 @@ button{cursor:pointer}
  white-space:nowrap;
  text-shadow:0 0 9px #ffd21f99;
 }
-
 .logoMark{color:#fff;font-size:1.2em;text-shadow:0 0 8px #ffc400}
 .logo span{color:var(--gold)}
-
 .menuBtn{
- width:68px;
- height:68px;
- flex:none;
- margin-left:auto;
+ width:68px;height:68px;flex:none;margin-left:auto;
  border:2px solid var(--gold);
- border-radius:17px;
- background:#050505;
- color:#fff;
- font-size:34px;
- box-shadow:0 0 13px #ffc40088;
+ border-radius:17px;background:#050505;color:#fff;
+ font-size:34px;box-shadow:0 0 13px #ffc40088;
 }
-
 .menu{
- display:none;
- position:absolute;
- right:12px;
- top:96px;
- width:230px;
- padding:8px;
- border:1px solid var(--gold);
- border-radius:14px;
- background:#111;
- box-shadow:0 0 20px #ffbf0066;
+ display:none;position:absolute;right:12px;top:96px;
+ width:230px;padding:8px;
+ border:1px solid var(--gold);border-radius:14px;
+ background:#111;box-shadow:0 0 20px #ffbf0066;
 }
 .menu.open{display:block}
 .menu button{
- width:100%;
- padding:14px;
- text-align:left;
- border:0;
- border-radius:9px;
- color:#fff;
- background:transparent;
- font-weight:bold;
+ width:100%;padding:14px;text-align:left;
+ border:0;border-radius:9px;color:#fff;
+ background:transparent;font-weight:bold;
 }
 .menu button:hover{background:#302300}
 
@@ -88,47 +78,41 @@ main{padding:20px 18px 45px}
 .view{display:none}
 .view.active{display:block}
 
+/* PROMOCIÓN */
 .promo{
  height:clamp(245px,58vw,390px);
- position:relative;
- overflow:hidden;
- border:2px solid #bd8810;
- border-radius:25px;
- background:#000;
- box-shadow:0 0 17px #ffc21f88;
+ position:relative;overflow:hidden;
+ border:2px solid #bd8810;border-radius:25px;
+ background:#000;box-shadow:0 0 17px #ffc21f88;
 }
-.promo img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.promo img{
+ width:100%;height:100%;object-fit:contain;
+ display:block;cursor:zoom-in
+}
 .promoActions{
- position:absolute;
- left:12px;
- right:12px;
- bottom:12px;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
+ position:absolute;left:12px;right:12px;bottom:12px;
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
 }
 .promoActions button{
- min-height:55px;
- padding:8px 6px;
- border:2px solid #ffd94d;
- border-radius:30px;
- color:white;
- background:linear-gradient(#242018,#030303 55%,#201600);
+ min-height:55px;padding:8px 6px;
+ border:2px solid #ffd94d;border-radius:30px;
+ color:white;background:linear-gradient(#242018,#030303 55%,#201600);
  box-shadow:0 0 12px #ffc21f99,inset 0 0 8px #ffcb3d55;
- font-weight:1000;
- font-size:clamp(12px,3.2vw,17px);
+ font-weight:1000;font-size:clamp(12px,3.2vw,17px);
  text-shadow:0 1px 3px #000;
 }
 .promoActions button span{color:var(--gold);font-size:20px;margin-right:5px}
 
-.sectionTitle{margin:30px 4px 16px;font-size:27px;font-weight:1000;text-shadow:0 0 12px #ffc21f55}
+.sectionTitle{
+ margin:30px 4px 16px;font-size:27px;
+ font-weight:1000;text-shadow:0 0 12px #ffc21f55
+}
 .sectionTitle span{color:var(--gold)}
 
+/* TARJETAS DE RIFAS */
 .card{
- overflow:hidden;
- margin-bottom:25px;
- border:1px solid #a87913;
- border-radius:22px;
+ overflow:hidden;margin-bottom:25px;
+ border:1px solid #a87913;border-radius:22px;
  background:linear-gradient(145deg,#17130a,#050505 65%);
  box-shadow:0 0 14px #ffbd1d55;
 }
@@ -136,67 +120,40 @@ main{padding:20px 18px 45px}
 .photo img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0005);pointer-events:none}
 .tag{
- position:absolute;
- left:17px;
- bottom:15px;
- padding:8px 13px;
- border-radius:25px;
- color:#160f00;
+ position:absolute;left:17px;bottom:15px;padding:8px 13px;
+ border-radius:25px;color:#160f00;
  background:linear-gradient(#ffe879,#eaa400);
- font-size:12px;
- font-weight:1000;
+ font-size:12px;font-weight:1000;
 }
-
 .luckyBox{
- padding:12px 14px 14px;
- border-bottom:1px solid #795913;
+ padding:12px 14px 14px;border-bottom:1px solid #795913;
  background:radial-gradient(ellipse at 50% 0,#7c520044,transparent 70%),#080808;
 }
 .luckyTitle{text-align:center;font-size:clamp(12px,3.3vw,16px);font-weight:1000}
 .luckyPrize{text-align:center;color:var(--gold);font-size:38px;font-weight:1000;text-shadow:0 0 14px #ffb700;margin:4px}
 .luckyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .luckyNumber{
- min-height:41px;
- display:grid;
- place-items:center;
- border:1px solid #72531a;
- border-radius:9px;
- background:#151109;
- color:#ffe18a;
- font-weight:1000;
- font-size:11px;
+ min-height:41px;display:grid;place-items:center;
+ border:1px solid #72531a;border-radius:9px;
+ background:#151109;color:#ffe18a;font-weight:1000;font-size:11px;
 }
-
 .body{padding:0 19px 22px}
 .body h2{font-size:27px;margin:15px 0 5px}
 .price{margin:18px 0;color:var(--gold);font-size:31px;font-weight:1000;text-shadow:0 0 12px #ffbd1d66}
 .price small{font-size:13px;color:#b9ae94;font-weight:500}
-
 .progressTop{display:flex;justify-content:flex-end;margin:0 0 7px;color:#d6c9a9;font-size:13px}
 .progress{height:10px;border-radius:30px;background:#302819;overflow:hidden}
 .progress div{height:100%;background:linear-gradient(90deg,#ff9d00,#fff078);box-shadow:0 0 12px #ffc400}
-
 .drawDate{
- margin-top:17px;
- padding:14px;
- display:flex;
- align-items:center;
- gap:13px;
- border:1px solid #a98225;
- border-radius:15px;
+ margin-top:17px;padding:14px;display:flex;align-items:center;gap:13px;
+ border:1px solid #a98225;border-radius:15px;
  background:linear-gradient(110deg,#241900,#0b0b0b);
  box-shadow:0 0 12px #ffbd1d30;
 }
 .dateIcon{
- width:48px;
- height:48px;
- flex:none;
- display:grid;
- place-items:center;
- border:1px solid #ffe27b;
- border-radius:13px;
- color:#170f00;
- background:linear-gradient(145deg,#fff17a,#e9a500);
+ width:48px;height:48px;flex:none;display:grid;place-items:center;
+ border:1px solid #ffe27b;border-radius:13px;
+ color:#170f00;background:linear-gradient(145deg,#fff17a,#e9a500);
  font-size:25px;
 }
 .dateLabel{display:block;margin-bottom:5px;color:#c9b98e;font-size:10px;font-weight:1000;letter-spacing:2px}
@@ -204,271 +161,158 @@ main{padding:20px 18px 45px}
 .dateNote{margin-top:6px;color:#c5bda9;font-size:11px;line-height:1.45}
 
 .primary,.secondary{
- width:100%;
- min-height:57px;
- margin-top:19px;
- padding:14px;
- border-radius:16px;
- font-weight:1000;
- font-size:16px;
+ width:100%;min-height:57px;margin-top:19px;padding:14px;
+ border-radius:16px;font-weight:1000;font-size:16px;
 }
 .primary{
- border:1px solid #fff18a;
- color:#160e00;
+ border:1px solid #fff18a;color:#160e00;
  background:linear-gradient(180deg,#fff17a,#ffd21f 48%,#e89a00);
  box-shadow:0 0 12px #ffd21f88,0 5px 0 #8e5700;
 }
 .primary:disabled{opacity:.4;cursor:not-allowed}
 .secondary{border:1px solid var(--gold);color:var(--gold);background:#101010}
-
 .panel{
- margin-top:15px;
- padding:19px;
- border:1px solid #98701b;
- border-radius:19px;
- background:linear-gradient(145deg,#17130a,#080808);
+ margin-top:15px;padding:19px;border:1px solid #98701b;
+ border-radius:19px;background:linear-gradient(145deg,#17130a,#080808);
  box-shadow:0 0 12px #ffbd1d33;
 }
 .panel h3{margin:0 0 12px;color:#ffe28a}
 
+/* CHECKOUT */
 .checkoutHead{
- position:sticky;
- top:112px;
- z-index:20;
- display:grid;
- grid-template-columns:45px 1fr 45px;
- align-items:center;
- min-height:67px;
- background:#080808ed;
- border-bottom:1px solid #8b620c;
+ position:sticky;top:112px;z-index:20;
+ display:grid;grid-template-columns:45px 1fr 45px;
+ align-items:center;min-height:67px;
+ background:#080808ed;border-bottom:1px solid #8b620c;
 }
 .checkoutHead strong{text-align:center;font-size:18px}
 .iconBtn{
- width:40px;
- height:40px;
- border:1px solid var(--gold);
- border-radius:12px;
- color:var(--gold);
- background:#111;
- font-size:25px;
+ width:40px;height:40px;border:1px solid var(--gold);
+ border-radius:12px;color:var(--gold);background:#111;font-size:25px;
 }
-
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}
 .tabs button{
- min-height:48px;
- border:1px solid #80600e;
- border-radius:12px;
- color:#eee;
- background:#171717;
- font-weight:1000;
+ min-height:48px;border:1px solid #80600e;border-radius:12px;
+ color:#eee;background:#171717;font-weight:1000;
 }
 .tabs button.active{color:#130d00;background:linear-gradient(#fff17a,#ffc000)}
-
 .packs{display:grid;gap:10px}
 .pack{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:12px;
- border:1px solid #9a711b;
- border-radius:14px;
- color:white;
- background:#151109;
- text-align:left;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:12px;border:1px solid #9a711b;border-radius:14px;
+ color:white;background:#151109;text-align:left;
 }
 .pack.selected{border:2px solid var(--gold);box-shadow:0 0 12px #ffbd1d77}
 .pack b{color:var(--gold);font-size:18px}
-
 .qty{display:flex;align-items:center;justify-content:center;gap:20px}
 .qty button{
- width:42px;
- height:42px;
- border:1px solid var(--gold);
- border-radius:10px;
- background:#eeb500;
- font-size:25px;
+ width:42px;height:42px;border:1px solid var(--gold);
+ border-radius:10px;background:#eeb500;font-size:25px;
 }
 .qty strong{font-size:28px;color:var(--gold)}
-
 .total{
- text-align:center;
- margin-top:17px;
- padding:15px;
- border:1px solid var(--gold);
- border-radius:14px;
- background:#1a1305;
+ text-align:center;margin-top:17px;padding:15px;
+ border:1px solid var(--gold);border-radius:14px;background:#1a1305;
 }
 .total small{display:block;color:#f5dda0;letter-spacing:2px}
 .total strong{display:block;margin-top:5px;color:var(--gold);font-size:30px}
-
 label{display:block;margin:13px 0 7px;color:#e5d6b2;font-size:13px;font-weight:bold}
 input,select{
- width:100%;
- padding:13px;
- border:1px solid #765716;
- border-radius:10px;
- color:white;
- background:#090909;
+ width:100%;padding:13px;border:1px solid #765716;
+ border-radius:10px;color:white;background:#090909;
 }
 input:focus,select:focus{outline:2px solid #ffd21f}
-
 .bankGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .bankBtn{
- min-height:55px;
- border:1px solid #765716;
- border-radius:12px;
- color:white;
- background:#111;
- font-weight:bold;
+ min-height:55px;border:1px solid #765716;border-radius:12px;
+ color:white;background:#111;font-weight:bold;
 }
 .bankBtn.active{border-color:var(--gold);box-shadow:0 0 10px #ffc21f77}
-
 .fileHint,.muted{color:var(--muted);font-size:12px;line-height:1.5}
 .verifyResult{
- margin-top:15px;
- padding:14px;
- border:1px solid #8b681d;
- border-radius:12px;
- background:#111;
- line-height:1.7;
- overflow-wrap:anywhere;
+ margin-top:15px;padding:14px;border:1px solid #8b681d;
+ border-radius:12px;background:#111;line-height:1.7;overflow-wrap:anywhere;
 }
 
+/* GANADORES: MÁS ESPACIO EN LA PARTE INFERIOR */
 .winners{
  margin:36px -18px 0;
- padding:17px 0 25px;
+ padding:17px 0 90px;
  overflow:hidden;
  background:linear-gradient(180deg,#090909,#020202);
 }
 .winnerBanner{
- height:82px;
- display:grid;
- place-items:center;
- margin:0 0 12px;
- color:#ffd21f;
+ height:82px;display:grid;place-items:center;
+ margin:0 0 12px;color:#ffd21f;
  font-size:clamp(29px,7vw,48px);
- font-weight:1000;
- font-style:italic;
+ font-weight:1000;font-style:italic;
  text-shadow:0 0 10px #ffbd1d,3px 3px #704000;
  letter-spacing:2px;
  background:linear-gradient(90deg,#090909,#332000,#090909);
- border-top:1px solid #b58414;
- border-bottom:1px solid #b58414;
+ border-top:1px solid #b58414;border-bottom:1px solid #b58414;
 }
 .winnerTrack{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:0;
- min-height:250px;
- padding:0 5px;
+ display:flex;align-items:center;justify-content:center;gap:0;
+ min-height:250px;padding:0 5px;
 }
 .winnerCard{
- width:24%;
- height:190px;
- flex:none;
- margin:0 -5px;
- overflow:hidden;
- border:2px solid #b58a23;
- border-radius:15px;
- box-shadow:0 0 12px #ffca3155;
- filter:grayscale(1);
- transform:scale(.88);
- background:#000;
- cursor:zoom-in;
+ width:24%;height:190px;flex:none;margin:0 -5px;
+ overflow:hidden;border:2px solid #b58a23;border-radius:15px;
+ box-shadow:0 0 12px #ffca3155;filter:grayscale(1);
+ transform:scale(.88);background:#000;cursor:zoom-in;
 }
 .winnerCard img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .winnerCard.center{
- z-index:2;
- width:39%;
- height:245px;
- filter:none;
- border:3px solid var(--gold);
- border-radius:20px;
- transform:scale(1);
- box-shadow:0 0 20px #ffc21f99;
+ z-index:2;width:39%;height:245px;filter:none;
+ border:3px solid var(--gold);border-radius:20px;
+ transform:scale(1);box-shadow:0 0 20px #ffc21f99;
 }
 .winnerNav{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-top:-150px;
- position:relative;
- z-index:4;
- padding:0 5px;
- pointer-events:none;
+ display:flex;justify-content:space-between;align-items:center;
+ margin-top:-150px;position:relative;z-index:4;
+ padding:0 5px;pointer-events:none;
 }
 .winnerNav button{
- width:39px;
- height:39px;
- border:2px solid var(--gold);
- border-radius:50%;
- color:white;
- background:#050505e8;
- font-size:23px;
- box-shadow:0 0 12px #ffc21f;
- pointer-events:auto;
+ width:39px;height:39px;border:2px solid var(--gold);
+ border-radius:50%;color:white;background:#050505e8;
+ font-size:23px;box-shadow:0 0 12px #ffc21f;pointer-events:auto;
 }
-.winnerCaption{text-align:center;color:var(--gold);font-weight:900;margin-top:14px}
+.winnerCaption{
+ text-align:center;color:var(--gold);font-weight:900;
+ margin-top:14px;margin-bottom:45px;
+}
 
+/* WHATSAPP */
 .whatsapp{
- position:fixed;
- right:16px;
- bottom:18px;
- z-index:80;
- width:56px;
- height:56px;
- display:grid;
- place-items:center;
- border:2px solid white;
- border-radius:50%;
- background:#25d366;
- color:white;
- font-size:27px;
- text-decoration:none;
- box-shadow:0 0 17px #25d366;
+ position:fixed;right:16px;bottom:18px;z-index:80;
+ width:56px;height:56px;display:grid;place-items:center;
+ border:2px solid white;border-radius:50%;
+ background:#25d366;color:white;font-size:27px;
+ text-decoration:none;box-shadow:0 0 17px #25d366;
 }
 .hidden{display:none!important}
 
 /* VISOR DE FOTOGRAFÍAS */
 .photoViewer{
- display:none;
- position:fixed;
- inset:0;
- z-index:99999;
+ display:none;position:fixed;inset:0;z-index:99999;
  background:rgba(0,0,0,.96);
- align-items:center;
- justify-content:center;
- padding:18px;
+ align-items:center;justify-content:center;padding:18px;
 }
 .photoViewer.active{display:flex}
 .photoViewer img{
- display:block;
- max-width:96vw;
- max-height:88vh;
- width:auto;
- height:auto;
- object-fit:contain;
- border:3px solid var(--gold);
- border-radius:15px;
- box-shadow:0 0 30px #ffc21f99;
- cursor:default;
+ display:block;max-width:96vw;max-height:88vh;
+ width:auto;height:auto;object-fit:contain;
+ border:3px solid var(--gold);border-radius:15px;
+ box-shadow:0 0 30px #ffc21f99;cursor:default;
 }
 .closeViewer{
- position:absolute;
- top:14px;
- right:16px;
- width:48px;
- height:48px;
- border:2px solid var(--gold);
- border-radius:50%;
- background:#080808;
- color:var(--gold);
- font-size:30px;
- font-weight:bold;
- z-index:2;
+ position:absolute;top:14px;right:16px;
+ width:48px;height:48px;border:2px solid var(--gold);
+ border-radius:50%;background:#080808;color:var(--gold);
+ font-size:30px;font-weight:bold;z-index:2;
 }
 
+/* MÓVIL */
 @media(max-width:430px){
  main{padding:15px 12px 35px}
  .header{height:100px;padding:10px}
@@ -489,175 +333,148 @@ input:focus,select:focus{outline:2px solid #ffd21f}
 <div class="app">
 
 <header class="header">
+ <div class="logo">
+  <span class="logoMark">♛</span> Belt<span>resolution</span>
+ </div>
 
-  <!-- LOGOTIPO A LA IZQUIERDA -->
-  <div class="logo">
-    <span class="logoMark">♛</span> Belt<span>resolution</span>
-  </div>
+ <button class="menuBtn" onclick="toggleMenu()" aria-label="Menú">☰</button>
 
-  <!-- MENÚ A LA DERECHA -->
-  <button class="menuBtn" onclick="toggleMenu()" aria-label="Menú">☰</button>
-
-  <div class="menu" id="menu">
-    <button onclick="goHome()">⌂ Inicio</button>
-    <button onclick="scrollCatalog()">🎟 Rifas activas</button>
-    <button onclick="openVerify()">✓ Verificar boleto</button>
-    <button onclick="showWinners()">🏆 Ganadores</button>
-  </div>
-
+ <div class="menu" id="menu">
+  <button onclick="goHome()">⌂ Inicio</button>
+  <button onclick="scrollCatalog()">🎟 Rifas activas</button>
+  <button onclick="openVerify()">✓ Verificar boleto</button>
+  <button onclick="showWinners()">🏆 Ganadores</button>
+ </div>
 </header>
 
 <main>
-
 <section id="homeView" class="view active">
 
-  <div class="promo">
-    <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=1200&q=85" alt="Premios y vehículos">
-
-    <div class="promoActions">
-      <button onclick="showHowTo()"><span>♟</span> CÓMO<br> PARTICIPAR　›</button>
-      <button onclick="openVerify()"><span>▣</span> VERIFICAR<br> BOLETO　›</button>
-    </div>
+ <div class="promo">
+  <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=1200&q=85" alt="Premios y vehículos">
+  <div class="promoActions">
+   <button onclick="showHowTo()"><span>♟</span> CÓMO<br> PARTICIPAR　›</button>
+   <button onclick="openVerify()"><span>▣</span> VERIFICAR<br> BOLETO　›</button>
   </div>
+ </div>
 
-  <div class="sectionTitle" id="catalog">Rifas <span>activas</span></div>
-  <div id="raffleList"></div>
+ <div class="sectionTitle" id="catalog">Rifas <span>activas</span></div>
+ <div id="raffleList"></div>
 
-  <section class="winners" id="winners">
-    <div class="winnerBanner">🏆 GANADORES 🏆</div>
-    <div class="winnerTrack" id="winnerTrack"></div>
-
-    <div class="winnerNav">
-      <button onclick="changeWinner(-1)" aria-label="Anterior">‹</button>
-      <button onclick="changeWinner(1)" aria-label="Siguiente">›</button>
-    </div>
-
-    <div class="winnerCaption" id="winnerCaption">GANADOR DESTACADO</div>
-  </section>
+ <section class="winners" id="winners">
+  <div class="winnerBanner">🏆 GANADORES 🏆</div>
+  <div class="winnerTrack" id="winnerTrack"></div>
+  <div class="winnerNav">
+   <button onclick="changeWinner(-1)" aria-label="Anterior">‹</button>
+   <button onclick="changeWinner(1)" aria-label="Siguiente">›</button>
+  </div>
+  <div class="winnerCaption" id="winnerCaption">GANADOR DESTACADO</div>
+ </section>
 
 </section>
 
 <section id="checkoutView" class="view">
+ <div class="checkoutHead">
+  <button class="iconBtn" onclick="closeCheckout()">‹</button>
+  <strong id="checkoutTitle">Participar</strong>
+  <button class="iconBtn" onclick="closeCheckout()">×</button>
+ </div>
 
-  <div class="checkoutHead">
-    <button class="iconBtn" onclick="closeCheckout()">‹</button>
-    <strong id="checkoutTitle">Participar</strong>
-    <button class="iconBtn" onclick="closeCheckout()">×</button>
+ <div class="panel">
+  <h3>🎟 CÓMO QUIERES PARTICIPAR</h3>
+  <div class="tabs">
+   <button id="packagesTab" class="active" onclick="setMode('packages')">PAQUETES</button>
+   <button id="freeTab" onclick="setMode('free')">CANTIDAD LIBRE</button>
   </div>
 
-  <div class="panel">
-    <h3>🎟 CÓMO QUIERES PARTICIPAR</h3>
-
-    <div class="tabs">
-      <button id="packagesTab" class="active" onclick="setMode('packages')">PAQUETES</button>
-      <button id="freeTab" onclick="setMode('free')">CANTIDAD LIBRE</button>
-    </div>
-
-    <div id="packages" class="packs">
-      <button class="pack selected" data-count="2" onclick="choosePack(this)"><span>2 BOLETOS</span><b>RD$ 200.00</b></button>
-      <button class="pack" data-count="5" onclick="choosePack(this)"><span>5 BOLETOS</span><b>RD$ 500.00</b></button>
-      <button class="pack" data-count="10" onclick="choosePack(this)"><span>10 BOLETOS</span><b>RD$ 1,000.00</b></button>
-      <button class="pack" data-count="20" onclick="choosePack(this)"><span>20 BOLETOS</span><b>RD$ 1,800.00</b></button>
-      <button class="pack" data-count="50" onclick="choosePack(this)"><span>50 BOLETOS</span><b>RD$ 3,500.00</b></button>
-    </div>
-
-    <div id="free" class="hidden">
-      <div class="qty">
-        <button onclick="changeQty(-1)">−</button>
-        <strong id="qty">2</strong>
-        <button onclick="changeQty(1)">+</button>
-      </div>
-      <p class="fileHint">Mínimo 2 boletos. Selección aleatoria.</p>
-    </div>
-
-    <div class="total">
-      <small>TOTAL A PAGAR</small>
-      <strong id="total">RD$ 200.00</strong>
-    </div>
+  <div id="packages" class="packs">
+   <button class="pack selected" data-count="2" onclick="choosePack(this)"><span>2 BOLETOS</span><b>RD$ 200.00</b></button>
+   <button class="pack" data-count="5" onclick="choosePack(this)"><span>5 BOLETOS</span><b>RD$ 500.00</b></button>
+   <button class="pack" data-count="10" onclick="choosePack(this)"><span>10 BOLETOS</span><b>RD$ 1,000.00</b></button>
+   <button class="pack" data-count="20" onclick="choosePack(this)"><span>20 BOLETOS</span><b>RD$ 1,800.00</b></button>
+   <button class="pack" data-count="50" onclick="choosePack(this)"><span>50 BOLETOS</span><b>RD$ 3,500.00</b></button>
   </div>
 
-  <div class="panel">
-    <h3>Datos del participante</h3>
-
-    <label for="buyerName">Nombre completo *</label>
-    <input id="buyerName" autocomplete="name" placeholder="Tu nombre completo">
-
-    <label for="buyerPhone">Teléfono WhatsApp *</label>
-    <input id="buyerPhone" type="tel" autocomplete="tel" placeholder="8090000000">
-
-    <label for="buyerEmail">Correo electrónico</label>
-    <input id="buyerEmail" type="email" autocomplete="email" placeholder="correo@ejemplo.com">
+  <div id="free" class="hidden">
+   <div class="qty">
+    <button onclick="changeQty(-1)">−</button>
+    <strong id="qty">2</strong>
+    <button onclick="changeQty(1)">+</button>
+   </div>
+   <p class="fileHint">Mínimo 2 boletos. Selección aleatoria.</p>
   </div>
 
-  <div class="panel">
-    <h3>Método de pago</h3>
-
-    <div class="bankGrid">
-      <button class="bankBtn active" onclick="chooseBank(this)">Banco Popular</button>
-      <button class="bankBtn" onclick="chooseBank(this)">Banreservas</button>
-      <button class="bankBtn" onclick="chooseBank(this)">Qik</button>
-      <button class="bankBtn" onclick="chooseBank(this)">Efectivo</button>
-    </div>
-
-    <p class="fileHint">Configura aquí tus cuentas bancarias y las instrucciones de pago antes de publicar la página.</p>
-
-    <label for="receipt">Comprobante de pago *</label>
-    <input id="receipt" type="file" accept="image/*,.pdf">
-
-    <p class="fileHint">La demostración guarda la solicitud en este navegador. No procesa pagos reales.</p>
+  <div class="total">
+   <small>TOTAL A PAGAR</small>
+   <strong id="total">RD$ 200.00</strong>
   </div>
+ </div>
 
-  <div class="panel">
-    <label>
-      <input id="consent" type="checkbox" style="width:auto">
-      Confirmo que mis datos son correctos.
-    </label>
-    <button class="primary" id="submitBtn" onclick="submitPurchase()">ENVIAR SOLICITUD →</button>
+ <div class="panel">
+  <h3>Datos del participante</h3>
+  <label for="buyerName">Nombre completo *</label>
+  <input id="buyerName" autocomplete="name" placeholder="Tu nombre completo">
+  <label for="buyerPhone">Teléfono WhatsApp *</label>
+  <input id="buyerPhone" type="tel" autocomplete="tel" placeholder="8090000000">
+  <label for="buyerEmail">Correo electrónico</label>
+  <input id="buyerEmail" type="email" autocomplete="email" placeholder="correo@ejemplo.com">
+ </div>
+
+ <div class="panel">
+  <h3>Método de pago</h3>
+  <div class="bankGrid">
+   <button class="bankBtn active" onclick="chooseBank(this)">Banco Popular</button>
+   <button class="bankBtn" onclick="chooseBank(this)">Banreservas</button>
+   <button class="bankBtn" onclick="chooseBank(this)">Qik</button>
+   <button class="bankBtn" onclick="chooseBank(this)">Efectivo</button>
   </div>
+  <p class="fileHint">Configura aquí tus cuentas bancarias y las instrucciones de pago antes de publicar la página.</p>
+  <label for="receipt">Comprobante de pago *</label>
+  <input id="receipt" type="file" accept="image/*,.pdf">
+  <p class="fileHint">La demostración guarda la solicitud en este navegador. No procesa pagos reales.</p>
+ </div>
 
+ <div class="panel">
+  <label>
+   <input id="consent" type="checkbox" style="width:auto">
+   Confirmo que mis datos son correctos.
+  </label>
+  <button class="primary" id="submitBtn" onclick="submitPurchase()">ENVIAR SOLICITUD →</button>
+ </div>
 </section>
 
 <section id="verifyView" class="view">
-
-  <div class="checkoutHead">
-    <button class="iconBtn" onclick="goHome()">‹</button>
-    <strong>VERIFICAR BOLETO</strong>
-    <button class="iconBtn" onclick="goHome()">×</button>
-  </div>
-
-  <div class="panel">
-    <h3>Consulta tus números</h3>
-
-    <label for="verifyRaffle">Selecciona la rifa</label>
-    <select id="verifyRaffle"></select>
-
-    <label for="verifyQuery">Teléfono o número de boleto</label>
-    <input id="verifyQuery" placeholder="Escribe tu teléfono o boleto">
-
-    <button class="primary" onclick="verifyNumbers()">VERIFICAR →</button>
-
-    <div id="verifyResults" class="verifyResult">Introduce tus datos para consultar.</div>
-  </div>
-
+ <div class="checkoutHead">
+  <button class="iconBtn" onclick="goHome()">‹</button>
+  <strong>VERIFICAR BOLETO</strong>
+  <button class="iconBtn" onclick="goHome()">×</button>
+ </div>
+ <div class="panel">
+  <h3>Consulta tus números</h3>
+  <label for="verifyRaffle">Selecciona la rifa</label>
+  <select id="verifyRaffle"></select>
+  <label for="verifyQuery">Teléfono o número de boleto</label>
+  <input id="verifyQuery" placeholder="Escribe tu teléfono o boleto">
+  <button class="primary" onclick="verifyNumbers()">VERIFICAR →</button>
+  <div id="verifyResults" class="verifyResult">Introduce tus datos para consultar.</div>
+ </div>
 </section>
 
 <section id="confirmationView" class="view">
-  <div class="panel" style="text-align:center">
-    <h2 style="color:#ffd21f">¡Solicitud enviada!</h2>
-    <p class="muted">Tu solicitud quedó pendiente de validación. Guarda estos números para consultarlos luego.</p>
-    <div id="confirmationNumbers"></div>
-    <button class="primary" onclick="openVerify()">VERIFICAR BOLETO</button>
-    <button class="secondary" onclick="goHome()">VOLVER AL INICIO</button>
-  </div>
+ <div class="panel" style="text-align:center">
+  <h2 style="color:#ffd21f">¡Solicitud enviada!</h2>
+  <p class="muted">Tu solicitud quedó pendiente de validación. Guarda estos números para consultarlos luego.</p>
+  <div id="confirmationNumbers"></div>
+  <button class="primary" onclick="openVerify()">VERIFICAR BOLETO</button>
+  <button class="secondary" onclick="goHome()">VOLVER AL INICIO</button>
+ </div>
 </section>
-
 </main>
 </div>
 
-<!-- VISOR DE FOTOGRAFÍAS -->
 <div class="photoViewer" id="photoViewer" onclick="closePhotoViewer()">
-  <button class="closeViewer" onclick="event.stopPropagation();closePhotoViewer()" aria-label="Cerrar">×</button>
-  <img id="photoViewerImage" src="" alt="Fotografía ampliada" onclick="event.stopPropagation()">
+ <button class="closeViewer" onclick="event.stopPropagation();closePhotoViewer()" aria-label="Cerrar">×</button>
+ <img id="photoViewerImage" src="" alt="Fotografía ampliada" onclick="event.stopPropagation()">
 </div>
 
 <a class="whatsapp" href="https://wa.me/18090000000" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
@@ -666,7 +483,6 @@ input:focus,select:focus{outline:2px solid #ffd21f}
 "use strict";
 
 const KEY_R="rlrd_raffles", KEY_Q="rlrd_requests";
-
 let current=null;
 let count=2;
 let mode="packages";
@@ -687,9 +503,7 @@ function get(key,fallback){
  try{
   const raw=localStorage.getItem(key);
   return raw===null?fallback:JSON.parse(raw);
- }catch(e){
-  return fallback;
- }
+ }catch(e){return fallback}
 }
 
 function put(key,value){
@@ -704,18 +518,13 @@ function put(key,value){
 
 function money(n){
  return "RD$ "+Number(n).toLocaleString("en-US",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
+  minimumFractionDigits:2,maximumFractionDigits:2
  });
 }
 
 function safe(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -724,14 +533,10 @@ function defaults(){
   id:"porsche-cayenne-s",
   name:"Porsche",
   description:"Participa por este gran premio.",
-  price:100,
-  totalNumbers:10000,
-  sold:8500,
+  price:100,totalNumbers:10000,sold:8500,
   image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85",
-  active:true,
-  drawDate:"Fecha pendiente",
-  specialPrize:"5,000",
-  specialNumbers:["35","02","25"]
+  active:true,drawDate:"Fecha pendiente",
+  specialPrize:"5,000",specialNumbers:["35","02","25"]
  }];
 }
 
@@ -754,14 +559,11 @@ function percent(r){
 }
 
 function render(){
-
  const list=document.getElementById("raffleList");
  const a=raffles();
 
  list.innerHTML=a.length?a.map(r=>{
-
   const p=percent(r);
-
   const hits=[
    ...new Set(
     requests()
@@ -773,7 +575,6 @@ function render(){
 
   return `
   <article class="card">
-
    <div class="photo">
     <img src="${safe(r.image||"")}" alt="${safe(r.name)}" loading="lazy">
     <div class="shade"></div>
@@ -791,21 +592,13 @@ function render(){
       </div>
      `).join("")}
     </div>
-   </div>
-   `:""}
+   </div>`:""}
 
    <div class="body">
-
     <h2>${safe(r.name)}</h2>
-
-    <div class="price">
-     ${money(r.price)} <small>por boleto</small>
-    </div>
-
+    <div class="price">${money(r.price)} <small>por boleto</small></div>
     <div class="progressTop">${p}% vendido</div>
-    <div class="progress">
-     <div style="width:${p}%"></div>
-    </div>
+    <div class="progress"><div style="width:${p}%"></div></div>
 
     <div class="drawDate">
      <div class="dateIcon">📅</div>
@@ -821,14 +614,9 @@ function render(){
      </div>
     </div>
 
-    <button class="primary" onclick="selectRaffle('${safe(r.id)}')">
-     PARTICIPAR →
-    </button>
-
+    <button class="primary" onclick="selectRaffle('${safe(r.id)}')">PARTICIPAR →</button>
    </div>
-  </article>
-  `;
-
+  </article>`;
  }).join(""):'<div class="panel">No hay rifas activas.</div>';
 
  updateSelect();
@@ -845,23 +633,16 @@ function toggleMenu(){
  document.getElementById("menu").classList.toggle("open");
 }
 
-function goHome(){
- show("homeView");
- render();
-}
+function goHome(){show("homeView");render()}
 
 function scrollCatalog(){
  goHome();
- setTimeout(()=>{
-  document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
- },80);
+ setTimeout(()=>document.getElementById("catalog").scrollIntoView({behavior:"smooth"}),80);
 }
 
 function showWinners(){
  goHome();
- setTimeout(()=>{
-  document.getElementById("winners").scrollIntoView({behavior:"smooth"});
- },80);
+ setTimeout(()=>document.getElementById("winners").scrollIntoView({behavior:"smooth"}),80);
 }
 
 function showHowTo(){
@@ -875,108 +656,73 @@ function showHowTo(){
 }
 
 function selectRaffle(id){
-
  current=raffles().find(r=>String(r.id)===String(id));
-
  if(!current)return;
-
  count=2;
-
  document.getElementById("checkoutTitle").textContent=current.name;
-
- document.querySelectorAll(".pack").forEach((p,i)=>{
-  p.classList.toggle("selected",i===0);
- });
-
+ document.querySelectorAll(".pack").forEach((p,i)=>p.classList.toggle("selected",i===0));
  setMode("packages");
  updateTotal();
  show("checkoutView");
 }
 
-function closeCheckout(){
- goHome();
-}
+function closeCheckout(){goHome()}
 
 function setMode(m){
-
  mode=m;
-
  document.getElementById("packages").classList.toggle("hidden",m!=="packages");
  document.getElementById("free").classList.toggle("hidden",m!=="free");
-
  document.getElementById("packagesTab").classList.toggle("active",m==="packages");
  document.getElementById("freeTab").classList.toggle("active",m==="free");
-
  updateTotal();
 }
 
 function choosePack(button){
-
  document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));
-
  button.classList.add("selected");
-
  count=Number(button.dataset.count);
-
  updateTotal();
 }
 
 function changeQty(delta){
-
  count=Math.max(2,Math.min(10000,count+delta));
-
  document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));
-
  updateTotal();
 }
 
 function updateTotal(){
-
  document.getElementById("qty").textContent=count;
-
  const total=mode==="packages"
   ?(packagePrices[count]??count*Number(current?.price||100))
   :count*Number(current?.price||100);
-
  document.getElementById("total").textContent=money(total);
 }
 
 function purchaseAmount(){
-
  return mode==="packages"
   ?(packagePrices[count]??count*Number(current?.price||100))
   :count*Number(current?.price||100);
 }
 
 function chooseBank(button){
-
  document.querySelectorAll(".bankBtn").forEach(x=>x.classList.remove("active"));
-
  button.classList.add("active");
-
  bank=button.textContent.trim();
 }
 
 function availableNumbers(r){
-
  const used=new Set((r.soldNumbers||[]).map(Number));
-
  requests()
   .filter(q=>q.raffleId===r.id&&(q.status==="pending"||q.status==="approved"))
   .forEach(q=>(q.numbers||[]).forEach(n=>used.add(Number(n))));
 
  const max=Number(r.totalNumbers)||10000;
  const a=[];
-
- for(let i=1;i<=max;i++){
-  if(!used.has(i))a.push(i);
- }
-
+ for(let i=1;i<=max;i++)if(!used.has(i))a.push(i);
  return a;
 }
 
 function submitPurchase(){
-
  if(!current)return alert("Selecciona una rifa.");
 
  const name=document.getElementById("buyerName").value.trim();
@@ -987,16 +733,12 @@ function submitPurchase(){
  if(!name||!phone||!file||!document.getElementById("consent").checked){
   return alert("Completa nombre, teléfono, comprobante y confirmación.");
  }
-
  if(file.size>2*1024*1024){
   return alert("El comprobante debe pesar menos de 2 MB para poder guardarlo en este navegador.");
  }
 
  const available=availableNumbers(current);
-
- if(available.length<count){
-  return alert("No hay suficientes boletos disponibles.");
- }
+ if(available.length<count)return alert("No hay suficientes boletos disponibles.");
 
  for(let i=available.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
@@ -1005,22 +747,16 @@ function submitPurchase(){
 
  const nums=available.slice(0,count).sort((x,y)=>x-y);
  const reader=new FileReader();
-
  const button=document.getElementById("submitBtn");
-
  button.disabled=true;
  button.textContent="PROCESANDO...";
 
  reader.onload=()=>{
-
   const req={
    id:"REQ-"+Date.now(),
    raffleId:current.id,
    raffleName:current.name,
-   name,
-   phone,
-   email,
-   bank,
+   name,phone,email,bank,
    amount:purchaseAmount(),
    quantity:count,
    numbers:nums,
@@ -1051,7 +787,6 @@ function submitPurchase(){
 
   button.disabled=false;
   button.textContent="ENVIAR SOLICITUD →";
-
   show("confirmationView");
  };
 
@@ -1060,7 +795,6 @@ function submitPurchase(){
   button.disabled=false;
   button.textContent="ENVIAR SOLICITUD →";
  };
-
  reader.readAsDataURL(file);
 }
 
@@ -1070,45 +804,30 @@ function openVerify(){
 }
 
 function updateSelect(){
-
  const select=document.getElementById("verifyRaffle");
  const old=select.value;
-
  select.innerHTML=raffles().map(r=>
   `<option value="${safe(r.id)}">${safe(r.name)}</option>`
  ).join("");
-
- if([...select.options].some(o=>o.value===old)){
-  select.value=old;
- }
+ if([...select.options].some(o=>o.value===old))select.value=old;
 }
 
 function verifyNumbers(){
-
  const id=document.getElementById("verifyRaffle").value;
  const q=document.getElementById("verifyQuery").value.trim();
  const out=document.getElementById("verifyResults");
 
- if(!q){
-  out.textContent="Escribe tu teléfono o número de boleto.";
-  return;
- }
+ if(!q){out.textContent="Escribe tu teléfono o número de boleto.";return}
 
  const clean=q.replace(/\D/g,"");
-
  const found=requests().filter(x=>
   x.raffleId===id&&(
    String(x.phone).replace(/\D/g,"")===clean||
-   (x.numbers||[]).some(n=>
-    String(n)===clean||String(n).padStart(4,"0")===q
-   )
+   (x.numbers||[]).some(n=>String(n)===clean||String(n).padStart(4,"0")===q)
   )
  );
 
- if(!found.length){
-  out.textContent="No encontramos solicitudes con esos datos.";
-  return;
- }
+ if(!found.length){out.textContent="No encontramos solicitudes con esos datos.";return}
 
  out.innerHTML=found.map(x=>`
   <b>Orden ${safe(x.id)}</b><br>
@@ -1123,32 +842,22 @@ function verifyNumbers(){
 }
 
 function changeWinner(delta){
-
  winnerIndex=(winnerIndex+delta+winners.length)%winners.length;
-
  renderWinners();
 }
 
 function renderWinners(){
-
  const track=document.getElementById("winnerTrack");
-
  track.innerHTML="";
 
  for(let offset=-2;offset<=2;offset++){
-
   const idx=(winnerIndex+offset+winners.length)%winners.length;
-
   const card=document.createElement("div");
-
   card.className="winnerCard"+(offset===0?" center":"");
-
   const img=document.createElement("img");
-
   img.src=winners[idx].image;
   img.alt=winners[idx].name;
   img.loading="lazy";
-
   card.appendChild(img);
   track.appendChild(card);
  }
@@ -1157,33 +866,23 @@ function renderWinners(){
 }
 
 /* VISOR DE FOTOGRAFÍAS */
-
 function openPhotoViewer(src,alt="Fotografía ampliada"){
-
  const viewer=document.getElementById("photoViewer");
  const image=document.getElementById("photoViewerImage");
-
  image.src=src;
  image.alt=alt;
-
  viewer.classList.add("active");
-
  document.body.style.overflow="hidden";
 }
 
 function closePhotoViewer(){
-
  document.getElementById("photoViewer").classList.remove("active");
-
  document.getElementById("photoViewerImage").src="";
-
  document.body.style.overflow="";
 }
 
 document.addEventListener("click",function(event){
-
  const img=event.target.closest(".promo img, .photo img, .winnerCard img");
-
  if(img){
   event.preventDefault();
   openPhotoViewer(img.currentSrc||img.src,img.alt);
@@ -1191,17 +890,12 @@ document.addEventListener("click",function(event){
 });
 
 document.addEventListener("keydown",function(event){
-
  if(event.key==="Escape")closePhotoViewer();
-
 });
 
-/* INICIAR PÁGINA */
-
+/* INICIAR */
 render();
 renderWinners();
-
 </script>
 </body>
 </html>
-
