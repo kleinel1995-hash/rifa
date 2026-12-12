@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -34,7 +35,6 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 .raffle .goldbtn{width:100%;min-height:55px;border-radius:15px;font-size:15px}.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tag{padding:7px 10px;color:var(--gold);border:1px solid #66551e;border-radius:20px;font-size:10px;background:#171306}.stats{display:flex;justify-content:space-between;color:#aaa;font-size:11px}.empty{padding:25px;text-align:center;border:1px dashed #66551e;border-radius:13px;color:#aaa}
 .panel{margin:23px 0;padding:20px;background:linear-gradient(145deg,#171717,#090909);border:1px solid #66521d;border-radius:17px;box-shadow:0 10px 25px #0008}.panel h2{font-size:23px;margin:17px 0 10px}.panel h3{font-size:15px;margin:25px 0 13px}
 .field{margin:15px 0}.field label{display:block;color:#ccc;font-size:12px;font-weight:bold;margin-bottom:7px}.field input,.field select{width:100%;min-height:47px;padding:13px;background:#080808;color:#fff;border:1px solid #494949;border-radius:9px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #ffd21f18}
-/* SELECTOR DE BOLETOS INTEGRADO */
 .ticket-selector{margin:14px 0 20px}.mode-panel,.tickets-panel{border:2px solid #a87913;border-radius:22px;background:linear-gradient(145deg,#0b0b0b,#030303);box-shadow:0 0 12px #d99b1730,inset 0 0 12px #eab52a0d}
 .mode-panel{display:flex;align-items:center;gap:7px;padding:11px;margin-bottom:13px}
 .mode-btn{flex:1;min-width:0;min-height:53px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:7px;border:2px solid #e4a900;border-radius:30px;color:#fff;background:linear-gradient(180deg,#242424 0%,#050505 48%,#171717 100%);box-shadow:inset 0 0 5px #fff4a7,0 0 8px #ffbf00a8;font-size:clamp(13px,3.8vw,19px);font-weight:900;text-shadow:0 1px 2px #000;transition:.18s}
@@ -87,25 +87,26 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 <h2 id="checkoutTitle">Participar</h2><div id="checkoutInfo" class="muted"></div>
 <h3>01 · Selecciona tus boletos</h3>
 <div class="ticket-selector">
-  <div class="mode-panel" aria-label="Tipo de compra">
-    <button class="mode-btn active" id="packageMode" type="button" aria-pressed="true"><span class="symbol" aria-hidden="true">🎁</span><span>Paquete</span></button>
-    <button class="mode-btn" id="freeMode" type="button" aria-pressed="false"><span class="symbol" aria-hidden="true">∞</span><span>Cantidad Libre</span></button>
-  </div>
-  <div class="tickets-panel">
-    <div class="tickets-grid" id="ticketsGrid"></div>
-    <div class="free-box" id="freeBox">
-      <label for="customQty">¿Cuántos boletos deseas? (mínimo 2)</label>
-      <input id="customQty" type="number" min="2" step="1" placeholder="Escribe la cantidad">
-    </div>
-    <p class="selection" id="selectionText" aria-live="polite">Selecciona un paquete de boletos.</p>
-  </div>
+<div class="mode-panel" aria-label="Tipo de compra">
+<button class="mode-btn active" id="packageMode" type="button" aria-pressed="true"><span class="symbol">🎁</span><span>Paquete</span></button>
+<button class="mode-btn" id="freeMode" type="button" aria-pressed="false"><span class="symbol">∞</span><span>Cantidad Libre</span></button>
+</div>
+<div class="tickets-panel">
+<div class="tickets-grid" id="ticketsGrid"></div>
+<div class="free-box" id="freeBox">
+<label for="customQty">¿Cuántos boletos deseas? (mínimo 2)</label>
+<input id="customQty" type="number" min="2" max="500" step="1" placeholder="Escribe la cantidad">
+</div>
+<p class="selection" id="selectionText">Selecciona un paquete de boletos.</p>
+</div>
 </div>
 <div class="field"><label>Total a pagar</label><div class="price" id="checkoutTotal">RD$0</div></div>
 <h3>02 · Datos del participante</h3>
 <div class="field"><label>Nombre completo</label><input id="buyerName" autocomplete="name" placeholder="Tu nombre"></div>
 <div class="field"><label>Teléfono / WhatsApp</label><input id="buyerPhone" type="tel" placeholder="809-000-0000"></div>
 <div class="field"><label>Correo (opcional)</label><input id="buyerEmail" type="email" placeholder="correo@ejemplo.com"></div>
-<h3>03 · Realiza tu pago</h3><div id="bankList" class="banklist"></div><div id="bankInfo" class="bankinfo">Selecciona un método de pago.</div>
+<h3>03 · Realiza tu pago</h3>
+<div id="bankList" class="banklist"></div><div id="bankInfo" class="bankinfo">Selecciona un método de pago.</div>
 <div class="field"><label>Subir comprobante (imagen o PDF)</label><input id="receipt" type="file" accept="image/*,.pdf"></div>
 <label class="note"><input type="checkbox" id="acceptTerms"> Confirmo que mis datos y el comprobante son correctos.</label>
 <p class="note">Tus números quedan pendientes hasta que el administrador confirme el pago. No cierres esta página mientras se procesa.</p>
@@ -156,7 +157,6 @@ function renderRaffles(){
  }).join(''):'<div class="empty">No hay rifas activas en este momento.</div>';
 }
 
-/* SELECTOR: usa los paquetes y precios que tenga configurados cada rifa */
 function openCheckout(id){
  currentRaffle=getRaffles().find(r=>r.id===id);if(!currentRaffle)return;
  selectedPackage=null;selectedBank=null;selectionMode='package';freeQty=2;
@@ -182,7 +182,7 @@ function renderPackages(){
  const p=Array.isArray(currentRaffle.packages)?currentRaffle.packages:[];
  $('ticketsGrid').innerHTML=p.length?p.map((x,i)=>`
  <button class="raffle-ticket" type="button" data-index="${i}" aria-pressed="false" onclick="choosePackage(${i})">
-  <span class="raffle-ticket-icon" aria-hidden="true">🎟</span>
+  <span class="raffle-ticket-icon">🎟</span>
   <span class="raffle-ticket-copy"><span class="raffle-ticket-number">${Number(x.count)||0}</span><span class="raffle-ticket-word">BOLETOS</span></span>
  </button>`).join(''):'<div class="empty">Esta rifa no tiene paquetes configurados.</div>';
 }
@@ -193,10 +193,9 @@ function choosePackage(i){
  $('selectionText').innerHTML=`Paquete seleccionado: <strong>${Number(p[i].count)} boletos · ${money(p[i].price)}</strong>.`;
  updateTotal();
 }
-function chooseFree(){setSelectorMode('free')}
 function quantity(){
  if(selectionMode==='package'&&selectedPackage!==null)return Number(currentRaffle.packages[selectedPackage].count)||0;
- const n=Number($('customQty').value);return Number.isInteger(n)&&n>=2?Math.min(500,n):0;
+ const n=Number($('customQty').value);return Number.isInteger(n)&&n>=2&&n<=500?n:0;
 }
 function totalPrice(){
  if(!currentRaffle)return 0;
