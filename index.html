@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,1309 +5,271 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>Beltresolution | Rifas</title>
-
 <style>
-:root{
-  --bg:#050505;
-  --panel:#111;
-  --panel2:#191919;
-  --gold:#ffd21f;
-  --gold2:#e99e00;
-  --white:#fff;
-  --muted:#aaa;
-  --line:#493b16;
-  --green:#20c77a;
-  --red:#ff6262;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:
-    radial-gradient(ellipse at top,#29200b 0,#080808 450px);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.wrap{
-  width:100%;
-  max-width:760px;
-  margin:auto;
-  padding:0 15px 35px;
-}
-
-/* ENCABEZADO */
-.top{
-  min-height:100px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  padding:12px 0;
-  background:#050505f5;
-  border-bottom:2px solid #9b7512;
-  box-shadow:0 5px 25px #000;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
-.brandmark{
-  width:58px;
-  height:58px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border:2px solid var(--gold);
-  border-radius:14px;
-  color:var(--gold);
-  font-size:35px;
-  font-weight:1000;
-  text-shadow:0 0 12px #ffc400;
-  box-shadow:0 0 14px #e5a90055;
-}
-.brandname{
-  font-size:clamp(16px,4vw,26px);
-  font-weight:1000;
-  font-style:italic;
-  letter-spacing:-1px;
-  color:#fff;
-  text-shadow:0 2px 8px #d69d00;
-  white-space:nowrap;
-}
-.brandname span{color:var(--gold)}
-.brand small{
-  display:block;
-  color:#c7a84b;
-  font-size:9px;
-  letter-spacing:4px;
-  margin-top:4px;
-}
-.menu-button{
-  width:53px;
-  height:53px;
-  flex-shrink:0;
-  border:2px solid var(--gold);
-  border-radius:13px;
-  background:#111;
-  color:#fff;
-  font-size:28px;
-  box-shadow:0 0 12px #d9a30055;
-}
-.nav{
-  display:none;
-  position:absolute;
-  top:calc(100% + 7px);
-  left:0;
-  right:0;
-  padding:10px;
-  background:#101010;
-  border:1px solid #927019;
-  border-radius:13px;
-  box-shadow:0 10px 25px #000;
-}
-.nav.open{display:grid;gap:7px}
-.nav button{
-  width:100%;
-  padding:14px;
-  text-align:left;
-  color:#eee;
-  background:#191919;
-  border:1px solid #393939;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:bold;
-}
-.nav button.active{
-  color:#111;
-  background:linear-gradient(135deg,#ffe66b,#e5a400);
-  border-color:var(--gold);
-}
-
-/* BANNER PRINCIPAL */
-.hero{
-  position:relative;
-  height:300px;
-  margin:17px 0 25px;
-  overflow:hidden;
-  border:2px solid #b38b1c;
-  border-radius:25px;
-  background:
-    linear-gradient(90deg,#0009,#0001),
-    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85")
-    center/cover no-repeat,
-    #17120a;
-  box-shadow:0 0 20px #dba90030;
-}
-.hero:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(0deg,#000b 0%,transparent 65%);
-}
-.hero-content{
-  position:absolute;
-  left:18px;
-  right:18px;
-  bottom:17px;
-  z-index:2;
-}
-.eyebrow{
-  color:var(--gold);
-  font-size:10px;
-  font-weight:1000;
-  letter-spacing:3px;
-}
-.hero h1{
-  font-size:30px;
-  line-height:1;
-  margin:9px 0;
-  text-shadow:0 3px 8px #000;
-}
-.hero p{
-  max-width:440px;
-  color:#eee;
-  font-size:12px;
-  line-height:1.5;
-  margin:7px 0 12px;
-}
-.hero-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-}
-.hero-action{
-  min-height:47px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  padding:8px;
-  border:2px solid #c39413;
-  border-radius:30px;
-  background:linear-gradient(180deg,#25200e,#050505);
-  color:#fff;
-  font-size:11px;
-  font-weight:1000;
-  text-align:center;
-  box-shadow:0 0 10px #e7b40055;
-}
-.hero-action span{color:var(--gold);font-size:18px}
-
-/* BOTONES */
-.goldbtn{
-  padding:14px 18px;
-  border:1px solid #fff078;
-  border-radius:13px;
-  background:linear-gradient(180deg,#fff06a 0%,#ffca13 55%,#e99b00 100%);
-  color:#111;
-  font-size:13px;
-  font-weight:1000;
-  box-shadow:0 5px 15px #e6a50035,inset 0 1px 2px #fff;
-}
-.goldbtn:active{transform:scale(.98)}
-.darkbtn,.smallbtn{
-  padding:11px 14px;
-  color:#eee;
-  background:#222;
-  border:1px solid #6b551b;
-  border-radius:9px;
-}
-
-/* VISTAS Y SECCIONES */
-.view{display:none}
-.view.show{display:block}
-.sectionhead{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin:27px 0 15px;
-}
-.sectionhead h2{
-  margin:0;
-  font-size:21px;
-}
-.sectionhead span{
-  color:var(--gold);
-  font-size:9px;
-  font-weight:bold;
-  letter-spacing:1px;
-  text-align:right;
-}
-
-/* RIFAS */
-#raffleList{display:grid;grid-template-columns:1fr;gap:22px}
-.raffle{
-  overflow:hidden;
-  background:#090909;
-  border:1px solid #79601d;
-  border-radius:19px;
-  box-shadow:0 0 18px #d7a90022;
-}
-.cover-wrap{
-  position:relative;
-  background:#171717;
-}
-.raffle img.cover{
-  display:block;
-  width:100%;
-  height:290px;
-  object-fit:cover;
-  background:#222;
-}
-.feature-label{
-  position:absolute;
-  bottom:13px;
-  left:15px;
-  padding:9px 13px;
-  border-radius:30px;
-  color:#171000;
-  background:linear-gradient(135deg,#ffe66b,#e6a300);
-  font-size:10px;
-  font-weight:1000;
-  box-shadow:0 3px 10px #0008;
-}
-.special-box{
-  padding:14px 12px;
-  text-align:center;
-  background:linear-gradient(180deg,#17130a,#090909);
-  border-bottom:1px solid #604b17;
-}
-.special-box h4{
-  margin:0 0 7px;
-  font-size:13px;
-  color:#fff;
-}
-.special-amount{
-  color:var(--gold);
-  font-size:35px;
-  font-weight:1000;
-  text-shadow:0 0 13px #d99d00;
-}
-.special-numbers{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  margin-top:10px;
-}
-.special-number{
-  padding:12px 4px;
-  border:1px solid #604b17;
-  border-radius:9px;
-  background:#15120b;
-  color:#ffe17a;
-  font-size:10px;
-  font-weight:1000;
-}
-.rafflebody{padding:17px}
-.rafflehead{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.raffle h3{
-  margin:0;
-  font-size:24px;
-}
-.muted{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-.price{
-  color:var(--gold);
-  font-size:30px;
-  font-weight:1000;
-  text-shadow:0 0 10px #d99d0040;
-}
-.price small{
-  color:#aaa;
-  font-size:12px;
-  font-weight:normal;
-  text-shadow:none;
-}
-.progress-info{
-  display:flex;
-  justify-content:flex-end;
-  color:#aaa;
-  font-size:11px;
-  margin-top:17px;
-}
-.progress{
-  height:10px;
-  margin:9px 0 17px;
-  overflow:hidden;
-  background:#333;
-  border-radius:20px;
-}
-.progress i{
-  display:block;
-  height:100%;
-  border-radius:20px;
-  background:linear-gradient(90deg,#ff9700,#ffe45d);
-}
-.raffle-date{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:15px;
-  border:1px solid #80651d;
-  border-radius:15px;
-  background:linear-gradient(120deg,#211b0d,#100e09);
-  margin:15px 0;
-}
-.date-icon{
-  width:48px;
-  height:48px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:linear-gradient(145deg,#ffe36b,#d99b00);
-  font-size:25px;
-}
-.date-label{
-  color:#b9a36b;
-  font-size:9px;
-  letter-spacing:2px;
-  font-weight:bold;
-}
-.date-value{
-  color:#ffe18a;
-  font-size:16px;
-  font-weight:1000;
-  margin:5px 0;
-}
-.date-description{
-  color:#aaa;
-  font-size:10px;
-  line-height:1.5;
-}
-.raffle .goldbtn{
-  width:100%;
-  min-height:55px;
-  border-radius:15px;
-  font-size:15px;
-}
-.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.tag{
-  padding:7px 10px;
-  color:var(--gold);
-  border:1px solid #66551e;
-  border-radius:20px;
-  font-size:10px;
-  background:#171306;
-}
-.stats{
-  display:flex;
-  justify-content:space-between;
-  color:#aaa;
-  font-size:11px;
-}
-.empty{
-  padding:25px;
-  text-align:center;
-  border:1px dashed #66551e;
-  border-radius:13px;
-  color:#aaa;
-}
-
-/* FORMULARIOS */
-.panel{
-  margin:23px 0;
-  padding:20px;
-  background:linear-gradient(145deg,#171717,#090909);
-  border:1px solid #66521d;
-  border-radius:17px;
-  box-shadow:0 10px 25px #0008;
-}
-.panel h2{font-size:23px;margin:17px 0 10px}
-.panel h3{font-size:15px;margin:25px 0 13px}
-.field{margin:15px 0}
-.field label{
-  display:block;
-  color:#ccc;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:7px;
-}
-.field input,.field select{
-  width:100%;
-  min-height:47px;
-  padding:13px;
-  background:#080808;
-  color:#fff;
-  border:1px solid #494949;
-  border-radius:9px;
-  outline:none;
-}
-.field input:focus,.field select:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 2px #ffd21f18;
-}
-.packages{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-}
-.pack{
-  min-height:78px;
-  padding:12px 5px;
-  color:#fff;
-  background:#181818;
-  border:1px solid #55451c;
-  border-radius:11px;
-}
-.pack strong{
-  display:block;
-  color:var(--gold);
-  font-size:18px;
-  margin-bottom:5px;
-}
-.pack small{color:#aaa}
-.pack.selected{
-  border:2px solid var(--gold);
-  background:#2a220c;
-}
-.banklist{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-}
-.bank{
-  padding:13px;
-  text-align:left;
-  color:#eee;
-  background:#191919;
-  border:1px solid #51451f;
-  border-radius:10px;
-}
-.bank.selected{
-  color:var(--gold);
-  border-color:var(--gold);
-  background:#28200b;
-}
-.bankinfo{
-  padding:14px;
-  margin-top:10px;
-  color:#ddd;
-  font-size:12px;
-  line-height:1.7;
-  border:1px dashed #79601d;
-  border-radius:10px;
-  background:#141107;
-}
-.note{color:#aaa;font-size:11px;line-height:1.6}
-
-/* RESULTADOS */
-.ticket{
-  padding:15px;
-  margin:12px 0;
-  color:#ddd;
-  font-size:12px;
-  line-height:1.8;
-  background:#171306;
-  border:1px solid #80651d;
-  border-radius:12px;
-}
-.ticket strong{color:var(--gold)}
-.status{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#333;
-  font-size:10px;
-}
-.status.approved{background:#123e2c;color:#70e6ae}
-.status.pending{background:#493a12;color:#ffe17b}
-.status.rejected,.status.cancelled{background:#481c1c;color:#ff9999}
-
-/* GANADORES */
-.winner-heading{
-  margin:35px -15px 0;
-  padding:15px 5px;
-  text-align:center;
-  background:linear-gradient(90deg,#090909,#382709,#090909);
-  border-top:2px solid #a17a18;
-  border-bottom:2px solid #a17a18;
-}
-.winner-heading h2{
-  margin:0;
-  color:var(--gold);
-  font-size:30px;
-  font-weight:1000;
-  font-style:italic;
-  text-shadow:0 0 12px #e8a800;
-}
-.winnertrack{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding:16px 3px 22px;
-  scroll-snap-type:x mandatory;
-  scrollbar-width:thin;
-  scrollbar-color:#b88b19 #171717;
-}
-.winner{
-  flex:0 0 42%;
-  min-width:0;
-  overflow:hidden;
-  scroll-snap-align:center;
-  border:2px solid #a27b1a;
-  border-radius:15px;
-  background:#141414;
-  box-shadow:0 0 12px #d6a40030;
-}
-.winner img{
-  display:block;
-  width:100%;
-  height:175px;
-  object-fit:cover;
-  background:#222;
-}
-.winner div{padding:11px}
-.winner b{
-  display:block;
-  color:var(--gold);
-  font-size:13px;
-  margin-bottom:6px;
-}
-.winner small{color:#aaa;line-height:1.6}
-.footer{
-  padding:25px 0;
-  margin-top:25px;
-  text-align:center;
-  color:#777;
-  border-top:1px solid #332b17;
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-/* RESPONSIVE */
-@media(min-width:700px){
-  .wrap{padding-left:22px;padding-right:22px}
-  .hero{height:380px}
-  .raffle img.cover{height:380px}
-  .winner{flex-basis:27%}
-}
-@media(max-width:380px){
-  .brandname{font-size:15px}
-  .brandmark{width:48px;height:48px;font-size:28px}
-  .menu-button{width:47px;height:47px}
-  .hero{height:270px}
-  .hero h1{font-size:25px}
-  .raffle img.cover{height:220px}
-  .price{font-size:26px}
-  .winner{flex-basis:65%}
-}
+:root{--bg:#050505;--panel:#111;--panel2:#191919;--gold:#ffd21f;--gold2:#e99e00;--white:#fff;--muted:#aaa;--line:#493b16;--green:#20c77a;--red:#ff6262}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#29200b 0,#080808 450px);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{width:100%;max-width:760px;margin:auto;padding:0 15px 35px}
+.top{min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20;padding:12px 0;background:#050505f5;border-bottom:2px solid #9b7512;box-shadow:0 5px 25px #000}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brandmark{width:58px;height:58px;flex-shrink:0;display:grid;place-items:center;border:2px solid var(--gold);border-radius:14px;color:var(--gold);font-size:35px;font-weight:1000;text-shadow:0 0 12px #ffc400;box-shadow:0 0 14px #e5a90055}
+.brandname{font-size:clamp(16px,4vw,26px);font-weight:1000;font-style:italic;letter-spacing:-1px;color:#fff;text-shadow:0 2px 8px #d69d00;white-space:nowrap}.brandname span{color:var(--gold)}.brand small{display:block;color:#c7a84b;font-size:9px;letter-spacing:4px;margin-top:4px}
+.menu-button{width:53px;height:53px;flex-shrink:0;border:2px solid var(--gold);border-radius:13px;background:#111;color:#fff;font-size:28px;box-shadow:0 0 12px #d9a30055}
+.nav{display:none;position:absolute;top:calc(100% + 7px);left:0;right:0;padding:10px;background:#101010;border:1px solid #927019;border-radius:13px;box-shadow:0 10px 25px #000}.nav.open{display:grid;gap:7px}
+.nav button{width:100%;padding:14px;text-align:left;color:#eee;background:#191919;border:1px solid #393939;border-radius:8px;font-size:13px;font-weight:bold}.nav button.active{color:#111;background:linear-gradient(135deg,#ffe66b,#e5a400);border-color:var(--gold)}
+.hero{position:relative;height:300px;margin:17px 0 25px;overflow:hidden;border:2px solid #b38b1c;border-radius:25px;background:linear-gradient(90deg,#0009,#0001),url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat,#17120a;box-shadow:0 0 20px #dba90030}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b 0%,transparent 65%)}.hero-content{position:absolute;left:18px;right:18px;bottom:17px;z-index:2}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:1000;letter-spacing:3px}.hero h1{font-size:30px;line-height:1;margin:9px 0;text-shadow:0 3px 8px #000}.hero p{max-width:440px;color:#eee;font-size:12px;line-height:1.5;margin:7px 0 12px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero-action{min-height:47px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:2px solid #c39413;border-radius:30px;background:linear-gradient(180deg,#25200e,#050505);color:#fff;font-size:11px;font-weight:1000;text-align:center;box-shadow:0 0 10px #e7b40055}.hero-action span{color:var(--gold);font-size:18px}
+.goldbtn{padding:14px 18px;border:1px solid #fff078;border-radius:13px;background:linear-gradient(180deg,#fff06a 0%,#ffca13 55%,#e99b00 100%);color:#111;font-size:13px;font-weight:1000;box-shadow:0 5px 15px #e6a50035,inset 0 1px 2px #fff}.goldbtn:active{transform:scale(.98)}
+.darkbtn,.smallbtn{padding:11px 14px;color:#eee;background:#222;border:1px solid #6b551b;border-radius:9px}
+.view{display:none}.view.show{display:block}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:27px 0 15px}.sectionhead h2{margin:0;font-size:21px}.sectionhead span{color:var(--gold);font-size:9px;font-weight:bold;letter-spacing:1px;text-align:right}
+#raffleList{display:grid;grid-template-columns:1fr;gap:22px}.raffle{overflow:hidden;background:#090909;border:1px solid #79601d;border-radius:19px;box-shadow:0 0 18px #d7a90022}.cover-wrap{position:relative;background:#171717}.raffle img.cover{display:block;width:100%;height:290px;object-fit:cover;background:#222}
+.feature-label{position:absolute;bottom:13px;left:15px;padding:9px 13px;border-radius:30px;color:#171000;background:linear-gradient(135deg,#ffe66b,#e6a300);font-size:10px;font-weight:1000;box-shadow:0 3px 10px #0008}
+.special-box{padding:14px 12px;text-align:center;background:linear-gradient(180deg,#17130a,#090909);border-bottom:1px solid #604b17}.special-box h4{margin:0 0 7px;font-size:13px;color:#fff}.special-amount{color:var(--gold);font-size:35px;font-weight:1000;text-shadow:0 0 13px #d99d00}
+.special-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.special-number{padding:12px 4px;border:1px solid #604b17;border-radius:9px;background:#15120b;color:#ffe17a;font-size:10px;font-weight:1000}
+.rafflebody{padding:17px}.rafflehead{display:flex;flex-direction:column;gap:8px}.raffle h3{margin:0;font-size:24px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.price{color:var(--gold);font-size:30px;font-weight:1000;text-shadow:0 0 10px #d99d0040}.price small{color:#aaa;font-size:12px;font-weight:normal;text-shadow:none}
+.progress-info{display:flex;justify-content:flex-end;color:#aaa;font-size:11px;margin-top:17px}.progress{height:10px;margin:9px 0 17px;overflow:hidden;background:#333;border-radius:20px}.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff9700,#ffe45d)}
+.raffle-date{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #80651d;border-radius:15px;background:linear-gradient(120deg,#211b0d,#100e09);margin:15px 0}.date-icon{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffe36b,#d99b00);font-size:25px}.date-label{color:#b9a36b;font-size:9px;letter-spacing:2px;font-weight:bold}.date-value{color:#ffe18a;font-size:16px;font-weight:1000;margin:5px 0}.date-description{color:#aaa;font-size:10px;line-height:1.5}
+.raffle .goldbtn{width:100%;min-height:55px;border-radius:15px;font-size:15px}.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tag{padding:7px 10px;color:var(--gold);border:1px solid #66551e;border-radius:20px;font-size:10px;background:#171306}.stats{display:flex;justify-content:space-between;color:#aaa;font-size:11px}.empty{padding:25px;text-align:center;border:1px dashed #66551e;border-radius:13px;color:#aaa}
+.panel{margin:23px 0;padding:20px;background:linear-gradient(145deg,#171717,#090909);border:1px solid #66521d;border-radius:17px;box-shadow:0 10px 25px #0008}.panel h2{font-size:23px;margin:17px 0 10px}.panel h3{font-size:15px;margin:25px 0 13px}
+.field{margin:15px 0}.field label{display:block;color:#ccc;font-size:12px;font-weight:bold;margin-bottom:7px}.field input,.field select{width:100%;min-height:47px;padding:13px;background:#080808;color:#fff;border:1px solid #494949;border-radius:9px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #ffd21f18}
+/* SELECTOR DE BOLETOS INTEGRADO */
+.ticket-selector{margin:14px 0 20px}.mode-panel,.tickets-panel{border:2px solid #a87913;border-radius:22px;background:linear-gradient(145deg,#0b0b0b,#030303);box-shadow:0 0 12px #d99b1730,inset 0 0 12px #eab52a0d}
+.mode-panel{display:flex;align-items:center;gap:7px;padding:11px;margin-bottom:13px}
+.mode-btn{flex:1;min-width:0;min-height:53px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:7px;border:2px solid #e4a900;border-radius:30px;color:#fff;background:linear-gradient(180deg,#242424 0%,#050505 48%,#171717 100%);box-shadow:inset 0 0 5px #fff4a7,0 0 8px #ffbf00a8;font-size:clamp(13px,3.8vw,19px);font-weight:900;text-shadow:0 1px 2px #000;transition:.18s}
+.mode-btn .symbol{color:var(--gold);font-size:clamp(24px,7vw,34px);line-height:1;text-shadow:0 0 8px #ffb700}
+.mode-btn.active{border-color:#fff0a0;box-shadow:inset 0 0 9px #ffe77a,0 0 13px #ffc400;background:linear-gradient(180deg,#3a2a05,#090909 55%,#4a3100)}
+.tickets-panel{padding:15px 10px}.tickets-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+.raffle-ticket{position:relative;min-width:0;min-height:82px;display:grid;grid-template-columns:35% 1fr;align-items:center;padding:5px 7px;overflow:hidden;border:0;color:#fff;cursor:pointer;background:linear-gradient(180deg,#ffe98a 0%,#a96900 13%,#17100a 25%,#080808 75%,#a96900 88%,#ffe98a 100%);clip-path:polygon(8% 0,92% 0,95% 8%,100% 12%,97% 22%,100% 30%,97% 40%,100% 50%,97% 60%,100% 70%,97% 80%,100% 88%,92% 100%,8% 100%,5% 92%,0 88%,3% 78%,0 70%,3% 60%,0 50%,3% 40%,0 30%,3% 20%,0 12%,5% 8%);filter:drop-shadow(0 0 4px #ffcb24);transition:transform .16s,filter .16s}
+.raffle-ticket:before{content:"";position:absolute;inset:5px 6px;border:2px solid #f8c52c;clip-path:inherit;pointer-events:none}
+.raffle-ticket:active{transform:scale(.96)}.raffle-ticket.selected{filter:drop-shadow(0 0 7px #fff18b) drop-shadow(0 0 8px #ffb700);transform:translateY(-2px)}
+.raffle-ticket-icon{z-index:1;height:65%;display:flex;align-items:center;justify-content:center;border-right:2px solid #e5b52a;color:#ffd52e;font-size:clamp(25px,7vw,36px);text-shadow:2px 2px 0 #000,0 0 7px #ffc400}
+.raffle-ticket-copy{z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.88;text-shadow:2px 3px 2px #000,0 0 5px #ffbd00}
+.raffle-ticket-number{color:#ffd52c;font-size:clamp(30px,8.5vw,45px);font-weight:1000;letter-spacing:-2px;-webkit-text-stroke:.5px #fff0a0}
+.raffle-ticket-word{margin-top:3px;color:#fff;font-size:clamp(12px,3.7vw,18px);font-weight:1000;font-style:italic;letter-spacing:-.5px}
+.free-box{display:none;margin-top:13px;padding:14px;border:1px solid #b78318;border-radius:15px;background:#101010;box-shadow:inset 0 0 12px #ffc21b12}.free-box.show{display:block}.free-box label{display:block;margin-bottom:9px;color:var(--gold);font-size:12px;font-weight:800}.free-box input{width:100%;padding:13px;border:1px solid #d5a321;border-radius:10px;outline:none;color:#fff;background:#050505;font-size:18px}
+.selection{margin:13px 3px 0;color:#d8d8d8;text-align:center;font-size:12px}.selection strong{color:var(--gold)}
+.banklist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.bank{padding:13px;text-align:left;color:#eee;background:#191919;border:1px solid #51451f;border-radius:10px}.bank.selected{color:var(--gold);border-color:var(--gold);background:#28200b}
+.bankinfo{padding:14px;margin-top:10px;color:#ddd;font-size:12px;line-height:1.7;border:1px dashed #79601d;border-radius:10px;background:#141107}.note{color:#aaa;font-size:11px;line-height:1.6}
+.ticket-result{padding:15px;margin:12px 0;color:#ddd;font-size:12px;line-height:1.8;background:#171306;border:1px solid #80651d;border-radius:12px}.ticket-result strong{color:var(--gold)}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#333;font-size:10px}.status.approved{background:#123e2c;color:#70e6ae}.status.pending{background:#493a12;color:#ffe17b}.status.rejected,.status.cancelled{background:#481c1c;color:#ff9999}
+.winner-heading{margin:35px -15px 0;padding:15px 5px;text-align:center;background:linear-gradient(90deg,#090909,#382709,#090909);border-top:2px solid #a17a18;border-bottom:2px solid #a17a18}.winner-heading h2{margin:0;color:var(--gold);font-size:30px;font-weight:1000;font-style:italic;text-shadow:0 0 12px #e8a800}
+.winnertrack{display:flex;gap:10px;overflow-x:auto;padding:16px 3px 22px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b88b19 #171717}.winner{flex:0 0 42%;min-width:0;overflow:hidden;scroll-snap-align:center;border:2px solid #a27b1a;border-radius:15px;background:#141414;box-shadow:0 0 12px #d6a40030}.winner img{display:block;width:100%;height:175px;object-fit:cover;background:#222}.winner div{padding:11px}.winner b{display:block;color:var(--gold);font-size:13px;margin-bottom:6px}.winner small{color:#aaa;line-height:1.6}
+.footer{padding:25px 0;margin-top:25px;text-align:center;color:#777;border-top:1px solid #332b17;font-size:10px;letter-spacing:2px}
+@media(min-width:700px){.wrap{padding-left:22px;padding-right:22px}.hero{height:380px}.raffle img.cover{height:380px}.winner{flex-basis:27%}}
+@media(max-width:380px){.brandname{font-size:15px}.brandmark{width:48px;height:48px;font-size:28px}.menu-button{width:47px;height:47px}.hero{height:270px}.hero h1{font-size:25px}.raffle img.cover{height:220px}.price{font-size:26px}.winner{flex-basis:65%}.mode-panel{padding:9px 7px;gap:5px}.mode-btn{min-height:48px;gap:4px}.tickets-panel{padding:12px 7px}.tickets-grid{gap:9px 6px}.raffle-ticket{min-height:70px;padding:4px}.raffle-ticket-number{font-size:30px}.raffle-ticket-word{font-size:12px}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
-
 <header class="top">
-  <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
-
-  <div class="brand">
-    <div class="brandmark">B</div>
-    <div>
-      <div class="brandname">Belt<span>resolution</span></div>
-      <small>RIFAS · RD</small>
-    </div>
-  </div>
-
-  <nav class="nav" id="mainNav">
-    <button class="active" data-view="home">⌂ Inicio</button>
-    <button data-view="verify">✓ Verificar boleto</button>
-    <button data-view="winners">★ Ganadores</button>
-  </nav>
+<button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+<div class="brand"><div class="brandmark">B</div><div><div class="brandname">Belt<span>resolution</span></div><small>RIFAS · RD</small></div></div>
+<nav class="nav" id="mainNav">
+<button class="active" data-view="home">⌂ Inicio</button><button data-view="verify">✓ Verificar boleto</button><button data-view="winners">★ Ganadores</button>
+</nav>
 </header>
 
-<!-- INICIO -->
 <section id="home" class="view show">
-
-  <div class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">BELTRESOLUTION PRESENTA</div>
-      <h1>SUEÑA, PARTICIPA Y GANA</h1>
-      <p>Participa en nuestras rifas y conviértete en el próximo ganador.</p>
-
-      <div class="hero-actions">
-        <button class="hero-action" onclick="document.getElementById('rafflesTitle').scrollIntoView({behavior:'smooth'})">
-          <span>♟</span> CÓMO PARTICIPAR ›
-        </button>
-        <button class="hero-action" data-go="verify">
-          <span>☑</span> VERIFICAR BOLETO ›
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="sectionhead" id="rafflesTitle">
-    <h2>Rifas disponibles</h2>
-    <span>OPORTUNIDADES ACTIVAS</span>
-  </div>
-
-  <div id="raffleList"></div>
-
-  <div class="winner-heading">
-    <h2>♛ GANADORES ♛</h2>
-  </div>
-  <div id="winnerList" class="winnertrack"></div>
-
+<div class="hero"><div class="hero-content"><div class="eyebrow">BELTRESOLUTION PRESENTA</div><h1>SUEÑA, PARTICIPA Y GANA</h1><p>Participa en nuestras rifas y conviértete en el próximo ganador.</p><div class="hero-actions">
+<button class="hero-action" onclick="document.getElementById('rafflesTitle').scrollIntoView({behavior:'smooth'})"><span>♟</span> CÓMO PARTICIPAR ›</button>
+<button class="hero-action" data-go="verify"><span>☑</span> VERIFICAR BOLETO ›</button>
+</div></div></div>
+<div class="sectionhead" id="rafflesTitle"><h2>Rifas disponibles</h2><span>OPORTUNIDADES ACTIVAS</span></div>
+<div id="raffleList"></div>
+<div class="winner-heading"><h2>♛ GANADORES ♛</h2></div><div id="winnerList" class="winnertrack"></div>
 </section>
 
-<!-- COMPRA -->
 <section id="checkout" class="view">
-  <div class="panel">
-    <button class="smallbtn" onclick="showView('home')">← Volver</button>
-
-    <h2 id="checkoutTitle">Participar</h2>
-    <div id="checkoutInfo" class="muted"></div>
-
-    <h3>01 · Selecciona tus boletos</h3>
-    <div id="packageList" class="packages"></div>
-
-    <div class="field">
-      <label>Cantidad de boletos (si eliges cantidad libre)</label>
-      <input id="customQty" type="number" min="1" value="1">
-    </div>
-
-    <div class="field">
-      <label>Total a pagar</label>
-      <div class="price" id="checkoutTotal">RD$0</div>
-    </div>
-
-    <h3>02 · Datos del participante</h3>
-
-    <div class="field">
-      <label>Nombre completo</label>
-      <input id="buyerName" autocomplete="name" placeholder="Tu nombre">
-    </div>
-
-    <div class="field">
-      <label>Teléfono / WhatsApp</label>
-      <input id="buyerPhone" type="tel" placeholder="809-000-0000">
-    </div>
-
-    <div class="field">
-      <label>Correo (opcional)</label>
-      <input id="buyerEmail" type="email" placeholder="correo@ejemplo.com">
-    </div>
-
-    <h3>03 · Realiza tu pago</h3>
-    <div id="bankList" class="banklist"></div>
-    <div id="bankInfo" class="bankinfo">Selecciona un método de pago.</div>
-
-    <div class="field">
-      <label>Subir comprobante (imagen o PDF)</label>
-      <input id="receipt" type="file" accept="image/*,.pdf">
-    </div>
-
-    <label class="note">
-      <input type="checkbox" id="acceptTerms">
-      Confirmo que mis datos y el comprobante son correctos.
-    </label>
-
-    <p class="note">
-      Tus números quedan pendientes hasta que el administrador confirme el pago.
-      No cierres esta página mientras se procesa.
-    </p>
-
-    <button class="goldbtn" style="width:100%" onclick="submitPurchase()">
-      ENVIAR SOLICITUD
-    </button>
-
-    <div id="purchaseMessage" class="note"></div>
+<div class="panel">
+<button class="smallbtn" onclick="showView('home')">← Volver</button>
+<h2 id="checkoutTitle">Participar</h2><div id="checkoutInfo" class="muted"></div>
+<h3>01 · Selecciona tus boletos</h3>
+<div class="ticket-selector">
+  <div class="mode-panel" aria-label="Tipo de compra">
+    <button class="mode-btn active" id="packageMode" type="button" aria-pressed="true"><span class="symbol" aria-hidden="true">🎁</span><span>Paquete</span></button>
+    <button class="mode-btn" id="freeMode" type="button" aria-pressed="false"><span class="symbol" aria-hidden="true">∞</span><span>Cantidad Libre</span></button>
   </div>
+  <div class="tickets-panel">
+    <div class="tickets-grid" id="ticketsGrid"></div>
+    <div class="free-box" id="freeBox">
+      <label for="customQty">¿Cuántos boletos deseas? (mínimo 2)</label>
+      <input id="customQty" type="number" min="2" step="1" placeholder="Escribe la cantidad">
+    </div>
+    <p class="selection" id="selectionText" aria-live="polite">Selecciona un paquete de boletos.</p>
+  </div>
+</div>
+<div class="field"><label>Total a pagar</label><div class="price" id="checkoutTotal">RD$0</div></div>
+<h3>02 · Datos del participante</h3>
+<div class="field"><label>Nombre completo</label><input id="buyerName" autocomplete="name" placeholder="Tu nombre"></div>
+<div class="field"><label>Teléfono / WhatsApp</label><input id="buyerPhone" type="tel" placeholder="809-000-0000"></div>
+<div class="field"><label>Correo (opcional)</label><input id="buyerEmail" type="email" placeholder="correo@ejemplo.com"></div>
+<h3>03 · Realiza tu pago</h3><div id="bankList" class="banklist"></div><div id="bankInfo" class="bankinfo">Selecciona un método de pago.</div>
+<div class="field"><label>Subir comprobante (imagen o PDF)</label><input id="receipt" type="file" accept="image/*,.pdf"></div>
+<label class="note"><input type="checkbox" id="acceptTerms"> Confirmo que mis datos y el comprobante son correctos.</label>
+<p class="note">Tus números quedan pendientes hasta que el administrador confirme el pago. No cierres esta página mientras se procesa.</p>
+<button class="goldbtn" style="width:100%" onclick="submitPurchase()">ENVIAR SOLICITUD</button><div id="purchaseMessage" class="note"></div>
+</div>
 </section>
 
-<!-- VERIFICAR -->
-<section id="verify" class="view">
-  <div class="panel">
-    <div class="eyebrow">CONSULTA DE BOLETOS</div>
-    <h2>Verificar mis boletos</h2>
-    <p class="muted">
-      Consulta el estado de tu compra utilizando el teléfono registrado
-      o el número de boleto.
-    </p>
-
-    <div class="field">
-      <label>Teléfono o número de boleto</label>
-      <input id="verifyInput" placeholder="Ej. 8090000000 o 0035">
-    </div>
-
-    <button class="goldbtn" onclick="verifyTickets()">VERIFICAR BOLETO</button>
-    <div id="verifyResults"></div>
-  </div>
-</section>
-
-<!-- GANADORES -->
-<section id="winners" class="view">
-  <div class="winner-heading">
-    <h2>♛ GANADORES ♛</h2>
-  </div>
-  <div id="winnerListPage" class="winnertrack"></div>
-</section>
-
-<footer class="footer">
-  BELTRESOLUTION · REPÚBLICA DOMINICANA
-</footer>
-
+<section id="verify" class="view"><div class="panel"><div class="eyebrow">CONSULTA DE BOLETOS</div><h2>Verificar mis boletos</h2><p class="muted">Consulta el estado de tu compra utilizando el teléfono registrado o el número de boleto.</p>
+<div class="field"><label>Teléfono o número de boleto</label><input id="verifyInput" placeholder="Ej. 8090000000 o 0035"></div>
+<button class="goldbtn" onclick="verifyTickets()">VERIFICAR BOLETO</button><div id="verifyResults"></div></div></section>
+<section id="winners" class="view"><div class="winner-heading"><h2>♛ GANADORES ♛</h2></div><div id="winnerListPage" class="winnertrack"></div></section>
+<footer class="footer">BELTRESOLUTION · REPÚBLICA DOMINICANA</footer>
 </div>
 
 <script>
 'use strict';
-
-const KEYS={
-  raffles:'rlrd_raffles',
-  requests:'rlrd_requests',
-  payments:'rlrd_payment_details',
-  winners:'rlrd_winners'
-};
-
+const KEYS={raffles:'rlrd_raffles',requests:'rlrd_requests',payments:'rlrd_payment_details',winners:'rlrd_winners'};
 const $=id=>document.getElementById(id);
-
-const read=(k,f)=>{
-  try{
-    const v=JSON.parse(localStorage.getItem(k));
-    return v??f;
-  }catch{
-    return f;
-  }
-};
-
-let channel;
-try{channel=new BroadcastChannel('rlrd_sync')}catch{}
-
-const write=(k,v)=>{
-  localStorage.setItem(k,JSON.stringify(v));
-  try{channel?.postMessage({key:k})}catch{}
-};
-
-let currentRaffle=null;
-let selectedPackage=null;
-let selectedBank=null;
-
+const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}};
+let channel;try{channel=new BroadcastChannel('rlrd_sync')}catch{}
+const write=(k,v)=>{localStorage.setItem(k,JSON.stringify(v));try{channel?.postMessage({key:k})}catch{}};
+let currentRaffle=null,selectedPackage=null,selectedBank=null,selectionMode='package',freeQty=2;
 const money=n=>'RD$'+Number(n||0).toLocaleString('es-DO');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
-}[c]));
+function defaults(){return [{id:'porsche-cayenne-s',name:'Porsche',description:'Participa y conviértete en el próximo ganador.',price:100,totalNumbers:10000,soldNumbers:[],sold:0,image:'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=85',active:true,drawDate:'Fecha pendiente',specialPrize:'5,000',specialNumbers:['0035','0002','0025'],packages:[{id:'p2',count:2,price:200},{id:'p5',count:5,price:500},{id:'p10',count:10,price:1000},{id:'p20',count:20,price:1800},{id:'p50',count:50,price:3500}]}]}
+function getRaffles(){let a=read(KEYS.raffles,null);if(!Array.isArray(a)){a=defaults();write(KEYS.raffles,a)}return a}
+function getRequests(){return read(KEYS.requests,[])}
+function reserved(r){return getRequests().filter(q=>q.raffleId===r.id&&['pending','approved'].includes(q.status)).flatMap(q=>q.numbers||[]).map(String)}
+function soldCount(r){return Array.isArray(r.soldNumbers)?r.soldNumbers.length:Number(r.sold||0)}
 
-function defaults(){
-  return [{
-    id:'porsche-cayenne-s',
-    name:'Porsche',
-    description:'Participa y conviértete en el próximo ganador.',
-    price:100,
-    totalNumbers:10000,
-    soldNumbers:[],
-    sold:0,
-    image:'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=85',
-    active:true,
-    drawDate:'Fecha pendiente',
-    specialPrize:'5,000',
-    specialNumbers:['0035','0002','0025'],
-    packages:[
-      {id:'p2',count:2,price:200},
-      {id:'p5',count:5,price:500},
-      {id:'p10',count:10,price:1000},
-      {id:'p20',count:20,price:1800},
-      {id:'p50',count:50,price:3500}
-    ]
-  }];
-}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));$(id).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('mainNav').classList.remove('open');if(id==='winners')renderWinners();if(id==='home')renderRaffles();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+$('menuButton').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 
-function getRaffles(){
-  let a=read(KEYS.raffles,null);
-  if(!Array.isArray(a)){
-    a=defaults();
-    write(KEYS.raffles,a);
-  }
-  return a;
-}
-
-function getRequests(){
-  return read(KEYS.requests,[]);
-}
-
-function reserved(r){
-  return getRequests()
-    .filter(q=>q.raffleId===r.id&&['pending','approved'].includes(q.status))
-    .flatMap(q=>q.numbers||[])
-    .map(String);
-}
-
-function soldCount(r){
-  return Array.isArray(r.soldNumbers)
-    ?r.soldNumbers.length
-    :Number(r.sold||0);
-}
-
-/* NAVEGACIÓN */
-function showView(id){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
-  $(id).classList.add('show');
-
-  document.querySelectorAll('.nav button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.view===id);
-  });
-
-  $('mainNav').classList.remove('open');
-
-  if(id==='winners')renderWinners();
-  if(id==='home')renderRaffles();
-
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-document.querySelectorAll('[data-view]').forEach(b=>{
-  b.addEventListener('click',()=>showView(b.dataset.view));
-});
-
-document.querySelectorAll('[data-go]').forEach(b=>{
-  b.addEventListener('click',()=>showView(b.dataset.go));
-});
-
-$('menuButton').addEventListener('click',()=>{
-  $('mainNav').classList.toggle('open');
-});
-
-/* MOSTRAR RIFAS */
 function renderRaffles(){
-  const list=getRaffles().filter(r=>r.active);
-
-  $('raffleList').innerHTML=list.length
-    ?list.map(r=>{
-      const total=Number(r.totalNumbers)||0;
-      const sold=soldCount(r);
-      const pct=total?Math.min(100,sold/total*100):0;
-      const special=(r.specialNumbers||[]).slice(0,3);
-
-      return `
-      <article class="raffle">
-
-        <div class="cover-wrap">
-          <img class="cover"
-            src="${esc(r.image||'')}"
-            alt="${esc(r.name)}"
-            onerror="this.style.display='none'">
-
-          <div class="feature-label">★ RIFA DESTACADA</div>
-        </div>
-
-        <div class="special-box">
-          <h4>SI TE SALE UNO DE ESTOS NÚMEROS TE GANAS</h4>
-          <div class="special-amount">${esc(r.specialPrize||'')}</div>
-
-          <div class="special-numbers">
-            ${[0,1,2].map(i=>`
-              <div class="special-number">
-                ${special[i]?esc(special[i]):'DISPONIBLE'}
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="rafflebody">
-
-          <div class="rafflehead">
-            <h3>${esc(r.name)}</h3>
-            <div class="price">
-              ${money(r.price)}
-              <small>por boleto</small>
-            </div>
-            <div class="muted">${esc(r.description||'Participa ahora.')}</div>
-          </div>
-
-          <div class="progress-info">
-            <span>${Math.round(pct)}% vendido</span>
-          </div>
-
-          <div class="progress">
-            <i style="width:${pct}%"></i>
-          </div>
-
-          <div class="stats">
-            <span>${sold.toLocaleString('es-DO')} vendidos</span>
-            <span>${total.toLocaleString('es-DO')} boletos</span>
-          </div>
-
-          <div class="raffle-date">
-            <div class="date-icon">📅</div>
-            <div>
-              <div class="date-label">FECHA DEL SORTEO</div>
-              <div class="date-value">${esc(r.drawDate||'FECHA PENDIENTE')}</div>
-              <div class="date-description">
-                Ya se alcanzó el ${Math.round(pct)}% de los boletos.
-                La fecha será anunciada próximamente.
-              </div>
-            </div>
-          </div>
-
-          <button class="goldbtn" onclick="openCheckout('${esc(r.id)}')">
-            PARTICIPAR →
-          </button>
-
-        </div>
-      </article>`;
-    }).join('')
-    :'<div class="empty">No hay rifas activas en este momento.</div>';
+ const list=getRaffles().filter(r=>r.active);
+ $('raffleList').innerHTML=list.length?list.map(r=>{
+  const total=Number(r.totalNumbers)||0,sold=soldCount(r),pct=total?Math.min(100,sold/total*100):0,special=(r.specialNumbers||[]).slice(0,3);
+  return `<article class="raffle"><div class="cover-wrap"><img class="cover" src="${esc(r.image||'')}" alt="${esc(r.name)}" onerror="this.style.display='none'"><div class="feature-label">★ RIFA DESTACADA</div></div>
+  <div class="special-box"><h4>SI TE SALE UNO DE ESTOS NÚMEROS TE GANAS</h4><div class="special-amount">${esc(r.specialPrize||'')}</div><div class="special-numbers">${[0,1,2].map(i=>`<div class="special-number">${special[i]?esc(special[i]):'DISPONIBLE'}</div>`).join('')}</div></div>
+  <div class="rafflebody"><div class="rafflehead"><h3>${esc(r.name)}</h3><div class="price">${money(r.price)} <small>por boleto</small></div><div class="muted">${esc(r.description||'Participa ahora.')}</div></div>
+  <div class="progress-info"><span>${Math.round(pct)}% vendido</span></div><div class="progress"><i style="width:${pct}%"></i></div>
+  <div class="stats"><span>${sold.toLocaleString('es-DO')} vendidos</span><span>${total.toLocaleString('es-DO')} boletos</span></div>
+  <div class="raffle-date"><div class="date-icon">📅</div><div><div class="date-label">FECHA DEL SORTEO</div><div class="date-value">${esc(r.drawDate||'FECHA PENDIENTE')}</div><div class="date-description">Ya se alcanzó el ${Math.round(pct)}% de los boletos. La fecha será anunciada próximamente.</div></div></div>
+  <button class="goldbtn" onclick="openCheckout('${esc(r.id)}')">PARTICIPAR →</button></div></article>`;
+ }).join(''):'<div class="empty">No hay rifas activas en este momento.</div>';
 }
 
-/* COMPRA */
+/* SELECTOR: usa los paquetes y precios que tenga configurados cada rifa */
 function openCheckout(id){
-  currentRaffle=getRaffles().find(r=>r.id===id);
-  if(!currentRaffle)return;
-
-  selectedPackage=null;
-  selectedBank=null;
-
-  $('checkoutTitle').textContent=currentRaffle.name;
-  $('checkoutInfo').textContent=
-    `Cada boleto cuesta ${money(currentRaffle.price)} · Sorteo: ${currentRaffle.drawDate||'Por anunciar'}`;
-
-  $('customQty').value=1;
-  $('buyerName').value='';
-  $('buyerPhone').value='';
-  $('buyerEmail').value='';
-  $('receipt').value='';
-  $('acceptTerms').checked=false;
-  $('purchaseMessage').textContent='';
-
-  renderPackages();
-  renderBanks();
-  updateTotal();
-  showView('checkout');
+ currentRaffle=getRaffles().find(r=>r.id===id);if(!currentRaffle)return;
+ selectedPackage=null;selectedBank=null;selectionMode='package';freeQty=2;
+ $('checkoutTitle').textContent=currentRaffle.name;
+ $('checkoutInfo').textContent=`Cada boleto cuesta ${money(currentRaffle.price)} · Sorteo: ${currentRaffle.drawDate||'Por anunciar'}`;
+ $('customQty').value='';$('buyerName').value='';$('buyerPhone').value='';$('buyerEmail').value='';$('receipt').value='';$('acceptTerms').checked=false;$('purchaseMessage').textContent='';
+ setSelectorMode('package');renderPackages();renderBanks();updateTotal();showView('checkout');
 }
+function setSelectorMode(mode){
+ selectionMode=mode;selectedPackage=null;
+ const isPackage=mode==='package';
+ $('packageMode').classList.toggle('active',isPackage);$('freeMode').classList.toggle('active',!isPackage);
+ $('packageMode').setAttribute('aria-pressed',String(isPackage));$('freeMode').setAttribute('aria-pressed',String(!isPackage));
+ $('ticketsGrid').style.display=isPackage?'grid':'none';$('freeBox').classList.toggle('show',!isPackage);
+ document.querySelectorAll('.raffle-ticket').forEach(t=>{t.classList.remove('selected');t.setAttribute('aria-pressed','false')});
+ $('customQty').value='';$('selectionText').textContent=isPackage?'Selecciona un paquete de boletos.':'Escribe la cantidad de boletos que deseas (mínimo 2).';
+ updateTotal();
+}
+$('packageMode').addEventListener('click',()=>setSelectorMode('package'));
+$('freeMode').addEventListener('click',()=>setSelectorMode('free'));
 
 function renderPackages(){
-  const p=Array.isArray(currentRaffle.packages)
-    ?currentRaffle.packages:[];
-
-  $('packageList').innerHTML=
-    p.map((x,i)=>`
-      <button class="pack" data-index="${i}" onclick="choosePackage(${i})">
-        <strong>${Number(x.count)} boletos</strong>
-        <small>${money(x.price)}</small>
-      </button>
-    `).join('')+
-    `<button class="pack selected" id="freePack" onclick="chooseFree()">
-      <strong>Libre</strong>
-      <small>Elegir cantidad</small>
-    </button>`;
+ const p=Array.isArray(currentRaffle.packages)?currentRaffle.packages:[];
+ $('ticketsGrid').innerHTML=p.length?p.map((x,i)=>`
+ <button class="raffle-ticket" type="button" data-index="${i}" aria-pressed="false" onclick="choosePackage(${i})">
+  <span class="raffle-ticket-icon" aria-hidden="true">🎟</span>
+  <span class="raffle-ticket-copy"><span class="raffle-ticket-number">${Number(x.count)||0}</span><span class="raffle-ticket-word">BOLETOS</span></span>
+ </button>`).join(''):'<div class="empty">Esta rifa no tiene paquetes configurados.</div>';
 }
-
 function choosePackage(i){
-  selectedPackage=i;
-
-  document.querySelectorAll('.pack').forEach(x=>{
-    x.classList.remove('selected');
-  });
-
-  document.querySelector(`.pack[data-index="${i}"]`)
-    ?.classList.add('selected');
-
-  updateTotal();
+ const p=currentRaffle?.packages||[];if(!p[i])return;
+ selectedPackage=i;selectionMode='package';
+ document.querySelectorAll('.raffle-ticket').forEach((t,j)=>{const yes=j===i;t.classList.toggle('selected',yes);t.setAttribute('aria-pressed',String(yes))});
+ $('selectionText').innerHTML=`Paquete seleccionado: <strong>${Number(p[i].count)} boletos · ${money(p[i].price)}</strong>.`;
+ updateTotal();
 }
-
-function chooseFree(){
-  selectedPackage=null;
-
-  document.querySelectorAll('.pack').forEach(x=>{
-    x.classList.remove('selected');
-  });
-
-  $('freePack').classList.add('selected');
-  updateTotal();
-}
-
+function chooseFree(){setSelectorMode('free')}
 function quantity(){
-  if(selectedPackage!==null){
-    return Number(currentRaffle.packages[selectedPackage].count);
-  }
-
-  return Math.max(1,Math.min(500,parseInt($('customQty').value)||1));
+ if(selectionMode==='package'&&selectedPackage!==null)return Number(currentRaffle.packages[selectedPackage].count)||0;
+ const n=Number($('customQty').value);return Number.isInteger(n)&&n>=2?Math.min(500,n):0;
 }
-
 function totalPrice(){
-  if(selectedPackage!==null){
-    return Number(currentRaffle.packages[selectedPackage].price)||0;
-  }
-
-  return quantity()*Number(currentRaffle.price||0);
+ if(!currentRaffle)return 0;
+ if(selectionMode==='package'&&selectedPackage!==null)return Number(currentRaffle.packages[selectedPackage].price)||0;
+ return quantity()*Number(currentRaffle.price||0);
 }
-
-function updateTotal(){
-  $('checkoutTotal').textContent=money(totalPrice());
-}
-
+function updateTotal(){$('checkoutTotal').textContent=money(totalPrice())}
 $('customQty').addEventListener('input',()=>{
-  if(selectedPackage===null)updateTotal();
+ const n=Number($('customQty').value);
+ if(!Number.isInteger(n)||n<2){$('selectionText').textContent='La cantidad mínima es de 2 boletos.';updateTotal();return}
+ if(n>500){$('selectionText').textContent='La cantidad máxima permitida es de 500 boletos.';updateTotal();return}
+ freeQty=n;$('selectionText').innerHTML=`Cantidad seleccionada: <strong>${n} boletos</strong>.`;updateTotal();
 });
 
-/* MÉTODOS DE PAGO */
 function paymentMethods(){
-  let p=read(KEYS.payments,[]);
-
-  if(!Array.isArray(p)){
-    p=Object.entries(p||{}).map(([name,v])=>({
-      id:name,
-      name,
-      account:v.account||'',
-      holder:v.holder||'',
-      instructions:v.instructions||'',
-      active:true
-    }));
-  }
-
-  return p.filter(x=>x.active!==false);
+ let p=read(KEYS.payments,[]);
+ if(!Array.isArray(p))p=Object.entries(p||{}).map(([name,v])=>({id:name,name,account:v.account||'',holder:v.holder||'',instructions:v.instructions||'',active:true}));
+ return p.filter(x=>x.active!==false);
 }
-
 function renderBanks(){
-  const b=paymentMethods();
-
-  $('bankList').innerHTML=b.length
-    ?b.map((x,i)=>`
-      <button class="bank" onclick="chooseBank(${i})">
-        ${esc(x.name)}
-      </button>
-    `).join('')
-    :'<div class="muted">El administrador aún no ha configurado métodos de pago.</div>';
-
-  $('bankInfo').textContent='Selecciona un método de pago.';
-  window._banks=b;
+ const b=paymentMethods();
+ $('bankList').innerHTML=b.length?b.map((x,i)=>`<button class="bank" onclick="chooseBank(${i})">${esc(x.name)}</button>`).join(''):'<div class="muted">El administrador aún no ha configurado métodos de pago.</div>';
+ $('bankInfo').textContent='Selecciona un método de pago.';window._banks=b;
 }
-
 function chooseBank(i){
-  selectedBank=window._banks[i];
-
-  document.querySelectorAll('.bank').forEach((b,j)=>{
-    b.classList.toggle('selected',j===i);
-  });
-
-  $('bankInfo').innerHTML=`
-    <b>${esc(selectedBank.name)}</b><br>
-    Cuenta: ${esc(selectedBank.account||'Consultar con administración')}<br>
-    Titular: ${esc(selectedBank.holder||'—')}<br>
-    ${esc(selectedBank.instructions||'')}
-  `;
+ selectedBank=window._banks[i];document.querySelectorAll('.bank').forEach((b,j)=>b.classList.toggle('selected',j===i));
+ $('bankInfo').innerHTML=`<b>${esc(selectedBank.name)}</b><br>Cuenta: ${esc(selectedBank.account||'Consultar con administración')}<br>Titular: ${esc(selectedBank.holder||'—')}<br>${esc(selectedBank.instructions||'')}`;
 }
-
-/* NÚMEROS DISPONIBLES */
 function availableNumbers(r){
-  const unavailable=new Set([
-    ...(r.soldNumbers||[]).map(String),
-    ...reserved(r)
-  ]);
-
-  const max=Number(r.totalNumbers)||0;
-  const out=[];
-
-  for(let n=1;n<=max;n++){
-    const s=String(n).padStart(String(max).length,'0');
-
-    if(!unavailable.has(s)&&!unavailable.has(String(n))){
-      out.push(s);
-    }
-  }
-
-  return out;
+ const unavailable=new Set([...(r.soldNumbers||[]).map(String),...reserved(r)]),max=Number(r.totalNumbers)||0,out=[];
+ for(let n=1;n<=max;n++){const s=String(n).padStart(String(max).length,'0');if(!unavailable.has(s)&&!unavailable.has(String(n)))out.push(s)}
+ return out;
 }
-
-/* ENVIAR SOLICITUD */
 function submitPurchase(){
-  const name=$('buyerName').value.trim();
-  const phone=$('buyerPhone').value.trim();
-  const file=$('receipt').files[0];
-  const qty=quantity();
-
-  if(!name||!phone){
-    alert('Completa tu nombre y teléfono.');
-    return;
-  }
-
-  if(!selectedBank){
-    alert('Selecciona un método de pago.');
-    return;
-  }
-
-  if(!file){
-    alert('Adjunta tu comprobante de pago.');
-    return;
-  }
-
-  if(file.size>1500000){
-    alert('El comprobante no puede superar 1.5 MB.');
-    return;
-  }
-
-  if(!$('acceptTerms').checked){
-    alert('Debes confirmar tus datos.');
-    return;
-  }
-
-  const fresh=getRaffles().find(r=>r.id===currentRaffle.id);
-
-  if(!fresh||!fresh.active){
-    alert('Esta rifa ya no está activa.');
-    return;
-  }
-
-  const available=availableNumbers(fresh);
-
-  if(available.length<qty){
-    alert('No hay suficientes boletos disponibles para esa cantidad.');
-    return;
-  }
-
-  const nums=[];
-
-  for(let i=0;i<qty;i++){
-    const j=Math.floor(Math.random()*available.length);
-    nums.push(available.splice(j,1)[0]);
-  }
-
-  const reader=new FileReader();
-
-  reader.onload=()=>{
-    const requests=getRequests();
-
-    const req={
-      id:'REQ-'+Date.now(),
-      raffleId:fresh.id,
-      raffleName:fresh.name,
-      name,
-      phone,
-      email:$('buyerEmail').value.trim(),
-      bank:selectedBank.name,
-      amount:totalPrice(),
-      quantity:qty,
-      numbers:nums,
-      receiptName:file.name,
-      receiptType:file.type||'',
-      receiptData:reader.result,
-      status:'pending',
-      createdAt:new Date().toISOString()
-    };
-
-    requests.unshift(req);
-    write(KEYS.requests,requests);
-
-    $('purchaseMessage').innerHTML=`
-      <div class="ticket">
-        <strong>Solicitud enviada correctamente.</strong><br>
-        Tu solicitud: ${esc(req.id)}<br>
-        Boletos reservados: ${nums.join(', ')}<br>
-        <span class="status pending">Pendiente de aprobación</span>
-      </div>
-    `;
-
-    alert('Solicitud enviada. Guarda tu número de solicitud: '+req.id);
-    renderRaffles();
-  };
-
-  reader.readAsDataURL(file);
+ const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),file=$('receipt').files[0],qty=quantity();
+ if(!name||!phone){alert('Completa tu nombre y teléfono.');return}
+ if(!qty||qty<2){alert('Selecciona un paquete o indica una cantidad válida de al menos 2 boletos.');return}
+ if(!selectedBank){alert('Selecciona un método de pago.');return}
+ if(!file){alert('Adjunta tu comprobante de pago.');return}
+ if(file.size>1500000){alert('El comprobante no puede superar 1.5 MB.');return}
+ if(!$('acceptTerms').checked){alert('Debes confirmar tus datos.');return}
+ const fresh=getRaffles().find(r=>r.id===currentRaffle.id);
+ if(!fresh||!fresh.active){alert('Esta rifa ya no está activa.');return}
+ const available=availableNumbers(fresh);if(available.length<qty){alert('No hay suficientes boletos disponibles para esa cantidad.');return}
+ const nums=[];for(let i=0;i<qty;i++){const j=Math.floor(Math.random()*available.length);nums.push(available.splice(j,1)[0])}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const requests=getRequests(),req={id:'REQ-'+Date.now(),raffleId:fresh.id,raffleName:fresh.name,name,phone,email:$('buyerEmail').value.trim(),bank:selectedBank.name,amount:totalPrice(),quantity:qty,numbers:nums,receiptName:file.name,receiptType:file.type||'',receiptData:reader.result,status:'pending',createdAt:new Date().toISOString()};
+  requests.unshift(req);write(KEYS.requests,requests);
+  $('purchaseMessage').innerHTML=`<div class="ticket-result"><strong>Solicitud enviada correctamente.</strong><br>Tu solicitud: ${esc(req.id)}<br>Boletos reservados: ${nums.join(', ')}<br><span class="status pending">Pendiente de aprobación</span></div>`;
+  alert('Solicitud enviada. Guarda tu número de solicitud: '+req.id);renderRaffles();
+ };
+ reader.readAsDataURL(file);
 }
-
-/* VERIFICAR BOLETOS */
 function verifyTickets(){
-  const term=$('verifyInput').value.trim().toLowerCase();
-
-  if(!term){
-    alert('Escribe tu teléfono o boleto.');
-    return;
-  }
-
-  const digits=term.replace(/\D/g,'');
-
-  const matches=getRequests().filter(q=>
-    (
-      digits&&
-      String(q.phone||'').replace(/\D/g,'').includes(digits)
-    )||
-    (q.numbers||[]).some(n=>String(n).toLowerCase()===term)
-  );
-
-  $('verifyResults').innerHTML=matches.length
-    ?matches.map(q=>`
-      <div class="ticket">
-        <strong>${esc(q.raffleName)}</strong><br>
-        Solicitud: ${esc(q.id)}<br>
-        Nombre: ${esc(q.name)}<br>
-        Boletos: ${esc((q.numbers||[]).join(', '))}<br>
-        Total: ${money(q.amount)}<br>
-        <span class="status ${esc(q.status)}">
-          ${{pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado',cancelled:'Cancelado'}[q.status]||q.status}
-        </span>
-      </div>
-    `).join('')
-    :'<div class="empty">No encontramos solicitudes con esos datos.</div>';
+ const term=$('verifyInput').value.trim().toLowerCase();if(!term){alert('Escribe tu teléfono o boleto.');return}
+ const digits=term.replace(/\D/g,'');
+ const matches=getRequests().filter(q=>(digits&&String(q.phone||'').replace(/\D/g,'').includes(digits))||(q.numbers||[]).some(n=>String(n).toLowerCase()===term));
+ $('verifyResults').innerHTML=matches.length?matches.map(q=>`<div class="ticket-result"><strong>${esc(q.raffleName)}</strong><br>Solicitud: ${esc(q.id)}<br>Nombre: ${esc(q.name)}<br>Boletos: ${esc((q.numbers||[]).join(', '))}<br>Total: ${money(q.amount)}<br><span class="status ${esc(q.status)}">${({pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado',cancelled:'Cancelado'}[q.status]||esc(q.status))}</span></div>`).join(''):'<div class="empty">No encontramos solicitudes con esos datos.</div>';
 }
-
-/* GANADORES */
 function renderWinners(){
-  const w=read(KEYS.winners,[]);
-
-  const html=w.length
-    ?w.slice().reverse().map(x=>`
-      <article class="winner">
-        ${x.image
-          ?`<img src="${esc(x.image)}" alt="Ganador">`
-          :`<div style="height:175px;display:grid;place-items:center;color:#d5a900;font-size:42px">★</div>`
-        }
-        <div>
-          <b>${esc(x.name)}</b>
-          <small>
-            ${esc(x.raffleName)}<br>
-            Boleto: ${esc(x.number||'—')}
-          </small>
-        </div>
-      </article>
-    `).join('')
-    :'<div class="empty">Aún no hay ganadores registrados.</div>';
-
-  $('winnerList').innerHTML=html;
-  $('winnerListPage').innerHTML=html;
+ const w=read(KEYS.winners,[]);
+ const html=w.length?w.slice().reverse().map(x=>`<article class="winner">${x.image?`<img src="${esc(x.image)}" alt="Ganador">`:`<div style="height:175px;display:grid;place-items:center;color:#d5a900;font-size:42px">★</div>`}<div><b>${esc(x.name)}</b><small>${esc(x.raffleName)}<br>Boleto: ${esc(x.number||'—')}</small></div></article>`).join(''):'<div class="empty">Aún no hay ganadores registrados.</div>';
+ $('winnerList').innerHTML=html;$('winnerListPage').innerHTML=html;
 }
-
-/* ACTUALIZACIÓN EN TIEMPO REAL ENTRE PÁGINAS */
 function refresh(){
-  renderRaffles();
-  renderWinners();
-
-  if(currentRaffle&&$('checkout').classList.contains('show')){
-    currentRaffle=getRaffles().find(r=>r.id===currentRaffle.id)||currentRaffle;
-  }
+ renderRaffles();renderWinners();
+ if(currentRaffle&&$('checkout').classList.contains('show'))currentRaffle=getRaffles().find(r=>r.id===currentRaffle.id)||currentRaffle;
 }
-
-window.addEventListener('storage',refresh);
-window.addEventListener('focus',refresh);
-
-document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)refresh();
-});
-
+window.addEventListener('storage',refresh);window.addEventListener('focus',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 if(channel)channel.onmessage=refresh;
-
-renderRaffles();
-renderWinners();
-
+renderRaffles();renderWinners();
 </script>
 </body>
 </html>
