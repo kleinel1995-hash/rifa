@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,62 +6,425 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>Confirmación de pago | Beltresolution</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--gold:#f5c842;--bg:#080808}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0,#30220a 0,transparent 33%),#080808;color:#fff;font-family:"DM Sans",sans-serif;min-height:100vh}
+body{
+ margin:0;
+ background:radial-gradient(circle at 50% 0,#30220a 0,transparent 33%),#080808;
+ color:#fff;
+ font-family:"DM Sans",sans-serif;
+ min-height:100vh
+}
 .shell{width:min(100%,560px);margin:auto;padding:15px 17px 35px}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--gold)}
-.close{height:42px;width:42px;border:1px solid #765b1a;border-radius:13px;background:#15120a;color:var(--gold);font-size:25px}
-.hero{text-align:center;padding:12px 8px 22px}.eyebrow{font-size:11px;letter-spacing:3px;color:#d9b85e;font-weight:800}
-.orb{height:108px;width:108px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff2b8,#f2b923 20%,#5a3b06 57%,#171006 72%);box-shadow:0 0 0 7px #f5c84216,0 0 40px #e9a51d66}
+.brand{font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--gold)}
+.close{
+ height:42px;width:42px;border:1px solid #765b1a;
+ border-radius:13px;background:#15120a;color:var(--gold);
+ font-size:25px;cursor:pointer
+}
+.hero{text-align:center;padding:12px 8px 22px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#d9b85e;font-weight:800}
+.orb{
+ height:108px;width:108px;border-radius:50%;margin:18px auto;
+ display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 25%,#fff2b8,#f2b923 20%,#5a3b06 57%,#171006 72%);
+ box-shadow:0 0 0 7px #f5c84216,0 0 40px #e9a51d66
+}
 .orb svg{width:51px;height:51px;stroke:#111;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-h1{font-family:"Playfair Display",serif;font-size:clamp(27px,7vw,36px);margin:0;color:#fff4d3}.hero p{color:#bcb5a3;font-size:14px}
-.card{margin-top:16px;padding:19px;background:linear-gradient(145deg,#171717,#0e0e0e);border:1px solid #6b511a;border-radius:22px}
+h1{font-family:"Playfair Display",serif;font-size:clamp(27px,7vw,36px);margin:0;color:#fff4d3}
+.hero p{color:#bcb5a3;font-size:14px}
+.card{
+ margin-top:16px;padding:19px;
+ background:linear-gradient(145deg,#171717,#0e0e0e);
+ border:1px solid #6b511a;border-radius:22px
+}
 .top{display:flex;gap:14px;align-items:center;border-bottom:1px dashed #745a20;padding-bottom:15px}
-.symbol{width:53px;height:53px;display:grid;place-items:center;border-radius:16px;background:#30230b;color:var(--gold);font-size:27px}
-.kicker{font-size:10px;color:#c9a74d;letter-spacing:1.8px;font-weight:800}.prize{font-size:21px;font-weight:900;margin-top:4px}
-.row{display:flex;justify-content:space-between;gap:10px;padding-top:15px}.muted{font-size:12px;color:#aaa}.amount{font-size:24px;font-weight:900;color:var(--gold)}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.heading h2{font-size:14px;margin:0}.pill{font-size:11px;font-weight:900;color:#171006;background:linear-gradient(120deg,#fff0a0,#e8a719);padding:8px 12px;border-radius:30px}
-.tickets{display:flex;flex-wrap:wrap;gap:9px}.ticket{flex:1 1 135px;padding:15px 12px;border:1px solid #d69e1e;border-radius:13px;background:linear-gradient(130deg,#28200e,#0b0b0b);text-align:center}.ticket small{display:block;color:#bca35d;font-size:10px;letter-spacing:2px}.ticket strong{display:block;font-size:31px;letter-spacing:3px;margin-top:4px;color:#fff}
-.validation{background:#211a0a;border-color:#9a741e}.validation strong{color:var(--gold)}.validation p{font-size:12px;color:#c8c0ae}.bar{height:5px;background:#453719;border-radius:10px;overflow:hidden}.bar i{display:block;width:42%;height:100%;background:linear-gradient(90deg,#f5c842,#fff0a3)}
-.personal p{font-size:12px;line-height:1.55;color:#c4c0b5}.qr-frame{width:174px;height:174px;padding:9px;background:#fff;border:3px solid var(--gold);border-radius:16px;margin:17px auto;display:grid;place-items:center}#qrcode{width:100%;height:100%;display:grid;place-items:center}#qrcode img,#qrcode canvas{max-width:100%;max-height:100%}
-.url{font-size:10px;color:#9c927a;text-align:center;overflow-wrap:anywhere}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.btn{border-radius:12px;padding:12px 8px;font:800 12px "DM Sans",sans-serif;cursor:pointer;border:1px solid #94701e;background:#17140d;color:var(--gold)}.btn.main{background:linear-gradient(120deg,#ffe98d,#e9a917);color:#171006}
+.symbol{
+ width:53px;height:53px;display:grid;place-items:center;
+ border-radius:16px;background:#30230b;color:var(--gold);font-size:27px
+}
+.kicker{font-size:10px;color:#c9a74d;letter-spacing:1.8px;font-weight:800}
+.prize{font-size:21px;font-weight:900;margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:10px;padding-top:15px}
+.muted{font-size:12px;color:#aaa}
+.amount{font-size:24px;font-weight:900;color:var(--gold)}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.heading h2{font-size:14px;margin:0}
+.pill{
+ font-size:11px;font-weight:900;color:#171006;
+ background:linear-gradient(120deg,#fff0a0,#e8a719);
+ padding:8px 12px;border-radius:30px
+}
+.tickets{display:flex;flex-wrap:wrap;gap:9px}
+.ticket{
+ flex:1 1 135px;padding:15px 12px;border:1px solid #d69e1e;
+ border-radius:13px;background:linear-gradient(130deg,#28200e,#0b0b0b);
+ text-align:center
+}
+.ticket small{display:block;color:#bca35d;font-size:10px;letter-spacing:2px}
+.ticket strong{display:block;font-size:31px;letter-spacing:3px;margin-top:4px;color:#fff}
+.validation{background:#211a0a;border-color:#9a741e}
+.validation strong{color:var(--gold)}
+.validation p{font-size:12px;color:#c8c0ae}
+.bar{height:5px;background:#453719;border-radius:10px;overflow:hidden}
+.bar i{display:block;width:42%;height:100%;background:linear-gradient(90deg,#f5c842,#fff0a3)}
+.validation.approved{border-color:#278b4a;background:#102016}
+.validation.approved strong{color:#65e28b}
+.validation.approved .bar i{width:100%;background:#42d878}
+.validation.rejected{border-color:#a83c3c;background:#241010}
+.validation.rejected strong{color:#ff7777}
+.validation.rejected .bar i{width:100%;background:#e34b4b}
+.personal p{font-size:12px;line-height:1.55;color:#c4c0b5}
+.qr-frame{
+ width:174px;height:174px;padding:9px;background:#fff;
+ border:3px solid var(--gold);border-radius:16px;
+ margin:17px auto;display:grid;place-items:center
+}
+#qrcode{width:100%;height:100%;display:grid;place-items:center}
+#qrcode img,#qrcode canvas{max-width:100%;max-height:100%}
+.url{font-size:10px;color:#9c927a;text-align:center;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.btn{
+ border-radius:12px;padding:12px 8px;font:800 12px "DM Sans",sans-serif;
+ cursor:pointer;border:1px solid #94701e;background:#17140d;color:var(--gold)
+}
+.btn.main{background:linear-gradient(120deg,#ffe98d,#e9a917);color:#171006}
 .footer{text-align:center;font-size:10px;line-height:1.6;color:#777;margin:18px 12px 0}
+.error{
+ padding:18px;text-align:center;border:1px solid #8d3a3a;
+ background:#241010;border-radius:15px;color:#ffb2b2;
+ font-size:13px;line-height:1.6
+}
 @media(max-width:380px){.actions{grid-template-columns:1fr}}
-@media print{body{background:#fff;color:#111}.nav,.actions,.footer{display:none}.card{break-inside:avoid}}
+@media print{
+ body{background:#fff;color:#111}
+ .nav,.actions,.footer{display:none}
+ .card{break-inside:avoid}
+}
 </style>
 </head>
+
 <body>
 <main class="shell">
-<nav class="nav"><div class="brand">♛ BELTRESOLUTION <span>RIFAS</span></div><button class="close" id="closeBtn" aria-label="Cerrar">×</button></nav>
-<header class="hero"><div class="eyebrow">CONFIRMACIÓN DE SOLICITUD</div><div class="orb"><svg viewBox="0 0 64 64"><path d="M12 33l13 13L53 17"/></svg></div><h1>¡Comprobante recibido!</h1><p>Tu solicitud fue registrada correctamente.</p></header>
-<section class="card"><div class="top"><div class="symbol">♛</div><div><div class="kicker">PARTICIPACIÓN PARA</div><div class="prize" id="prizeName">Rifa</div></div></div><div class="row"><div><div class="muted">Total enviado</div><div class="muted">Pago reportado</div></div><div class="amount" id="amount">RD$ 0.00</div></div></section>
-<section class="card"><div class="heading"><h2>🎟 TUS BOLETOS</h2><span class="pill" id="ticketCount">0 BOLETOS</span></div><div class="tickets" id="ticketList"></div></section>
-<section class="card validation"><strong>PENDIENTE DE VALIDACIÓN</strong><p>Estamos revisando tu comprobante. Tus boletos quedarán confirmados cuando el pago sea validado.</p><div class="bar"><i></i></div><p>Tiempo estimado de revisión: <strong>12 a 24 horas</strong></p><div class="muted" id="requestId"></div></section>
-<section class="card personal"><strong style="color:var(--gold)">CONSULTA TUS BOLETOS</strong><p>Escanea este código QR o copia tu enlace personal para consultar tus boletos y revisar el estado de tu pago.</p><div class="qr-frame"><div id="qrcode"></div></div><div class="url" id="urlPreview"></div><div class="actions"><button class="btn main" id="copyLink">Copiar mi enlace</button><button class="btn" id="saveReceipt">Guardar comprobante</button></div></section>
+
+<nav class="nav">
+ <div class="brand">♛ BELTRESOLUTION <span>RIFAS</span></div>
+ <button class="close" id="closeBtn" aria-label="Cerrar">×</button>
+</nav>
+
+<header class="hero">
+ <div class="eyebrow">CONFIRMACIÓN DE SOLICITUD</div>
+ <div class="orb">
+  <svg viewBox="0 0 64 64">
+   <path d="M12 33l13 13L53 17"/>
+  </svg>
+ </div>
+ <h1 id="mainTitle">¡Comprobante recibido!</h1>
+ <p id="mainDescription">Tu solicitud fue registrada correctamente.</p>
+</header>
+
+<section class="card">
+ <div class="top">
+  <div class="symbol">♛</div>
+  <div>
+   <div class="kicker">PARTICIPACIÓN PARA</div>
+   <div class="prize" id="prizeName">Cargando...</div>
+  </div>
+ </div>
+
+ <div class="row">
+  <div>
+   <div class="muted">Total enviado</div>
+   <div class="muted">Pago reportado</div>
+  </div>
+  <div class="amount" id="amount">RD$ 0.00</div>
+ </div>
+</section>
+
+<section class="card">
+ <div class="heading">
+  <h2>🎟 TUS BOLETOS</h2>
+  <span class="pill" id="ticketCount">0 BOLETOS</span>
+ </div>
+ <div class="tickets" id="ticketList"></div>
+</section>
+
+<section class="card validation" id="validation">
+ <strong id="statusTitle">PENDIENTE DE VALIDACIÓN</strong>
+ <p id="statusDescription">
+  Estamos revisando tu comprobante. Tus boletos quedarán confirmados cuando el pago sea validado.
+ </p>
+ <div class="bar"><i id="statusBar"></i></div>
+ <p>Tiempo estimado de revisión: <strong>12 a 24 horas</strong></p>
+ <div class="muted" id="requestId"></div>
+</section>
+
+<section class="card personal">
+ <strong style="color:var(--gold)">CONSULTA TUS BOLETOS</strong>
+ <p>
+  Escanea este código QR o copia tu enlace personal para consultar tus boletos y revisar el estado de tu pago.
+ </p>
+
+ <div class="qr-frame">
+  <div id="qrcode"></div>
+ </div>
+
+ <div class="url" id="urlPreview"></div>
+
+ <div class="actions">
+  <button class="btn main" id="copyLink">Copiar mi enlace</button>
+  <button class="btn" id="saveReceipt">Guardar comprobante</button>
+ </div>
+</section>
+
 <p class="footer">Beltresolution Rifas · Guarda esta pantalla.</p>
+
 </main>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script>
-const p=new URLSearchParams(location.search);
-const raffle=p.get('premio')||'Rifa'; const amount=Number(p.get('monto')||0);
-const nums=(p.get('numeros')||'').split(',').map(x=>x.trim()).filter(Boolean);
-const link=p.get('enlace')||location.href; const req=p.get('solicitud')||'';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('prizeName').textContent=raffle;
-document.getElementById('amount').textContent='RD$ '+amount.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById('ticketCount').textContent=nums.length+(nums.length===1?' BOLETO':' BOLETOS');
-document.getElementById('ticketList').innerHTML=nums.map((n,i)=>'<div class="ticket"><small>BOLETO '+(i+1)+'</small><strong>'+esc(n)+'</strong></div>').join('');
-document.getElementById('urlPreview').textContent=link;
-document.getElementById('requestId').textContent=req?'Número de solicitud: '+req:'';
-if(window.QRCode)new QRCode(document.getElementById('qrcode'),{text:link,width:148,height:148,colorDark:'#17134d',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
-document.getElementById('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(link);alert('Enlace copiado correctamente')}catch(e){const a=document.createElement('textarea');a.value=link;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Enlace copiado')}};
-document.getElementById('saveReceipt').onclick=()=>window.print();
-document.getElementById('closeBtn').onclick=()=>{if(history.length>1)history.back();else location.href='index.html'};
+const KEYS = {
+ requests: 'rlrd_requests'
+};
+
+const $ = id => document.getElementById(id);
+
+const params = new URLSearchParams(window.location.search);
+const requestId = params.get('id') || params.get('solicitud') || '';
+
+function readRequests(){
+ try{
+  const data = JSON.parse(localStorage.getItem(KEYS.requests) || '[]');
+  return Array.isArray(data) ? data : [];
+ }catch(error){
+  return [];
+ }
+}
+
+function money(value){
+ return 'RD$ ' + Number(value || 0).toLocaleString('es-DO',{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function getNumbers(req){
+ if(Array.isArray(req.numbers)){
+  return req.numbers;
+ }
+
+ if(typeof req.numbers === 'string'){
+  return req.numbers.split(',').map(x => x.trim()).filter(Boolean);
+ }
+
+ return [];
+}
+
+function updateStatus(status){
+ const box = $('validation');
+ const title = $('statusTitle');
+ const description = $('statusDescription');
+ const bar = $('statusBar');
+
+ box.classList.remove('approved','rejected');
+
+ switch(String(status || 'pending').toLowerCase()){
+
+  case 'approved':
+  case 'aprobada':
+  case 'aprobado':
+   box.classList.add('approved');
+   title.textContent = '¡PAGO VALIDADO!';
+   description.textContent =
+    'Tu pago fue aprobado. Tu participación ha sido confirmada correctamente.';
+   bar.style.width = '100%';
+   $('mainTitle').textContent = '¡Participación confirmada!';
+   $('mainDescription').textContent =
+    'Tu pago fue validado correctamente. ¡Mucha suerte!';
+   break;
+
+  case 'rejected':
+  case 'rechazada':
+  case 'rechazado':
+   box.classList.add('rejected');
+   title.textContent = 'PAGO NO VALIDADO';
+   description.textContent =
+    'Tu comprobante no pudo ser validado. Comunícate con la administración para recibir asistencia.';
+   bar.style.width = '100%';
+   $('mainTitle').textContent = 'Solicitud no validada';
+   $('mainDescription').textContent =
+    'Por favor, comunícate con la administración.';
+   break;
+
+  case 'cancelled':
+  case 'cancelada':
+  case 'cancelado':
+   box.classList.add('rejected');
+   title.textContent = 'SOLICITUD CANCELADA';
+   description.textContent =
+    'Esta solicitud fue cancelada. Comunícate con la administración si necesitas ayuda.';
+   bar.style.width = '100%';
+   $('mainTitle').textContent = 'Solicitud cancelada';
+   $('mainDescription').textContent = 'Tu solicitud ya no está activa.';
+   break;
+
+  default:
+   title.textContent = 'PENDIENTE DE VALIDACIÓN';
+   description.textContent =
+    'Estamos revisando tu comprobante. Tus boletos quedarán confirmados cuando el pago sea validado.';
+   bar.style.width = '42%';
+   $('mainTitle').textContent = '¡Comprobante recibido!';
+   $('mainDescription').textContent =
+    'Tu solicitud fue registrada correctamente.';
+ }
+}
+
+function showError(message){
+ $('prizeName').textContent = 'Solicitud no encontrada';
+ $('amount').textContent = 'RD$ 0.00';
+ $('ticketCount').textContent = '0 BOLETOS';
+ $('ticketList').innerHTML =
+  '<div class="error">' + message + '</div>';
+
+ $('statusTitle').textContent = 'NO SE ENCONTRÓ LA SOLICITUD';
+ $('statusDescription').textContent =
+  'Verifica que hayas abierto el enlace correcto.';
+ $('requestId').textContent = requestId
+  ? 'ID: ' + requestId
+  : 'No se recibió un número de solicitud.';
+
+ $('urlPreview').textContent = window.location.href;
+}
+
+function loadConfirmation(){
+
+ if(!requestId){
+  showError('No recibimos el número de solicitud. Regresa a la página de rifas y verifica tu compra.');
+  return;
+ }
+
+ const requests = readRequests();
+
+ const req = requests.find(item =>
+  String(item.id) === String(requestId)
+ );
+
+ if(!req){
+  showError('No encontramos esta solicitud en este navegador. Comprueba que abriste la confirmación desde el mismo sitio donde realizaste la compra.');
+  return;
+ }
+
+ const raffle = req.raffleName || req.raffle || 'Rifa';
+ const amount = req.amount || 0;
+ const numbers = getNumbers(req);
+
+ $('prizeName').textContent = raffle;
+ $('amount').textContent = money(amount);
+
+ $('ticketCount').textContent =
+  numbers.length + (numbers.length === 1 ? ' BOLETO' : ' BOLETOS');
+
+ if(numbers.length){
+  $('ticketList').innerHTML = numbers.map((number,index) => {
+   const ticket = document.createElement('div');
+   ticket.className = 'ticket';
+
+   const small = document.createElement('small');
+   small.textContent = 'BOLETO ' + (index + 1);
+
+   const strong = document.createElement('strong');
+   strong.textContent = number;
+
+   ticket.appendChild(small);
+   ticket.appendChild(strong);
+
+   return ticket.outerHTML;
+  }).join('');
+ }else{
+  $('ticketList').innerHTML =
+   '<div class="error">Todavía no hay números de boletos registrados en esta solicitud.</div>';
+ }
+
+ $('requestId').textContent = 'Número de solicitud: ' + req.id;
+
+ updateStatus(req.status);
+
+ const link = window.location.href;
+ $('urlPreview').textContent = link;
+
+ if(window.QRCode){
+  $('qrcode').innerHTML = '';
+
+  new QRCode($('qrcode'),{
+   text:link,
+   width:148,
+   height:148,
+   colorDark:'#17134d',
+   colorLight:'#ffffff',
+   correctLevel:QRCode.CorrectLevel.H
+  });
+ }else{
+  $('qrcode').textContent = 'No se pudo cargar el código QR.';
+ }
+}
+
+$('copyLink').onclick = async function(){
+ const link = window.location.href;
+
+ try{
+  await navigator.clipboard.writeText(link);
+  alert('Enlace copiado correctamente.');
+ }catch(error){
+  const input = document.createElement('textarea');
+  input.value = link;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand('copy');
+  input.remove();
+  alert('Enlace copiado.');
+ }
+};
+
+$('saveReceipt').onclick = function(){
+ window.print();
+};
+
+$('closeBtn').onclick = function(){
+ if(history.length > 1){
+  history.back();
+ }else{
+  window.location.href = 'index.html';
+ }
+};
+
+loadConfirmation();
+
+/* Actualiza el estado si la solicitud cambia en otra pestaña
+   del mismo navegador y dominio. */
+window.addEventListener('storage',function(event){
+ if(event.key === KEYS.requests){
+  loadConfirmation();
+ }
+});
+
+/* También escucha los cambios del canal de sincronización. */
+if('BroadcastChannel' in window){
+ const channel = new BroadcastChannel('rlrd_sync');
+
+ channel.onmessage = function(){
+  loadConfirmation();
+ };
+}
 </script>
-</body></html>
+
+</body>
+</html>
