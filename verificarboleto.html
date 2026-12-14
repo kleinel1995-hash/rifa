@@ -4,1340 +4,584 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050505">
-<title>Verificar mis boletos | Beltresolution</title>
+<meta name="theme-color" content="#080808">
+<title>Mis boletos | Beltresolution</title>
 
 <style>
 :root{
-  --bg:#050505;
-  --panel:#101010;
-  --panel2:#171717;
+  --bg:#080808;
+  --card:#111;
   --gold:#ffd21f;
-  --gold2:#e99e00;
+  --gold2:#bd8500;
   --white:#fff;
-  --muted:#bdbdbd;
-  --green:#16c653;
-  --red:#ff6262;
-  --line:#8c6810;
+  --muted:#aaa;
+  --green:#19c963;
+  --red:#ff5555;
 }
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
 body{
   margin:0;
-  min-height:100vh;
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  zoom:.80;
   background:
-    radial-gradient(ellipse at 100% 45%,#5a3a071c 0,transparent 35%),
-    radial-gradient(ellipse at 0 0,#9a6a1018 0,transparent 30%),
-    #050505;
+    radial-gradient(ellipse at 50% -10%,#76520b55,transparent 45%),
+    #080808;
+  color:white;
+  font-family:Arial,Helvetica,sans-serif;
 }
-
-body:before,body:after{
-  content:"";
-  position:fixed;
-  z-index:-1;
-  pointer-events:none;
-  width:150px;
-  height:100vh;
-  background-image:radial-gradient(#e8ad19 1.5px,transparent 2px);
-  background-size:15px 15px;
-  opacity:.4;
-}
-
-body:before{left:-75px;top:0}
-body:after{right:-80px;bottom:0}
-
 button,input,select{font:inherit}
 button{cursor:pointer}
-
 .page{
-  width:min(100%,900px);
+  width:min(100% - 28px,850px);
   margin:auto;
-  padding:0 20px 35px;
+  padding-bottom:35px;
 }
-
-.header{
-  min-height:100px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  border-bottom:2px solid #a77d0b;
-  padding:14px 0 12px;
-}
-
-.ticket-logo{
-  width:70px;
-  height:60px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  color:var(--gold);
-  font-size:49px;
-  filter:drop-shadow(0 0 7px #d99b00);
-}
-
-.heading{flex:1;min-width:0}
-
-.heading h1{
-  margin:0;
-  font-size:clamp(21px,4vw,38px);
-  font-weight:900;
-  letter-spacing:-1px;
-}
-
-.heading h1 span{color:var(--gold)}
-
-.heading-line{
-  height:2px;
-  margin-top:17px;
-  background:linear-gradient(90deg,var(--gold),transparent);
-}
-
-.home-button{
-  width:46px;
-  height:46px;
-  flex-shrink:0;
-  border:2px solid #9d7917;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#090909;
-  color:var(--gold);
-  font-size:24px;
-  box-shadow:0 0 10px #e2a90035;
-  text-decoration:none;
-}
-
-.search-area{padding:26px 0 16px}
-
-.select-wrap{
-  position:relative;
-  margin-bottom:20px;
-}
-
-.select-wrap:before{
-  content:"🎲";
-  position:absolute;
-  left:20px;
-  top:50%;
-  transform:translateY(-50%);
-  font-size:30px;
-  pointer-events:none;
-}
-
-.select-wrap:after{
-  content:"";
-  position:absolute;
-  right:22px;
-  top:43%;
-  width:12px;
-  height:12px;
-  border-right:4px solid var(--gold);
-  border-bottom:4px solid var(--gold);
-  transform:rotate(45deg);
-  pointer-events:none;
-}
-
-select{
-  width:100%;
-  height:76px;
-  padding:0 55px 0 100px;
-  appearance:none;
-  color:#fff;
-  background:#050505;
-  border:2px solid var(--gold);
-  border-radius:22px;
-  font-size:clamp(16px,2.5vw,27px);
-  font-weight:600;
-  outline:none;
-  box-shadow:0 0 10px #d8a30020;
-}
-
-label.search-label{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin:0 0 11px 8px;
-  font-size:clamp(15px,2.4vw,24px);
-  font-weight:600;
-}
-
-.phone-icon{
-  font-size:29px;
-  color:var(--gold);
-}
-
-.search-row{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 180px;
-  gap:14px;
-}
-
-.input-wrap{position:relative}
-
-.input-wrap input{
-  width:100%;
-  height:82px;
-  padding:0 48px 0 30px;
-  border:2px solid var(--gold);
-  border-radius:21px;
-  background:#050505;
-  color:white;
-  font-size:clamp(23px,4vw,40px);
-  font-weight:800;
-  letter-spacing:1px;
-  outline:none;
-  box-shadow:0 0 10px #d8a30020;
-}
-
-.input-wrap input:focus,select:focus{
-  box-shadow:0 0 0 3px #ffd21f25,0 0 15px #ffd21f35;
-}
-
-.clear{
-  position:absolute;
-  right:12px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:transparent;
-  color:#aaa;
-  font-size:24px;
-  line-height:1;
-  padding:4px;
-}
-
-.search-button{
-  min-height:60px;
-  align-self:center;
-  border:2px solid #ffe16b;
-  border-radius:15px;
-  padding:8px 10px;
-  color:#080808;
-  background:linear-gradient(145deg,#fff17a,#ffc400 65%,#e9a000);
-  font-size:17px;
-  font-weight:1000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  box-shadow:0 4px 13px #dba40035,inset 0 2px 3px #fff;
-}
-
-.search-button:active{transform:scale(.97)}
-
-.magnify{
-  width:22px;
-  height:22px;
-  flex-shrink:0;
-  border:3px solid #080808;
-  border-radius:50%;
-  position:relative;
-}
-
-.magnify:after{
-  content:"";
-  position:absolute;
-  width:13px;
-  height:3px;
-  background:#080808;
-  right:-11px;
-  bottom:-5px;
-  transform:rotate(48deg);
-  border-radius:5px;
-}
-
-.info-box{
-  display:grid;
-  grid-template-columns:75px 3px minmax(0,1fr);
-  gap:19px;
-  align-items:center;
-  margin:23px -5px 20px;
-  padding:19px 20px;
-  border:2px solid #444;
-  border-radius:23px;
-  background:linear-gradient(145deg,#171717,#080808);
-  box-shadow:0 7px 20px #0008;
-}
-
-.info-symbol{
-  font-size:55px;
-  color:var(--gold);
-  text-align:center;
-  font-weight:800;
-}
-
-.info-divider{
-  width:3px;
-  height:100%;
-  min-height:115px;
-  background:var(--gold);
-  border-radius:5px;
-}
-
-.info-copy{
-  font-size:clamp(14px,2vw,21px);
-  line-height:1.4;
-  color:#eee;
-}
-
-.info-copy p{margin:0 0 7px}
-.info-copy p:last-child{margin-bottom:0}
-.info-copy strong{color:var(--gold)}
-
-.message{
-  display:none;
-  margin:14px 0;
-  padding:13px 16px;
-  border:1px solid #886713;
-  border-radius:12px;
-  background:#171306;
-  color:#ffe17a;
-  font-size:13px;
-  line-height:1.5;
-}
-
-.message.show{display:block}
-
-.result-card{
-  margin:20px -10px 0;
-  padding:22px 24px 19px;
-  border:3px solid var(--gold);
-  border-radius:35px;
-  background:
-    radial-gradient(ellipse at 0 55%,#b17a0b36,transparent 36%),
-    radial-gradient(ellipse at 100% 100%,#b17a0b28,transparent 35%),
-    linear-gradient(145deg,#171717,#050505 60%,#111);
-  box-shadow:
-    0 0 12px #ffd21f9c,
-    0 0 28px #d49b0045,
-    inset 0 0 16px #ffd21f10;
-}
-
-.result-top{
+header{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  padding:22px 0;
+  border-bottom:1px solid #785a13;
+}
+.brand{
+  display:flex;
+  align-items:center;
   gap:12px;
-  margin-bottom:17px;
 }
-
-.raffle-name{
-  flex:1;
-  min-width:0;
-  min-height:65px;
-  padding:10px 19px;
-  border-radius:45px;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  color:#080808;
-  background:linear-gradient(135deg,#ffdc17,#fff078 48%,#e8a000);
-  font-size:clamp(17px,3vw,29px);
-  font-weight:1000;
-  line-height:1.1;
-}
-
-.raffle-name .ticket-symbol{
-  font-size:32px;
-  filter:grayscale(1);
-  color:#111;
-}
-
-.active-pill{
-  flex-shrink:0;
-  min-height:62px;
-  padding:8px 18px;
-  border-radius:40px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  background:linear-gradient(145deg,#19d34e,#087b25);
-  border:2px solid #20e75b;
-  color:#fff;
-  font-size:clamp(14px,2.2vw,22px);
-  font-weight:1000;
-  box-shadow:0 0 12px #00df4545;
-}
-
-.active-pill.pending{
-  background:linear-gradient(145deg,#a77c14,#58400a);
-  border-color:#e6b833;
-}
-
-.active-pill.rejected{
-  background:linear-gradient(145deg,#a62a2a,#551010);
-  border-color:#ff6666;
-}
-
-.check-circle{
-  width:33px;
-  height:33px;
-  border:3px solid white;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  line-height:1;
-}
-
-.result-main{
-  display:grid;
-  grid-template-columns:1.05fr 1fr;
-  gap:19px;
-  align-items:center;
-}
-
-.car-photo{
-  width:100%;
-  height:245px;
-  object-fit:contain;
-  display:block;
-  filter:drop-shadow(0 8px 10px #000);
-  border-radius:10px;
-}
-
-.details{display:grid;gap:14px}
-
-.detail{
-  display:grid;
-  grid-template-columns:45px minmax(0,1fr);
-  gap:11px;
-  align-items:center;
-  font-size:clamp(14px,2vw,21px);
-  line-height:1.2;
-  overflow-wrap:anywhere;
-}
-
-.detail-icon{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#111;
-  background:linear-gradient(145deg,#ffe05b,#d99b00);
-  font-size:22px;
-}
-
-.detail-label{
-  display:block;
-  margin-bottom:3px;
-  color:#ddd;
-}
-
-.detail-value{
-  display:block;
-  color:#fff;
-}
-
-.ticket-heading{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin:23px 0 17px;
+.logo{
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  border:1px solid var(--gold);
+  border-radius:14px;
+  font-size:27px;
   color:var(--gold);
-  font-size:clamp(18px,2.5vw,26px);
-  font-weight:1000;
+  box-shadow:0 0 15px #ffd21f30;
 }
-
-.ticket-heading:before,.ticket-heading:after{
-  content:"";
-  height:2px;
-  flex:1;
-  background:linear-gradient(90deg,transparent,#d6a400);
-}
-
-.ticket-heading:after{
-  background:linear-gradient(90deg,#d6a400,transparent);
-}
-
-.ticket-heading span{white-space:nowrap}
-
-.ticket-list{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:10px;
-}
-
-.ticket-number{
-  min-width:min(100%,500px);
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  overflow:hidden;
-  border:2px solid var(--gold);
-  border-radius:38px;
-  background:#090909;
-  box-shadow:0 0 8px #d9a00035;
-}
-
-.ticket-number strong{
-  padding:10px 12px;
-  text-align:center;
-  color:var(--gold);
-  font-size:clamp(23px,4vw,38px);
+.brand h1{
+  margin:0;
+  font-size:19px;
+  font-weight:900;
   letter-spacing:1px;
 }
-
-.ticket-status{
+.brand h1 span{color:var(--gold)}
+.brand small{
+  display:block;
+  color:#aaa;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:5px;
+}
+.home{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  color:var(--gold);
+  border:1px solid #9c7518;
+  border-radius:50%;
+  text-decoration:none;
+  font-size:22px;
+}
+.hero{
+  text-align:center;
+  padding:35px 5px 25px;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+.hero h2{
+  font-size:clamp(27px,6vw,45px);
+  margin:13px 0 10px;
+  font-weight:1000;
+}
+.hero h2 span{color:var(--gold)}
+.hero p{
+  color:#aaa;
+  font-size:14px;
+  line-height:1.6;
+  margin:0;
+}
+.search-card{
+  padding:22px;
+  background:linear-gradient(145deg,#191919,#0c0c0c);
+  border:1px solid #9a7418;
+  border-radius:22px;
+  box-shadow:0 12px 35px #0008;
+}
+.section-title{
+  font-size:15px;
+  font-weight:900;
+  margin-bottom:17px;
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:8px 7px;
-  background:linear-gradient(145deg,#29220c,#080808);
-  color:var(--gold);
-  font-size:clamp(14px,2.2vw,22px);
-  font-weight:1000;
-  text-align:center;
+  gap:9px;
 }
-
-.ticket-status .check-small{
-  width:24px;
-  height:24px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
+.section-title span{color:var(--gold)}
+label{
+  display:block;
+  color:#ddd;
+  font-size:12px;
+  margin-bottom:9px;
+  font-weight:bold;
+}
+select,input{
+  width:100%;
+  height:53px;
+  padding:0 15px;
+  background:#070707;
+  border:1px solid #5d4a17;
+  border-radius:12px;
+  color:white;
+  outline:none;
   font-size:15px;
 }
-
-.ticket-status.pendiente{color:#ffe17b}
-.ticket-status.rechazado,.ticket-status.cancelado{color:#ff7777}
-
-.no-result{
-  padding:23px;
-  text-align:center;
-  color:#bbb;
-  border:1px dashed #8b6b17;
-  border-radius:13px;
-  font-size:14px;
-  line-height:1.5;
+select:focus,input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #ffd21f20;
 }
-
-.footer{
-  padding:23px 0 5px;
+.field{margin-bottom:17px}
+.search-row{
+  display:grid;
+  grid-template-columns:1fr 125px;
+  gap:9px;
+}
+.search-button{
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#fff078,#ffc400,#d89500);
+  color:#111;
+  font-weight:1000;
+  font-size:13px;
+  box-shadow:0 4px 15px #e9a90030;
+}
+.search-button:active{transform:scale(.97)}
+.hint{
+  margin-top:15px;
+  padding:13px;
+  background:#1b1709;
+  border:1px solid #54410e;
+  border-radius:12px;
+  color:#c9b979;
+  font-size:11px;
+  line-height:1.6;
+}
+.message{
+  display:none;
+  margin-top:13px;
+  padding:13px;
+  background:#291e08;
+  border:1px solid #a57a17;
+  border-radius:10px;
+  color:#ffe17a;
+  font-size:13px;
+}
+.message.show{display:block}
+#result{padding-top:23px}
+.empty{
   text-align:center;
-  color:#777;
+  padding:30px 15px;
+  border:1px dashed #725816;
+  border-radius:16px;
+  color:#aaa;
+  font-size:13px;
+  line-height:1.6;
+}
+.result-card{
+  margin-bottom:20px;
+  overflow:hidden;
+  border:1px solid #c39414;
+  border-radius:21px;
+  background:linear-gradient(145deg,#181818,#090909);
+  box-shadow:0 8px 30px #0009;
+}
+.result-header{
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(100deg,#332708,#15120a);
+  border-bottom:1px solid #705514;
+}
+.raffle-name{
+  font-size:16px;
+  font-weight:1000;
+  color:#ffe16a;
+  overflow-wrap:anywhere;
+}
+.status{
+  padding:8px 12px;
+  border-radius:30px;
+  background:#125c2c;
+  border:1px solid #27d86a;
   font-size:10px;
-  letter-spacing:1.5px;
+  font-weight:1000;
+  white-space:nowrap;
 }
-
-/* CELULARES */
-@media(max-width:650px){
-
-  body{zoom:.80}
-
-  .page{padding:0 12px 25px}
-
-  .header{
-    min-height:76px;
-    gap:7px;
-    padding:9px 0;
-  }
-
-  .ticket-logo{
-    width:43px;
-    height:47px;
-    font-size:34px;
-  }
-
-  .heading h1{
-    font-size:clamp(17px,5vw,24px);
-    letter-spacing:-.5px;
-  }
-
-  .heading-line{margin-top:12px}
-
-  .home-button{
-    width:37px;
-    height:37px;
-    font-size:20px;
-  }
-
-  .search-area{padding-top:18px}
-
-  .select-wrap{margin-bottom:15px}
-
-  .select-wrap:before{
-    left:13px;
-    font-size:24px;
-  }
-
-  .select-wrap:after{
-    right:16px;
-    width:9px;
-    height:9px;
-    border-width:3px;
-  }
-
-  select{
-    height:60px;
-    padding:0 38px 0 58px;
-    border-width:2px;
-    border-radius:17px;
-    font-size:16px;
-  }
-
-  label.search-label{
-    font-size:15px;
-    gap:8px;
-    margin:0 0 9px 4px;
-  }
-
-  .phone-icon{font-size:23px}
-
-  .search-row{
-    grid-template-columns:minmax(0,1fr) 90px;
-    gap:8px;
-  }
-
-  .input-wrap input{
-    height:62px;
-    padding:0 30px 0 15px;
-    border-width:2px;
-    border-radius:15px;
-    font-size:23px;
-  }
-
-  .clear{
-    right:7px;
-    font-size:21px;
-  }
-
-  .search-button{
-    min-height:48px;
-    border-radius:12px;
-    padding:6px 5px;
-    gap:6px;
-    font-size:12px;
-  }
-
-  .magnify{
-    width:18px;
-    height:18px;
-    border-width:2px;
-  }
-
-  .magnify:after{
-    width:11px;
-    height:2px;
-    right:-9px;
-    bottom:-4px;
-  }
-
-  .info-box{
-    grid-template-columns:40px 2px 1fr;
-    gap:10px;
-    margin:17px 0;
-    padding:13px 9px;
-    border-radius:17px;
-  }
-
-  .info-symbol{font-size:36px}
-
-  .info-divider{
-    min-height:110px;
-    width:2px;
-  }
-
-  .info-copy{
-    font-size:12px;
-    line-height:1.4;
-  }
-
-  .result-card{
-    margin:15px -3px 0;
-    padding:12px 10px 14px;
-    border-width:2px;
-    border-radius:23px;
-  }
-
-  .result-top{
-    gap:6px;
-    margin-bottom:11px;
-  }
-
-  .raffle-name{
-    min-height:46px;
-    padding:7px 9px;
-    gap:6px;
-    font-size:14px;
-  }
-
-  .raffle-name .ticket-symbol{font-size:21px}
-
-  .active-pill{
-    min-height:42px;
-    padding:5px 7px;
-    gap:5px;
-    font-size:11px;
-  }
-
-  .check-circle{
-    width:23px;
-    height:23px;
-    border-width:2px;
-    font-size:15px;
-  }
-
-  .result-main{
+.status.pending{
+  background:#57420d;
+  border-color:#d7a927;
+}
+.status.rejected,.status.cancelled{
+  background:#511616;
+  border-color:#ef5555;
+}
+.result-content{
+  display:grid;
+  grid-template-columns:42% 1fr;
+  gap:17px;
+  padding:17px;
+}
+.photo{
+  width:100%;
+  height:210px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#080808;
+}
+.details{
+  display:grid;
+  align-content:center;
+  gap:14px;
+}
+.detail{
+  padding-bottom:10px;
+  border-bottom:1px solid #292929;
+}
+.detail small{
+  display:block;
+  color:#999;
+  font-size:10px;
+  margin-bottom:5px;
+}
+.detail strong{
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.ticket-section{
+  padding:0 17px 18px;
+}
+.ticket-title{
+  text-align:center;
+  color:var(--gold);
+  font-size:13px;
+  font-weight:1000;
+  letter-spacing:2px;
+  padding:14px 0;
+  border-top:1px solid #594515;
+}
+.tickets{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:9px;
+}
+.ticket{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:12px 7px;
+  border:1px solid #99730e;
+  border-radius:12px;
+  background:#0b0b0b;
+}
+.ticket strong{
+  font-size:23px;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+.ticket span{
+  margin-top:6px;
+  font-size:10px;
+  font-weight:bold;
+}
+.ticket.approved span{color:var(--green)}
+.ticket.pending span{color:#ffdc63}
+.ticket.rejected span,.ticket.cancelled span{color:var(--red)}
+footer{
+  text-align:center;
+  padding:30px 0 5px;
+  color:#666;
+  font-size:10px;
+  letter-spacing:2px;
+}
+@media(max-width:560px){
+  .page{width:calc(100% - 22px)}
+  header{padding:15px 0}
+  .brand h1{font-size:16px}
+  .search-card{padding:16px}
+  .hero{padding:28px 3px 20px}
+  .result-content{
     grid-template-columns:1fr 1fr;
-    gap:7px;
+    gap:10px;
+    padding:12px;
   }
-
-  .car-photo{height:165px}
-
-  .details{
-    grid-template-columns:1fr;
-    gap:9px;
-  }
-
-  .detail{
-    grid-template-columns:28px minmax(0,1fr);
-    gap:5px;
-    font-size:10px;
-  }
-
-  .detail-icon{
-    width:27px;
-    height:27px;
-    font-size:14px;
-  }
-
-  .ticket-heading{
-    gap:6px;
-    margin:17px 0 11px;
-    font-size:15px;
-  }
-
-  .ticket-number{
-    min-width:100%;
-    border-width:2px;
-  }
-
-  .ticket-number strong{
-    padding:8px 4px;
-    font-size:23px;
-  }
-
-  .ticket-status{
-    font-size:12px;
-    gap:4px;
-    padding:6px 4px;
-  }
-
-  .ticket-status .check-small{
-    width:19px;
-    height:19px;
-    font-size:12px;
-    border-width:2px;
-  }
-
-  .no-result{
-    padding:15px;
-    font-size:12px;
-  }
-
-  .footer{
-    padding-top:18px;
-    font-size:9px;
-  }
+  .photo{height:145px}
+  .details{gap:9px}
+  .detail strong{font-size:11px}
+  .result-header{padding:12px}
+  .raffle-name{font-size:13px}
+  .status{font-size:9px;padding:7px}
+  .ticket-section{padding:0 12px 13px}
 }
-
-@media(max-width:370px){
-
-  .search-row{grid-template-columns:minmax(0,1fr) 82px}
-
-  .search-button{
-    min-height:44px;
-    font-size:11px;
-    gap:5px;
-    padding:5px 3px;
-  }
-
-  .magnify{
-    width:16px;
-    height:16px;
-    border-width:2px;
-  }
-
-  .magnify:after{
-    width:10px;
-    height:2px;
-    right:-8px;
-    bottom:-4px;
-  }
-
-  .detail{
-    font-size:9px;
-    grid-template-columns:25px minmax(0,1fr);
-  }
-
-  .detail-icon{
-    width:24px;
-    height:24px;
-    font-size:13px;
-  }
-
-  .car-photo{height:135px}
-  .info-copy{font-size:11px}
-  .raffle-name{font-size:12px}
-  .active-pill{font-size:9px}
+@media(max-width:350px){
+  .search-row{grid-template-columns:1fr 95px}
+  .search-button{font-size:11px}
+  .result-content{grid-template-columns:1fr}
+  .photo{height:180px}
 }
 </style>
 </head>
 
 <body>
-
 <main class="page">
 
-  <header class="header">
-    <div class="ticket-logo" aria-hidden="true">🎟</div>
-
-    <div class="heading">
-      <h1>Selecciona <span>la rifa</span></h1>
-      <div class="heading-line"></div>
+<header>
+  <div class="brand">
+    <div class="logo">🎟</div>
+    <div>
+      <h1>BELT<span>RESOLUTION</span></h1>
+      <small>EXPERIENCIA EXCLUSIVA</small>
     </div>
+  </div>
+  <a class="home" href="index.html" aria-label="Inicio">⌂</a>
+</header>
 
-    <a class="home-button" href="index.html" aria-label="Volver al inicio">⌂</a>
-  </header>
+<section class="hero">
+  <div class="eyebrow">ÁREA DE PARTICIPANTES</div>
+  <h2>Mis <span>boletos</span></h2>
+  <p>Consulta tus participaciones y verifica el estado de tus boletos.</p>
+</section>
 
-  <section class="search-area" aria-label="Consulta de boletos">
+<section class="search-card">
+  <div class="section-title"><span>✦</span> CONSULTA TU PARTICIPACIÓN</div>
 
-    <div class="select-wrap">
-      <select id="raffleSelect" aria-label="Selecciona la rifa">
-        <option value="">Cargando rifas...</option>
-      </select>
-    </div>
+  <div class="field">
+    <label for="raffleSelect">SELECCIONA TU RIFA</label>
+    <select id="raffleSelect">
+      <option value="">Cargando rifas...</option>
+    </select>
+  </div>
 
-    <label class="search-label" for="searchInput">
-      <span class="phone-icon" aria-hidden="true">▣</span>
-      Teléfono, # de boleto o enlace
-    </label>
-
+  <div class="field">
+    <label for="searchInput">TELÉFONO, BOLETO O ENLACE</label>
     <div class="search-row">
-
-      <div class="input-wrap">
-        <input
-          id="searchInput"
-          type="text"
-          inputmode="text"
-          autocomplete="off"
-          placeholder="Teléfono o boleto"
-          aria-label="Teléfono, número de boleto o enlace"
-        >
-
-        <button
-          class="clear"
-          id="clearButton"
-          type="button"
-          aria-label="Limpiar"
-        >×</button>
-      </div>
-
-      <button class="search-button" id="searchButton" type="button">
-        <span class="magnify" aria-hidden="true"></span>
-        BUSCAR
-      </button>
-
+      <input id="searchInput" placeholder="Ej. 8091234567" autocomplete="off">
+      <button class="search-button" id="searchButton">⌕ BUSCAR</button>
     </div>
+  </div>
 
-    <aside class="info-box">
+  <div class="hint">
+    ✦ Escribe tu teléfono para ver tus jugadas.
+    <br>✦ Introduce el número exacto de tu boleto.
+    <br>✦ También puedes pegar el enlace directo de tu compra.
+  </div>
 
-      <div class="info-symbol" aria-hidden="true">ⓘ</div>
-      <div class="info-divider"></div>
+  <div class="message" id="message" role="status"></div>
+</section>
 
-      <div class="info-copy">
-        <p>Ingrese el <strong>teléfono</strong> (10 dígitos), solo números sin espacios ni guiones.</p>
+<section id="result" aria-live="polite"></section>
 
-        <p>El <strong>número de boleto</strong> debe coincidir exactamente con el indicado en su selección o comprobante.</p>
-
-        <p>Si pega el <strong>enlace de su jugada</strong>, verá solo esa jugada.</p>
-      </div>
-
-    </aside>
-
-    <div class="message" id="message" role="status" aria-live="polite"></div>
-
-  </section>
-
-  <section id="result" aria-live="polite"></section>
-
-  <footer class="footer">
-    BELTRESOLUTION · REPÚBLICA DOMINICANA
-  </footer>
-
+<footer>BELTRESOLUTION · REPÚBLICA DOMINICANA</footer>
 </main>
 
 <script>
 'use strict';
 
-const KEYS = {
-  raffles: 'rlrd_raffles',
-  requests: 'rlrd_requests'
+const KEYS={
+  raffles:'rlrd_raffles',
+  requests:'rlrd_requests'
 };
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-function read(key, fallback) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
-  } catch (error) {
-    return fallback;
+function read(key){
+  try{
+    const data=JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data)?data:[];
+  }catch(e){return []}
+}
+
+function safe(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function digits(value){
+  return String(value??'').replace(/\D/g,'');
+}
+
+function statusInfo(status){
+  const s=String(status||'pending').toLowerCase();
+  const map={
+    approved:['ACTIVA','approved','ADQUIRIDO'],
+    pending:['PENDIENTE','pending','PENDIENTE'],
+    rejected:['RECHAZADA','rejected','RECHAZADO'],
+    cancelled:['CANCELADA','cancelled','CANCELADO']
+  };
+  return map[s]||map.pending;
+}
+
+function dateFormat(value){
+  if(!value)return 'No disponible';
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return String(value);
+  return new Intl.DateTimeFormat('es-DO',{
+    dateStyle:'medium',timeStyle:'short'
+  }).format(d);
+}
+
+function populate(){
+  const select=$('raffleSelect');
+  const current=select.value;
+  const raffles=read(KEYS.raffles);
+
+  select.innerHTML='<option value="">Todas las rifas</option>'+
+    raffles.map(r=>`<option value="${safe(r.id)}">${safe(r.name||'Rifa')}</option>`).join('');
+
+  if(raffles.some(r=>String(r.id)===current)){
+    select.value=current;
   }
 }
 
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  })[char]);
-}
-
-function getRaffles() {
-  const list = read(KEYS.raffles, []);
-  return Array.isArray(list) ? list : [];
-}
-
-function getRequests() {
-  const list = read(KEYS.requests, []);
-  return Array.isArray(list) ? list : [];
-}
-
-function normalizePhone(value) {
-  return String(value ?? '').replace(/\D/g, '');
-}
-
-function getStatus(status) {
-  const map = {
-    pending: {
-      label:'PENDIENTE',
-      card:'pending',
-      ticket:'PENDIENTE'
-    },
-    approved: {
-      label:'ACTIVA',
-      card:'',
-      ticket:'ADQUIRIDO'
-    },
-    rejected: {
-      label:'RECHAZADA',
-      card:'rejected',
-      ticket:'RECHAZADO'
-    },
-    cancelled: {
-      label:'CANCELADA',
-      card:'rejected',
-      ticket:'CANCELADO'
-    }
-  };
-
-  return map[String(status || '').toLowerCase()] || {
-    label:String(status || 'PENDIENTE').toUpperCase(),
-    card:'pending',
-    ticket:'PENDIENTE'
-  };
-}
-
-function formatDate(value) {
-  if (!value) return 'No disponible';
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return String(value);
-  }
-
-  return new Intl.DateTimeFormat('es-DO', {
-    day:'numeric',
-    month:'short',
-    year:'numeric',
-    hour:'numeric',
-    minute:'2-digit'
-  }).format(date);
-}
-
-function raffleFor(request) {
-  return getRaffles().find(
-    raffle => String(raffle.id) === String(request.raffleId)
+function raffleFor(request){
+  return read(KEYS.raffles).find(
+    r=>String(r.id)===String(request.raffleId)
   );
 }
 
-function populateRaffles() {
-  const select = $('raffleSelect');
-  const current = select.value;
-  const raffles = getRaffles();
-
-  select.innerHTML =
-    '<option value="">Selecciona una rifa</option>' +
-    raffles.map(raffle =>
-      `<option value="${escapeHTML(raffle.id)}">${escapeHTML(raffle.name || 'Rifa sin nombre')}</option>`
-    ).join('');
-
-  if (raffles.some(raffle => String(raffle.id) === current)) {
-    select.value = current;
-  }
+function showMessage(message){
+  $('message').textContent=message;
+  $('message').classList.add('show');
 }
 
-function showMessage(text) {
-  const box = $('message');
-  box.textContent = text;
-  box.classList.add('show');
-}
-
-function clearMessage() {
-  $('message').textContent = '';
+function clearMessage(){
+  $('message').textContent='';
   $('message').classList.remove('show');
 }
 
-function statusMarkup(status) {
-  const normalized = String(status || '').toLowerCase();
-  const data = getStatus(normalized);
-
-  const symbol =
-    normalized === 'approved' ? '✓' :
-    normalized === 'pending' ? '◷' : '!';
+function render(request){
+  const raffle=raffleFor(request);
+  const info=statusInfo(request.status);
+  const numbers=Array.isArray(request.numbers)?request.numbers:[];
+  const phone=digits(request.phone);
+  const masked=phone.length>=4?'******'+phone.slice(-4):'No disponible';
+  const image=raffle?.image||request.raffleImage||'';
 
   return `
-    <div class="active-pill ${data.card}">
-      <span class="check-circle">${symbol}</span>
-      ${data.label}
+  <article class="result-card">
+    <div class="result-header">
+      <div class="raffle-name">🎟 ${safe(request.raffleName||raffle?.name||'Rifa')}</div>
+      <div class="status ${info[1]}">${info[0]}</div>
     </div>
-  `;
-}
 
-function ticketMarkup(number, status) {
-  const normalized = String(status || '').toLowerCase();
-  const data = getStatus(normalized);
-
-  const symbol =
-    normalized === 'approved' ? '✓' :
-    normalized === 'pending' ? '◷' : '!';
-
-  return `
-    <div class="ticket-number">
-      <strong>${escapeHTML(number)}</strong>
-
-      <span class="ticket-status ${data.ticket.toLowerCase()}">
-        <span class="check-small">${symbol}</span>
-        ${data.ticket}
-      </span>
-    </div>
-  `;
-}
-
-function renderRequest(request) {
-  const raffle = raffleFor(request);
-
-  const raffleName =
-    request.raffleName ||
-    raffle?.name ||
-    'Rifa';
-
-  const image =
-    raffle?.image ||
-    request.raffleImage ||
-    '';
-
-  const phone = normalizePhone(request.phone);
-
-  const maskedPhone =
-    phone.length >= 4
-      ? '******' + phone.slice(-4)
-      : (phone || 'No disponible');
-
-  const numbers = Array.isArray(request.numbers)
-    ? request.numbers
-    : [];
-
-  const order =
-    request.orderNumber ||
-    request.order ||
-    request.id ||
-    '—';
-
-  const email = request.email || '—';
-
-  const imageMarkup = image
-    ? `
-      <img
-        class="car-photo"
-        src="${escapeHTML(image)}"
-        alt="${escapeHTML(raffleName)}"
-        onerror="this.style.display='none'"
-      >
-    `
-    : `
-      <div
-        class="car-photo"
-        style="display:grid;place-items:center;color:#d9a900;font-size:50px"
-      >🚘</div>
-    `;
-
-  return `
-    <article class="result-card">
-
-      <div class="result-top">
-
-        <div class="raffle-name">
-          <span class="ticket-symbol">🎟</span>
-          <span>${escapeHTML(raffleName)}</span>
-        </div>
-
-        ${statusMarkup(request.status)}
-
-      </div>
-
-      <div class="result-main">
-
-        <div>
-          ${imageMarkup}
-        </div>
-
-        <div class="details">
-
-          <div class="detail">
-            <span class="detail-icon">🛒</span>
-            <span>
-              <span class="detail-label">Orden</span>
-              <span class="detail-value">#${escapeHTML(order)}</span>
-            </span>
-          </div>
-
-          <div class="detail">
-            <span class="detail-icon">👥</span>
-            <span>
-              <span class="detail-label">Participante</span>
-              <span class="detail-value">${escapeHTML(request.name || 'No disponible')}</span>
-            </span>
-          </div>
-
-          <div class="detail">
-            <span class="detail-icon">☎</span>
-            <span>
-              <span class="detail-label">Teléfono</span>
-              <span class="detail-value">${escapeHTML(maskedPhone)}</span>
-            </span>
-          </div>
-
-          <div class="detail">
-            <span class="detail-icon">✉</span>
-            <span>
-              <span class="detail-label">Correo</span>
-              <span class="detail-value">${escapeHTML(email)}</span>
-            </span>
-          </div>
-
-          <div class="detail">
-            <span class="detail-icon">▦</span>
-            <span>
-              <span class="detail-label">Registro</span>
-              <span class="detail-value">${escapeHTML(formatDate(request.createdAt))}</span>
-            </span>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="ticket-heading">
-        <span>🎟 BOLETOS</span>
-      </div>
-
-      <div class="ticket-list">
-        ${
-          numbers.length
-            ? numbers.map(number =>
-                ticketMarkup(number, request.status)
-              ).join('')
-            : '<div class="no-result">Esta solicitud no tiene números de boletos registrados.</div>'
+    <div class="result-content">
+      <div>
+        ${image?
+          `<img class="photo" src="${safe(image)}" alt="Premio" onerror="this.style.display='none'">`:
+          `<div class="photo" style="display:grid;place-items:center;font-size:55px">🚘</div>`
         }
       </div>
 
-    </article>
-  `;
-}
-
-function search() {
-  clearMessage();
-
-  const raw = $('searchInput').value.trim();
-  const raffleId = $('raffleSelect').value;
-
-  if (!raw) {
-    showMessage(
-      'Escribe tu teléfono, número de boleto o pega el enlace de tu jugada.'
-    );
-
-    $('result').innerHTML = '';
-    return;
-  }
-
-  const requests = getRequests();
-
-  let linkId = '';
-
-  try {
-    const url = new URL(raw, window.location.href);
-
-    linkId =
-      url.searchParams.get('id') ||
-      url.searchParams.get('request') ||
-      '';
-
-  } catch (error) {
-    // Se procesa como teléfono o boleto.
-  }
-
-  if (!linkId && /^(REQ-|ORD-)/i.test(raw)) {
-    linkId = raw;
-  }
-
-  let matches = [];
-
-  if (linkId) {
-
-    matches = requests.filter(
-      request => String(request.id) === linkId
-    );
-
-  } else {
-
-    const digits = normalizePhone(raw);
-    const isPhone = digits.length >= 8;
-
-    const exactTicket = raw
-      .replace(/^#/, '')
-      .trim()
-      .toLowerCase();
-
-    matches = requests.filter(request => {
-
-      if (
-        raffleId &&
-        String(request.raffleId) !== raffleId
-      ) {
-        return false;
-      }
-
-      if (isPhone) {
-        return normalizePhone(request.phone) === digits;
-      }
-
-      return (
-        Array.isArray(request.numbers)
-          ? request.numbers
-          : []
-      ).some(number =>
-        String(number).trim().toLowerCase() === exactTicket
-      );
-
-    });
-  }
-
-  if (raffleId && linkId) {
-    matches = matches.filter(
-      request => String(request.raffleId) === raffleId
-    );
-  }
-
-  if (!matches.length) {
-    $('result').innerHTML = `
-      <div class="no-result">
-        No encontramos resultados. Verifica la rifa, el teléfono o el número de boleto e inténtalo nuevamente.
+      <div class="details">
+        <div class="detail"><small>NÚMERO DE ORDEN</small><strong>#${safe(request.orderNumber||request.order||request.id||'—')}</strong></div>
+        <div class="detail"><small>PARTICIPANTE</small><strong>${safe(request.name||'No disponible')}</strong></div>
+        <div class="detail"><small>TELÉFONO</small><strong>${safe(masked)}</strong></div>
+        <div class="detail"><small>CORREO</small><strong>${safe(request.email||'—')}</strong></div>
+        <div class="detail"><small>FECHA DE REGISTRO</small><strong>${safe(dateFormat(request.createdAt))}</strong></div>
       </div>
-    `;
+    </div>
+
+    <div class="ticket-section">
+      <div class="ticket-title">✦ TUS BOLETOS ✦</div>
+      <div class="tickets">
+        ${numbers.length?numbers.map(n=>`
+          <div class="ticket ${info[1]}">
+            <strong>${safe(n)}</strong>
+            <span>✓ ${info[2]}</span>
+          </div>
+        `).join(''):'<div class="empty">No hay boletos registrados.</div>'}
+      </div>
+    </div>
+  </article>`;
+}
+
+function search(){
+  clearMessage();
+  const raw=$('searchInput').value.trim();
+  const raffleId=$('raffleSelect').value;
+
+  if(!raw){
+    $('result').innerHTML='';
+    showMessage('Escribe tu teléfono, número de boleto o enlace.');
     return;
   }
 
-  // Al buscar un boleto exacto, mostrar solamente ese número.
-  if (!linkId && normalizePhone(raw).length < 8) {
+  const requests=read(KEYS.requests);
+  let linkId='';
 
-    const exact = raw
-      .replace(/^#/, '')
-      .trim()
-      .toLowerCase();
+  try{
+    const url=new URL(raw,location.href);
+    linkId=url.searchParams.get('id')||url.searchParams.get('request')||'';
+  }catch(e){}
 
-    matches = matches.map(request => ({
-      ...request,
-      numbers: (
-        Array.isArray(request.numbers)
-          ? request.numbers
-          : []
-      ).filter(number =>
-        String(number).trim().toLowerCase() === exact
-      )
-    }));
+  if(!linkId&&/^(REQ-|ORD-)/i.test(raw))linkId=raw;
 
+  const phone=digits(raw);
+  const isPhone=phone.length>=8;
+
+  let matches=requests.filter(request=>{
+    if(raffleId&&String(request.raffleId)!==raffleId)return false;
+
+    if(linkId)return String(request.id)===linkId;
+
+    if(isPhone)return digits(request.phone)===phone;
+
+    const ticket=raw.replace(/^#/,'').trim().toLowerCase();
+    return (Array.isArray(request.numbers)?request.numbers:[])
+      .some(n=>String(n).trim().toLowerCase()===ticket);
+  });
+
+  if(!matches.length){
+    $('result').innerHTML='<div class="empty">No encontramos resultados. Comprueba tus datos e inténtalo nuevamente.</div>';
+    return;
   }
 
-  $('result').innerHTML = matches
-    .map(renderRequest)
-    .join('');
+  if(!linkId&&!isPhone){
+    const ticket=raw.replace(/^#/,'').trim().toLowerCase();
+    matches=matches.map(request=>({
+      ...request,
+      numbers:(Array.isArray(request.numbers)?request.numbers:[])
+        .filter(n=>String(n).trim().toLowerCase()===ticket)
+    }));
+  }
 
-  $('result').scrollIntoView({
-    behavior:'smooth',
-    block:'start'
-  });
+  $('result').innerHTML=matches.map(render).join('');
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-// Botón buscar
-$('searchButton').addEventListener('click', search);
+$('searchButton').addEventListener('click',search);
 
-// Buscar al presionar Enter
-$('searchInput').addEventListener('keydown', event => {
-  if (event.key === 'Enter') {
-    search();
-  }
+$('searchInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter')search();
 });
 
-// Limpiar búsqueda
-$('clearButton').addEventListener('click', () => {
-  $('searchInput').value = '';
-  $('result').innerHTML = '';
-  clearMessage();
-  $('searchInput').focus();
+window.addEventListener('storage',e=>{
+  if(e.key===KEYS.raffles||e.key===KEYS.requests)populate();
 });
 
-// Actualizar rifas cuando cambien desde otra pestaña
-window.addEventListener('storage', event => {
-  if (
-    event.key === KEYS.raffles ||
-    event.key === KEYS.requests
-  ) {
-    populateRaffles();
-  }
-});
+window.addEventListener('focus',populate);
 
-// Actualizar al regresar a la página
-window.addEventListener('focus', populateRaffles);
+populate();
 
-// Cargar rifas
-populateRaffles();
+const params=new URLSearchParams(location.search);
+const requestId=params.get('id')||params.get('request');
 
-// Permite abrir directamente con ?id=REQ-...
-const params = new URLSearchParams(window.location.search);
-
-const requestId =
-  params.get('id') ||
-  params.get('request');
-
-if (requestId) {
-  $('searchInput').value = requestId;
+if(requestId){
+  $('searchInput').value=requestId;
   search();
 }
 </script>
-
 </body>
 </html>
