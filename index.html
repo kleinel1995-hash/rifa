@@ -142,7 +142,146 @@ dropZone.addEventListener('drop',e=>{const file=e.dataTransfer.files&&e.dataTran
 $('removeFile').addEventListener('click',clearReceipt);
 
 function availableNumbers(r){const unavailable=new Set([...(r.soldNumbers||[]).map(String),...reserved(r)]),max=Number(r.totalNumbers)||0,out=[];for(let n=1;n<=max;n++){const s=String(n).padStart(String(max).length,'0');if(!unavailable.has(s)&&!unavailable.has(String(n)))out.push(s)}return out}
-function submitPurchase(){const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),email=$('buyerEmail').value.trim(),file=receiptInput.files[0],qty=quantity();if(!name||!phone){alert('Completa tu nombre y teléfono.');return}if(!qty||qty<2){alert('Selecciona un paquete o indica una cantidad válida de al menos 2 boletos.');return}if(!selectedBank){alert('Selecciona un método de pago.');return}if(selectedBank.id!=='efectivo'&&(selectedBank.holder.startsWith('Agrega')||selectedBank.account.startsWith('Agrega'))){alert('Este método de pago todavía no tiene sus datos bancarios configurados.');return}if(!file){alert('Adjunta tu comprobante de pago.');return}if(!isAllowed(file)){alert('El formato del comprobante no es válido.');return}if(file.size>1500000){alert('El comprobante no puede superar 1.5 MB.');return}if(!$('acceptTerms').checked){alert('Debes confirmar tus datos.');return}const fresh=getRaffles().find(r=>r.id===currentRaffle.id);if(!fresh||!fresh.active){alert('Esta rifa ya no está activa.');return}const available=availableNumbers(fresh);if(available.length<qty){alert('No hay suficientes boletos disponibles para esa cantidad.');return}const nums=[];for(let i=0;i<qty;i++){const j=Math.floor(Math.random()*available.length);nums.push(available.splice(j,1)[0])}const reader=new FileReader();$('submitButton').disabled=true;reader.onload=()=>{try{const requests=getRequests(),req={id:'REQ-'+Date.now(),raffleId:fresh.id,raffleName:fresh.name,name,phone,email,bank:selectedBank.name,paymentMethod:selectedBank.id,paymentHolder:selectedBank.holder,paymentAccount:selectedBank.account,amount:totalPrice(),quantity:qty,numbers:nums,receiptName:file.name,receiptType:file.type||'',receiptData:reader.result,status:'pending',createdAt:new Date().toISOString()};requests.unshift(req);write(KEYS.requests,requests);$('purchaseMessage').innerHTML=`<div class="ticket-result"><strong>Solicitud enviada correctamente.</strong><br>Tu solicitud: ${esc(req.id)}<br>Método de pago: ${esc(req.bank)}<br>Boletos reservados: ${nums.join(', ')}<br>Total: ${money(req.amount)}<br><span class="status pending">Pendiente de aprobación</span></div>`;alert('Solicitud enviada. Guarda tu número de solicitud: '+req.id);clearReceipt();renderRaffles()}catch(err){console.error(err);alert('No se pudo guardar la solicitud. Es posible que el almacenamiento del navegador esté lleno.')}finally{$('submitButton').disabled=false}};reader.onerror=()=>{$('submitButton').disabled=false;alert('No se pudo leer el comprobante. Intenta nuevamente.')};reader.readAsDataURL(file)}
+
+/* FUNCIÓN MODIFICADA: GUARDA LA SOLICITUD Y REDIRIGE A CONFIRMACION.HTML */
+function submitPurchase(){
+  const name = $('buyerName').value.trim();
+  const phone = $('buyerPhone').value.trim();
+  const email = $('buyerEmail').value.trim();
+  const file = receiptInput.files[0];
+  const qty = quantity();
+
+  if(!name || !phone){
+    alert('Completa tu nombre y teléfono.');
+    return;
+  }
+
+  if(!qty || qty < 2){
+    alert('Selecciona un paquete o indica una cantidad válida de al menos 2 boletos.');
+    return;
+  }
+
+  if(!selectedBank){
+    alert('Selecciona un método de pago.');
+    return;
+  }
+
+  if(
+    selectedBank.id !== 'efectivo' &&
+    (
+      selectedBank.holder.startsWith('Agrega') ||
+      selectedBank.account.startsWith('Agrega')
+    )
+  ){
+    alert('Este método de pago todavía no tiene sus datos bancarios configurados.');
+    return;
+  }
+
+  if(!file){
+    alert('Adjunta tu comprobante de pago.');
+    return;
+  }
+
+  if(!isAllowed(file)){
+    alert('El formato del comprobante no es válido.');
+    return;
+  }
+
+  if(file.size > 1500000){
+    alert('El comprobante no puede superar 1.5 MB.');
+    return;
+  }
+
+  if(!$('acceptTerms').checked){
+    alert('Debes confirmar tus datos.');
+    return;
+  }
+
+  const fresh = getRaffles().find(r => r.id === currentRaffle.id);
+
+  if(!fresh || !fresh.active){
+    alert('Esta rifa ya no está activa.');
+    return;
+  }
+
+  const available = availableNumbers(fresh);
+
+  if(available.length < qty){
+    alert('No hay suficientes boletos disponibles para esa cantidad.');
+    return;
+  }
+
+  const nums = [];
+
+  for(let i = 0; i < qty; i++){
+    const j = Math.floor(Math.random() * available.length);
+    nums.push(available.splice(j, 1)[0]);
+  }
+
+  const reader = new FileReader();
+
+  $('submitButton').disabled = true;
+  $('submitButton').textContent = 'PROCESANDO SOLICITUD...';
+
+  reader.onload = () => {
+    try{
+      const requests = getRequests();
+
+      const req = {
+        id: 'REQ-' + Date.now(),
+        raffleId: fresh.id,
+        raffleName: fresh.name,
+        name,
+        phone,
+        email,
+        bank: selectedBank.name,
+        paymentMethod: selectedBank.id,
+        paymentHolder: selectedBank.holder,
+        paymentAccount: selectedBank.account,
+        amount: totalPrice(),
+        quantity: qty,
+        numbers: nums,
+        receiptName: file.name,
+        receiptType: file.type || '',
+        receiptData: reader.result,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      // Guardar la solicitud
+      requests.unshift(req);
+      write(KEYS.requests, requests);
+
+      // Guardar el último ID de solicitud
+      localStorage.setItem('rlrd_last_request_id', req.id);
+
+      // Redirigir a la página de confirmación existente
+      window.location.href =
+        'confirmacion.html?id=' + encodeURIComponent(req.id);
+
+    }catch(err){
+      console.error(err);
+
+      alert(
+        'No se pudo guardar la solicitud. ' +
+        'Es posible que el almacenamiento del navegador esté lleno.'
+      );
+
+      $('submitButton').disabled = false;
+      $('submitButton').textContent = 'ENVIAR SOLICITUD';
+    }
+  };
+
+  reader.onerror = () => {
+    $('submitButton').disabled = false;
+    $('submitButton').textContent = 'ENVIAR SOLICITUD';
+
+    alert('No se pudo leer el comprobante. Intenta nuevamente.');
+  };
+
+  reader.readAsDataURL(file);
+}
+
 function verifyTickets(){const term=$('verifyInput').value.trim().toLowerCase();if(!term){alert('Escribe tu teléfono o boleto.');return}const digits=term.replace(/\D/g,''),matches=getRequests().filter(q=>(digits&&String(q.phone||'').replace(/\D/g,'').includes(digits))||(q.numbers||[]).some(n=>String(n).toLowerCase()===term));$('verifyResults').innerHTML=matches.length?matches.map(q=>`<div class="ticket-result"><strong>${esc(q.raffleName)}</strong><br>Solicitud: ${esc(q.id)}<br>Nombre: ${esc(q.name)}<br>Método de pago: ${esc(q.bank||'—')}<br>Boletos: ${esc((q.numbers||[]).join(', '))}<br>Total: ${money(q.amount)}<br><span class="status ${esc(q.status)}">${({pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado',cancelled:'Cancelado'}[q.status]||esc(q.status))}</span></div>`).join(''):'<div class="empty">No encontramos solicitudes con esos datos.</div>'}
 function renderWinners(){const w=read(KEYS.winners,[]),html=w.length?w.slice().reverse().map(x=>`<article class="winner">${x.image?`<img src="${esc(x.image)}" alt="Ganador">`:`<div style="height:175px;display:grid;place-items:center;color:#d5a900;font-size:42px">★</div>`}<div><b>${esc(x.name)}</b><small>${esc(x.raffleName)}<br>Boleto: ${esc(x.number||'—')}</small></div></article>`).join(''):'<div class="empty">Aún no hay ganadores registrados.</div>';$('winnerList').innerHTML=html;$('winnerListPage').innerHTML=html}
 function refresh(){renderRaffles();renderWinners();if(currentRaffle&&$('checkout').classList.contains('show'))currentRaffle=getRaffles().find(r=>r.id===currentRaffle.id)||currentRaffle}
