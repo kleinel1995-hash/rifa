@@ -108,7 +108,28 @@ function getRaffles(){let a=read(KEYS.raffles,null);if(!Array.isArray(a)){a=defa
 function getRequests(){return read(KEYS.requests,[])}
 function reserved(r){return getRequests().filter(q=>q.raffleId===r.id&&['pending','approved'].includes(q.status)).flatMap(q=>q.numbers||[]).map(String)}
 function soldCount(r){return Array.isArray(r.soldNumbers)?r.soldNumbers.length:Number(r.sold||0)}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));$(id).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('mainNav').classList.remove('open');if(id==='winners')renderWinners();if(id==='home')renderRaffles();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(id){
+
+  // Redirigir a la página externa de verificación
+  if(id === 'verify'){
+    window.location.href = 'verificarboleto.html';
+    return;
+  }
+
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  $(id).classList.add('show');
+
+  document.querySelectorAll('.nav button').forEach(b=>
+    b.classList.toggle('active',b.dataset.view===id)
+  );
+
+  $('mainNav').classList.remove('open');
+
+  if(id==='winners')renderWinners();
+  if(id==='home')renderRaffles();
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
 $('menuButton').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
