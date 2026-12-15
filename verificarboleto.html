@@ -22,13 +22,9 @@
   --line:#292929;
 }
 
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
   margin:0;
@@ -40,13 +36,8 @@ body{
   font-family:Arial,Helvetica,sans-serif;
 }
 
-button,input,select{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
+button,input,select{font:inherit}
+button{cursor:pointer}
 
 .page{
   width:min(100% - 30px,850px);
@@ -67,20 +58,8 @@ button{
 
 .brand{
   display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand-icon{
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  background:linear-gradient(145deg,#ffe56b,#e6a500);
-  color:#080808;
-  font-size:27px;
-  box-shadow:0 0 20px #e5ad0035;
+  flex-direction:column;
+  gap:4px;
 }
 
 .brand-name{
@@ -89,12 +68,9 @@ button{
   letter-spacing:.5px;
 }
 
-.brand-name span{
-  color:var(--gold);
-}
+.brand-name span{color:var(--gold)}
 
 .brand-subtitle{
-  margin-top:4px;
   color:#888;
   font-size:10px;
   letter-spacing:2px;
@@ -141,9 +117,7 @@ button{
   letter-spacing:-1.5px;
 }
 
-.hero h1 span{
-  color:var(--gold);
-}
+.hero h1 span{color:var(--gold)}
 
 .hero p{
   max-width:480px;
@@ -211,9 +185,7 @@ select:focus,
   gap:10px;
 }
 
-.input-wrap{
-  position:relative;
-}
+.input-wrap{position:relative}
 
 .search-input{
   width:100%;
@@ -227,9 +199,7 @@ select:focus,
   font-size:15px;
 }
 
-.search-input::placeholder{
-  color:#666;
-}
+.search-input::placeholder{color:#666}
 
 .clear-button{
   position:absolute;
@@ -256,9 +226,7 @@ select:focus,
   box-shadow:0 5px 15px #e8b00025;
 }
 
-.search-button:active{
-  transform:scale(.97);
-}
+.search-button:active{transform:scale(.97)}
 
 .search-hint{
   display:flex;
@@ -293,15 +261,11 @@ select:focus,
   line-height:1.5;
 }
 
-.message.show{
-  display:block;
-}
+.message.show{display:block}
 
 /* RESULTADOS */
 
-#result{
-  padding-top:23px;
-}
+#result{padding-top:23px}
 
 .results-title{
   display:flex;
@@ -347,9 +311,7 @@ select:focus,
   background:linear-gradient(90deg,#251d09,#15120a);
 }
 
-.play-title{
-  min-width:0;
-}
+.play-title{min-width:0}
 
 .play-title small{
   display:block;
@@ -399,9 +361,7 @@ select:focus,
   color:#ff7777;
 }
 
-.play-body{
-  padding:16px;
-}
+.play-body{padding:16px}
 
 .vehicle-area{
   display:grid;
@@ -454,9 +414,7 @@ select:focus,
   font-size:16px;
 }
 
-.detail-text{
-  min-width:0;
-}
+.detail-text{min-width:0}
 
 .detail-text small{
   display:block;
@@ -538,18 +496,11 @@ select:focus,
   letter-spacing:1px;
 }
 
-.ticket-item.approved strong{
-  color:#54e998;
-}
-
-.ticket-item.pending strong{
-  color:#ffdc70;
-}
+.ticket-item.approved strong{color:#54e998}
+.ticket-item.pending strong{color:#ffdc70}
 
 .ticket-item.rejected strong,
-.ticket-item.cancelled strong{
-  color:#ff7777;
-}
+.ticket-item.cancelled strong{color:#ff7777}
 
 .ticket-item small{
   display:block;
@@ -560,18 +511,11 @@ select:focus,
   letter-spacing:.5px;
 }
 
-.ticket-item.approved small{
-  color:#54e998;
-}
-
-.ticket-item.pending small{
-  color:#ffdc70;
-}
+.ticket-item.approved small{color:#54e998}
+.ticket-item.pending small{color:#ffdc70}
 
 .ticket-item.rejected small,
-.ticket-item.cancelled small{
-  color:#ff7777;
-}
+.ticket-item.cancelled small{color:#ff7777}
 
 .no-tickets{
   grid-column:1/-1;
@@ -597,9 +541,7 @@ select:focus,
   font-size:10px;
 }
 
-.play-footer strong{
-  color:#ddd;
-}
+.play-footer strong{color:#ddd}
 
 /* SIN RESULTADOS */
 
@@ -642,48 +584,26 @@ select:focus,
   letter-spacing:2px;
 }
 
-.footer span{
-  color:var(--gold);
-}
+.footer span{color:var(--gold)}
 
 /* RESPONSIVE */
 
 @media(max-width:600px){
 
-  .page{
-    width:calc(100% - 22px);
-  }
+  .page{width:calc(100% - 22px)}
 
-  .header{
-    padding:13px 0;
-  }
+  .header{padding:13px 0}
 
-  .brand-icon{
-    width:41px;
-    height:41px;
-    font-size:23px;
-  }
-
-  .brand-name{
-    font-size:16px;
-  }
-
-  .brand-subtitle{
-    font-size:8px;
-  }
+  .brand-name{font-size:16px}
+  .brand-subtitle{font-size:8px}
 
   .home-button{
     width:38px;
     height:38px;
   }
 
-  .hero{
-    padding:28px 0 21px;
-  }
-
-  .hero h1{
-    font-size:31px;
-  }
+  .hero{padding:28px 0 21px}
+  .hero h1{font-size:31px}
 
   .hero p{
     font-size:12px;
@@ -705,9 +625,7 @@ select:focus,
     font-size:13px;
   }
 
-  .search-button{
-    font-size:11px;
-  }
+  .search-button{font-size:11px}
 
   .vehicle-area{
     grid-template-columns:115px 1fr;
@@ -715,17 +633,10 @@ select:focus,
   }
 
   .vehicle-image,
-  .vehicle-placeholder{
-    height:115px;
-  }
+  .vehicle-placeholder{height:115px}
 
-  .details{
-    gap:10px;
-  }
-
-  .detail{
-    gap:7px;
-  }
+  .details{gap:10px}
+  .detail{gap:7px}
 
   .detail-icon{
     width:27px;
@@ -734,63 +645,37 @@ select:focus,
     font-size:13px;
   }
 
-  .detail-text small{
-    font-size:9px;
-  }
+  .detail-text small{font-size:9px}
+  .detail-text strong{font-size:10px}
 
-  .detail-text strong{
-    font-size:10px;
-  }
-
-  .play-header{
-    padding:12px 10px;
-  }
-
-  .play-title strong{
-    font-size:13px;
-  }
+  .play-header{padding:12px 10px}
+  .play-title strong{font-size:13px}
 
   .status{
     padding:7px 8px;
     font-size:9px;
   }
 
-  .play-body{
-    padding:12px;
-  }
+  .play-body{padding:12px}
 
   .ticket-grid{
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:7px;
   }
 
-  .ticket-item{
-    padding:10px 4px 8px;
-  }
-
-  .ticket-item strong{
-    font-size:17px;
-  }
-
-  .ticket-item small{
-    font-size:8px;
-  }
+  .ticket-item{padding:10px 4px 8px}
+  .ticket-item strong{font-size:17px}
+  .ticket-item small{font-size:8px}
 }
 
 @media(max-width:350px){
 
-  .vehicle-area{
-    grid-template-columns:95px 1fr;
-  }
+  .vehicle-area{grid-template-columns:95px 1fr}
 
   .vehicle-image,
-  .vehicle-placeholder{
-    height:100px;
-  }
+  .vehicle-placeholder{height:100px}
 
-  .detail-text strong{
-    font-size:9px;
-  }
+  .detail-text strong{font-size:9px}
 
   .ticket-grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -803,24 +688,35 @@ select:focus,
 
 <main class="page">
 
+  <!-- ENCABEZADO -->
+
   <header class="header">
-    
-        <div class="brand-name">BELTRE<span>SOLUTION</span></div>
-        <div class="brand-subtitle">RIFAS EXCLUSIVAS</div>
-      </div>
+
+    <div class="brand">
+      <div class="brand-name">BELTRE<span>SOLUTION</span></div>
+      <div class="brand-subtitle">RIFAS EXCLUSIVAS</div>
     </div>
 
     <a class="home-button" href="index.html" aria-label="Inicio">⌂</a>
+
   </header>
 
+  <!-- PRESENTACIÓN -->
+
   <section class="hero">
+
     <div class="hero-tag">✦ ÁREA DE PARTICIPANTES ✦</div>
+
     <h1>Mis <span>boletos</span></h1>
+
     <p>
       Consulta tus jugadas, verifica tus números y revisa
       el estado de tus participaciones.
     </p>
+
   </section>
+
+  <!-- BUSCADOR -->
 
   <section class="search-panel">
 
@@ -829,9 +725,11 @@ select:focus,
     </label>
 
     <div class="select-wrap">
-      <select id="raffleSelect">
+
+      <select id="raffleSelect" required>
         <option value="">Cargando rifas...</option>
       </select>
+
     </div>
 
     <label class="field-label" for="searchInput">
@@ -839,7 +737,9 @@ select:focus,
     </label>
 
     <div class="search-row">
+
       <div class="input-wrap">
+
         <input
           class="search-input"
           id="searchInput"
@@ -847,25 +747,28 @@ select:focus,
           autocomplete="off"
           placeholder="Ej. 8090000000 o #025"
         >
+
         <button
           class="clear-button"
           id="clearButton"
           type="button"
           aria-label="Limpiar"
         >×</button>
+
       </div>
 
       <button class="search-button" id="searchButton" type="button">
         🔍 BUSCAR
       </button>
+
     </div>
 
     <div class="search-hint">
       <span>ⓘ</span>
       <div>
-        Busca con tu teléfono para ver todas tus jugadas.
-        También puedes consultar un boleto específico o pegar
-        el enlace de tu solicitud.
+        Selecciona primero la rifa que deseas consultar.
+        Busca con tu teléfono para ver todas tus jugadas
+        o escribe un número para consultar un boleto específico.
       </div>
     </div>
 
@@ -873,7 +776,11 @@ select:focus,
 
   </section>
 
+  <!-- RESULTADOS -->
+
   <section id="result" aria-live="polite"></section>
+
+  <!-- PIE DE PÁGINA -->
 
   <footer class="footer">
     <span>BELTRESOLUTION</span> · REPÚBLICA DOMINICANA
@@ -889,29 +796,42 @@ select:focus,
 ===================================== */
 
 const KEYS = {
-  raffles: 'rlrd_raffles',
-  requests: 'rlrd_requests'
+  raffles:'rlrd_raffles',
+  requests:'rlrd_requests'
 };
 
 const $ = id => document.getElementById(id);
 
-function read(key, fallback){
+function read(key,fallback){
+
   try{
+
     const value = JSON.parse(localStorage.getItem(key));
+
     return value ?? fallback;
+
   }catch(error){
+
     return fallback;
+
   }
+
 }
 
 function getRaffles(){
-  const data = read(KEYS.raffles, []);
+
+  const data = read(KEYS.raffles,[]);
+
   return Array.isArray(data) ? data : [];
+
 }
 
 function getRequests(){
-  const data = read(KEYS.requests, []);
+
+  const data = read(KEYS.requests,[]);
+
   return Array.isArray(data) ? data : [];
+
 }
 
 /* =====================================
@@ -919,48 +839,64 @@ function getRequests(){
 ===================================== */
 
 function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
+
+  return String(value ?? '').replace(/[&<>"']/g,char => ({
+
     '&':'&amp;',
     '<':'&lt;',
     '>':'&gt;',
     '"':'&quot;',
     "'":'&#39;'
+
   })[char]);
+
 }
 
 function normalizePhone(value){
+
   return String(value ?? '').replace(/\D/g,'');
+
 }
 
 function getTicketValue(ticket){
+
   if(ticket && typeof ticket === 'object'){
+
     return String(
       ticket.number ??
       ticket.numero ??
       ticket.id ??
       ''
     );
+
   }
 
   return String(ticket ?? '');
+
 }
 
 function formatDate(value){
+
   if(!value) return 'No disponible';
 
   const date = new Date(value);
 
   if(Number.isNaN(date.getTime())){
+
     return String(value);
+
   }
 
   return new Intl.DateTimeFormat('es-DO',{
+
     day:'numeric',
     month:'short',
     year:'numeric',
     hour:'numeric',
     minute:'2-digit'
+
   }).format(date);
+
 }
 
 /* =====================================
@@ -972,6 +908,7 @@ function getStatus(status){
   const value = String(status || 'pending').toLowerCase();
 
   const statuses = {
+
     approved:{
       label:'ACTIVA',
       ticket:'ADQUIRIDO',
@@ -999,14 +936,18 @@ function getStatus(status){
       icon:'!',
       css:'cancelled'
     }
+
   };
 
   return statuses[value] || {
+
     label:value.toUpperCase(),
     ticket:value.toUpperCase(),
     icon:'◷',
     css:'pending'
+
   };
+
 }
 
 /* =====================================
@@ -1014,32 +955,60 @@ function getStatus(status){
 ===================================== */
 
 function raffleFor(request){
+
   return getRaffles().find(raffle =>
+
     String(raffle.id) === String(request.raffleId)
+
   );
+
 }
+
+/* CARGAR RIFAS EN EL SELECTOR */
 
 function populateRaffles(){
 
   const select = $('raffleSelect');
+
   const current = select.value;
 
   const raffles = getRaffles();
 
   select.innerHTML =
-    '<option value="">Todas las rifas</option>' +
+
+    '<option value="">Selecciona una rifa</option>' +
 
     raffles.map(raffle => `
+
       <option value="${escapeHTML(raffle.id)}">
+
         ${escapeHTML(raffle.name || 'Rifa sin nombre')}
+
       </option>
+
     `).join('');
 
+  // CONSERVAR LA RIFA SELECCIONADA
+
   if(raffles.some(raffle =>
+
     String(raffle.id) === current
+
   )){
+
     select.value = current;
+
   }
+
+  // SI NO HAY RIFAS
+
+  if(!raffles.length){
+
+    select.innerHTML =
+      '<option value="">No hay rifas disponibles</option>';
+
+  }
+
 }
 
 /* =====================================
@@ -1047,28 +1016,41 @@ function populateRaffles(){
 ===================================== */
 
 function showMessage(text){
+
   const message = $('message');
 
   message.textContent = text;
+
   message.classList.add('show');
+
 }
 
 function clearMessage(){
+
   const message = $('message');
 
   message.textContent = '';
+
   message.classList.remove('show');
+
 }
 
 function showNoResults(text){
 
   $('result').innerHTML = `
+
     <div class="no-result">
+
       <div class="no-result-icon">🔎</div>
+
       <strong>No encontramos resultados</strong>
+
       <p>${escapeHTML(text)}</p>
+
     </div>
+
   `;
+
 }
 
 /* =====================================
@@ -1080,26 +1062,37 @@ function statusMarkup(status){
   const data = getStatus(status);
 
   return `
+
     <div class="status ${data.css}">
+
       ${data.icon} ${data.label}
+
     </div>
+
   `;
+
 }
 
 /* =====================================
    BOLETOS INDIVIDUALES
 ===================================== */
 
-function renderTicket(number, status){
+function renderTicket(number,status){
 
   const data = getStatus(status);
 
   return `
+
     <div class="ticket-item ${data.css}">
+
       <strong>${escapeHTML(number)}</strong>
+
       <small>${data.icon} ${data.ticket}</small>
+
     </div>
+
   `;
+
 }
 
 /* =====================================
@@ -1111,68 +1104,111 @@ function renderRequest(request){
   const raffle = raffleFor(request);
 
   const raffleName =
+
     request.raffleName ||
+
     raffle?.name ||
+
     'Rifa';
 
   const image =
+
     raffle?.image ||
+
     request.raffleImage ||
+
     '';
 
   const phone = normalizePhone(request.phone);
 
   const maskedPhone = phone.length >= 4
+
     ? '******' + phone.slice(-4)
+
     : phone || 'No disponible';
 
   const numbers = Array.isArray(request.numbers)
+
     ? request.numbers
+
     : [];
 
   const order =
+
     request.orderNumber ||
+
     request.order ||
+
     request.id ||
+
     '—';
 
   const email = request.email || 'No disponible';
 
-  const status = getStatus(request.status);
-
   const imageMarkup = image
+
     ? `
+
       <img
+
         class="vehicle-image"
+
         src="${escapeHTML(image)}"
+
         alt="${escapeHTML(raffleName)}"
+
         onerror="this.outerHTML='<div class=&quot;vehicle-placeholder&quot;>🚘</div>'"
+
       >
+
     `
+
     : `
+
       <div class="vehicle-placeholder">🚘</div>
+
     `;
 
   const ticketsMarkup = numbers.length
+
     ? numbers.map(number =>
-        renderTicket(getTicketValue(number),request.status)
+
+        renderTicket(
+
+          getTicketValue(number),
+
+          request.status
+
+        )
+
       ).join('')
+
     : `
+
       <div class="no-tickets">
+
         Esta jugada no tiene boletos registrados.
+
       </div>
+
     `;
 
   return `
+
     <article class="play-card">
 
       <div class="play-header">
+
         <div class="play-title">
+
           <small>Tu participación</small>
+
           <strong>${escapeHTML(raffleName)}</strong>
+
         </div>
 
         ${statusMarkup(request.status)}
+
       </div>
 
       <div class="play-body">
@@ -1186,49 +1222,79 @@ function renderRequest(request){
           <div class="details">
 
             <div class="detail">
+
               <div class="detail-icon">🧾</div>
+
               <div class="detail-text">
+
                 <small>Número de orden</small>
+
                 <strong>#${escapeHTML(order)}</strong>
+
               </div>
+
             </div>
 
             <div class="detail">
+
               <div class="detail-icon">👤</div>
+
               <div class="detail-text">
+
                 <small>Participante</small>
+
                 <strong>${escapeHTML(request.name || 'No disponible')}</strong>
+
               </div>
+
             </div>
 
             <div class="detail">
+
               <div class="detail-icon">☎</div>
+
               <div class="detail-text">
+
                 <small>Teléfono</small>
+
                 <strong>${escapeHTML(maskedPhone)}</strong>
+
               </div>
+
             </div>
 
             <div class="detail">
+
               <div class="detail-icon">✉</div>
+
               <div class="detail-text">
+
                 <small>Correo</small>
+
                 <strong>${escapeHTML(email)}</strong>
+
               </div>
+
             </div>
 
           </div>
+
         </div>
 
         <div class="tickets-section">
 
           <div class="tickets-heading">
+
             <strong>🎟 TUS BOLETOS</strong>
+
             <span>${numbers.length} número(s)</span>
+
           </div>
 
           <div class="ticket-grid">
+
             ${ticketsMarkup}
+
           </div>
 
         </div>
@@ -1236,16 +1302,21 @@ function renderRequest(request){
       </div>
 
       <div class="play-footer">
+
         <span>Fecha de registro</span>
+
         <strong>${escapeHTML(formatDate(request.createdAt))}</strong>
+
       </div>
 
     </article>
+
   `;
+
 }
 
 /* =====================================
-   BÚSQUEDA
+   IDENTIFICAR ENLACES
 ===================================== */
 
 function extractRequestId(raw){
@@ -1253,167 +1324,318 @@ function extractRequestId(raw){
   let id = '';
 
   try{
+
     const url = new URL(raw,window.location.href);
 
     id =
+
       url.searchParams.get('id') ||
+
       url.searchParams.get('request') ||
+
       '';
 
   }catch(error){
+
     // Se interpreta como búsqueda normal.
+
   }
 
   if(!id && /^(REQ-|ORD-)/i.test(raw)){
+
     id = raw;
+
   }
 
   return id;
+
 }
+
+/* =====================================
+   BÚSQUEDA PRINCIPAL
+===================================== */
 
 function search(){
 
   clearMessage();
 
   const raw = $('searchInput').value.trim();
+
   const raffleId = $('raffleSelect').value;
 
-  if(!raw){
-    $('result').innerHTML = '';
-    showMessage('Escribe tu teléfono, número de boleto o pega el enlace de tu jugada.');
+  // LIMPIAR RESULTADOS ANTERIORES
+
+  $('result').innerHTML = '';
+
+  // 1. LA RIFA ES OBLIGATORIA
+
+  if(!raffleId){
+
+    showMessage(
+      '⚠️ Primero debes seleccionar la rifa que deseas consultar.'
+    );
+
+    $('raffleSelect').focus();
+
     return;
+
   }
+
+  // 2. VALIDAR EL TEXTO DE BÚSQUEDA
+
+  if(!raw){
+
+    showMessage(
+      'Escribe tu teléfono, número de boleto o pega el enlace de tu jugada.'
+    );
+
+    $('searchInput').focus();
+
+    return;
+
+  }
+
+  // 3. VERIFICAR QUE LA RIFA EXISTA
+
+  const selectedRaffle = getRaffles().find(raffle =>
+
+    String(raffle.id) === String(raffleId)
+
+  );
+
+  if(!selectedRaffle){
+
+    showMessage(
+      'La rifa seleccionada ya no está disponible. Selecciona otra rifa.'
+    );
+
+    populateRaffles();
+
+    return;
+
+  }
+
+  // 4. OBTENER SOLICITUDES
 
   const requests = getRequests();
 
   if(!requests.length){
-    showNoResults('Todavía no hay solicitudes registradas.');
+
+    showNoResults(
+      'Todavía no hay solicitudes registradas.'
+    );
+
     return;
+
   }
+
+  // 5. IDENTIFICAR TIPO DE BÚSQUEDA
 
   const linkId = extractRequestId(raw);
 
+  const digits = normalizePhone(raw);
+
+  const isPhone = digits.length >= 8;
+
+  const exactTicket = raw
+    .replace(/^#/,'')
+    .trim()
+    .toLowerCase();
+
+  // 6. FILTRAR PRIMERO POR LA RIFA SELECCIONADA
+
+  const raffleRequests = requests.filter(request =>
+
+    String(request.raffleId) === String(raffleId)
+
+  );
+
   let matches = [];
 
-  /* BÚSQUEDA POR ENLACE O ID */
+  // =====================================
+  // BÚSQUEDA POR ENLACE O ID
+  // =====================================
 
   if(linkId){
 
-    matches = requests.filter(request =>
-      String(request.id).toLowerCase() === linkId.toLowerCase()
+    matches = raffleRequests.filter(request =>
+
+      String(request.id).toLowerCase() ===
+      linkId.toLowerCase()
+
     );
 
-  }else{
+  }
 
-    const digits = normalizePhone(raw);
-    const isPhone = digits.length >= 8;
+  // =====================================
+  // BÚSQUEDA POR TELÉFONO
+  // =====================================
 
-    const exactTicket = raw
-      .replace(/^#/,'')
-      .trim()
-      .toLowerCase();
+  else if(isPhone){
 
-    matches = requests.filter(request => {
+    matches = raffleRequests.filter(request =>
 
-      if(
-        raffleId &&
-        String(request.raffleId) !== raffleId
-      ){
-        return false;
-      }
+      normalizePhone(request.phone) === digits
 
-      if(isPhone){
-        return normalizePhone(request.phone) === digits;
-      }
+    );
+
+  }
+
+  // =====================================
+  // BÚSQUEDA POR NÚMERO DE BOLETO
+  // =====================================
+
+  else{
+
+    matches = raffleRequests.filter(request => {
 
       const numbers = Array.isArray(request.numbers)
+
         ? request.numbers
+
         : [];
 
       return numbers.some(number =>
-        getTicketValue(number).trim().toLowerCase() === exactTicket
+
+        getTicketValue(number)
+          .trim()
+          .toLowerCase() === exactTicket
+
       );
+
     });
+
   }
 
-  /* FILTRO DE RIFA PARA ENLACES */
-
-  if(raffleId && linkId){
-
-    matches = matches.filter(request =>
-      String(request.raffleId) === raffleId
-    );
-  }
+  // =====================================
+  // SI NO EXISTEN RESULTADOS
+  // =====================================
 
   if(!matches.length){
 
-    showNoResults(
-      'Verifica el teléfono, el número de boleto o la rifa seleccionada e inténtalo nuevamente.'
-    );
+    if(linkId){
+
+      showNoResults(
+        'Este enlace no pertenece a la rifa seleccionada o la solicitud no existe.'
+      );
+
+    }else if(isPhone){
+
+      showNoResults(
+        'No encontramos jugadas registradas con este teléfono en la rifa seleccionada.'
+      );
+
+    }else{
+
+      showNoResults(
+        'Este número de boleto no pertenece a la rifa seleccionada o no está registrado.'
+      );
+
+    }
 
     return;
+
   }
 
-  /* SI ES UN BOLETO, MOSTRAR SOLO ESE NÚMERO */
+  // =====================================
+  // POR TELÉFONO:
+  // MOSTRAR TODAS LAS JUGADAS Y BOLETOS
+  // =====================================
 
-  if(!linkId && normalizePhone(raw).length < 8){
+  // No se filtran los números.
+  // Cada solicitud conserva todos sus boletos.
 
-    const exact = raw
-      .replace(/^#/,'')
-      .trim()
-      .toLowerCase();
+  // =====================================
+  // POR BOLETO:
+  // MOSTRAR SOLAMENTE EL NÚMERO BUSCADO
+  // =====================================
+
+  if(!linkId && !isPhone){
 
     matches = matches.map(request => {
 
       const numbers = Array.isArray(request.numbers)
+
         ? request.numbers
+
         : [];
 
       return {
+
         ...request,
+
         numbers:numbers.filter(number =>
-          getTicketValue(number).trim().toLowerCase() === exact
+
+          getTicketValue(number)
+            .trim()
+            .toLowerCase() === exactTicket
+
         )
+
       };
+
     });
+
   }
 
-  /* MOSTRAR RESULTADOS */
+  // =====================================
+  // MOSTRAR RESULTADOS
+  // =====================================
 
   $('result').innerHTML = `
+
     <div class="results-title">
+
       <h2>Resultados de tu búsqueda</h2>
+
       <span class="results-count">
+
         ${matches.length} jugada(s)
+
       </span>
+
     </div>
 
     ${matches.map(renderRequest).join('')}
+
   `;
 
   $('result').scrollIntoView({
+
     behavior:'smooth',
+
     block:'start'
+
   });
+
 }
 
 /* =====================================
    EVENTOS
 ===================================== */
 
+// BOTÓN BUSCAR
+
 $('searchButton').addEventListener('click',search);
+
+// BUSCAR AL PRESIONAR ENTER
 
 $('searchInput').addEventListener('keydown',event => {
 
   if(event.key === 'Enter'){
+
     search();
+
   }
 
 });
 
+// LIMPIAR BÚSQUEDA
+
 $('clearButton').addEventListener('click',() => {
 
   $('searchInput').value = '';
+
   $('result').innerHTML = '';
 
   clearMessage();
@@ -1422,38 +1644,64 @@ $('clearButton').addEventListener('click',() => {
 
 });
 
+// CAMBIAR DE RIFA
+
 $('raffleSelect').addEventListener('change',() => {
 
+  clearMessage();
+
+  $('result').innerHTML = '';
+
   if($('searchInput').value.trim()){
+
     search();
+
   }
 
 });
 
-/* ACTUALIZAR DATOS DESDE OTRA PESTAÑA */
+/* =====================================
+   ACTUALIZAR DESDE OTRA PESTAÑA
+===================================== */
 
 window.addEventListener('storage',event => {
 
   if(
     event.key === KEYS.raffles ||
-    event.key === KEYS.requests
+    event.key === KEYS.requests ||
+    event.key === null
   ){
 
     populateRaffles();
 
     if($('searchInput').value.trim()){
+
       search();
+
     }
 
   }
 
 });
 
-/* ACTUALIZAR AL REGRESAR A LA PÁGINA */
+/* =====================================
+   ACTUALIZAR AL REGRESAR A LA PÁGINA
+===================================== */
 
 window.addEventListener('focus',() => {
 
+  const previousRaffle = $('raffleSelect').value;
+
   populateRaffles();
+
+  if(
+    previousRaffle &&
+    $('searchInput').value.trim()
+  ){
+
+    search();
+
+  }
 
 });
 
@@ -1463,18 +1711,27 @@ window.addEventListener('focus',() => {
 
 populateRaffles();
 
-/* ABRIR JUGADA DIRECTAMENTE DESDE ENLACE */
+/* =====================================
+   ABRIR JUGADA DESDE ENLACE
+===================================== */
 
 const params = new URLSearchParams(window.location.search);
 
 const requestId =
+
   params.get('id') ||
+
   params.get('request');
 
 if(requestId){
 
   $('searchInput').value = requestId;
-  search();
+
+  // La búsqueda exigirá seleccionar primero la rifa.
+
+  showMessage(
+    'Selecciona la rifa correspondiente a tu solicitud y presiona BUSCAR.'
+  );
 
 }
 
