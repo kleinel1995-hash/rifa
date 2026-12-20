@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -576,9 +577,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </div>
 
  <p class="payment-status" id="paymentStatus" role="status"></p>
-
- <!-- Botón auxiliar oculto para mantener compatibilidad con la configuración anterior -->
- <button id="copyHolder" type="button" hidden>Copiar titular</button>
 </div>
 
 <div class="receipt-upload">
@@ -1068,7 +1066,6 @@ function selectPayment(id){
  const incomplete=data.holder.startsWith('Agrega')||data.account.startsWith('Agrega');
 
  $('copyAccount').hidden=cash||incomplete;
- $('copyHolder').hidden=cash||data.holder.startsWith('Agrega');
 
  $('copyAccountText').textContent='Copiar';
  $('copyAccount').classList.remove('copied');
@@ -1139,8 +1136,6 @@ $('copyAccount').addEventListener('click',async()=>{
   },2000);
  }
 });
-
-$('copyHolder').addEventListener('click',()=>copyPaymentText(paymentData[currentPayment].holder));
 
 /* CARGA DEL COMPROBANTE */
 const receiptInput=$('receipt');
