@@ -65,8 +65,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .muted{color:var(--muted);font-size:12px;line-height:1.6}
 .price{color:var(--gold);font-size:30px;font-weight:1000;text-shadow:0 0 10px #d99d0040}
 .price small{color:#aaa;font-size:12px;font-weight:normal;text-shadow:none}
-.progress-info{display:flex;justify-content:space-between;gap:8px;color:#aaa;font-size:11px;margin-top:17px}
-.progress{height:10px;margin:9px 0 17px;overflow:hidden;background:#333;border-radius:20px}
+.progress{height:10px;margin:17px 0;overflow:hidden;background:#333;border-radius:20px}
 .progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff9700,#ffe45d)}
 .raffle-date{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #80651d;border-radius:15px;background:linear-gradient(120deg,#211b0d,#100e09);margin:15px 0}
 .date-icon{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffe36b,#d99b00);font-size:25px}
@@ -111,7 +110,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .selection{margin:13px 3px 0;color:#d8d8d8;text-align:center;font-size:12px}
 .selection strong{color:var(--gold)}
 
-/* MÉTODOS DE PAGO */
 .payment-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:12px;border:1px solid #725817;border-radius:18px;background:linear-gradient(145deg,#191919,#0b0b0b)}
 .payment-method{min-width:0;min-height:112px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid #393939;border-radius:13px;background:linear-gradient(160deg,#242424,#101010);color:#fff}
 .payment-method.active{border:2px solid #ffdf65;padding:8px 4px;background:linear-gradient(155deg,#3b2d0d,#17130a 70%);box-shadow:0 0 18px #d6a51a35}
@@ -122,203 +120,39 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .payment-cash-symbol{font-size:37px}
 .payment-method-name{font-size:10px;font-weight:900;text-align:center}
 
-/* TARJETA DE TRANSFERENCIA INTEGRADA */
-.payment-details{
-  position:relative;
-  overflow:hidden;
-  margin-top:16px;
-  padding:23px;
-  border:2px solid var(--gold2);
-  border-radius:30px;
-  background:
-    linear-gradient(140deg,rgba(255,210,31,.06),transparent 35%,rgba(255,210,31,.025) 65%,transparent),
-    #080808;
-  box-shadow:0 0 15px rgba(255,196,0,.15),inset 0 0 25px rgba(255,196,0,.035);
-}
-.payment-details:before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:60%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,#fff5a0,var(--gold),transparent);
-  animation:borderLight 5s linear infinite;
-}
+.payment-details{position:relative;overflow:hidden;margin-top:16px;padding:23px;border:2px solid var(--gold2);border-radius:30px;background:linear-gradient(140deg,rgba(255,210,31,.06),transparent 35%,rgba(255,210,31,.025) 65%,transparent),#080808;box-shadow:0 0 15px rgba(255,196,0,.15),inset 0 0 25px rgba(255,196,0,.035)}
+.payment-details:before{content:"";position:absolute;top:0;left:-100%;width:60%;height:2px;background:linear-gradient(90deg,transparent,#fff5a0,var(--gold),transparent);animation:borderLight 5s linear infinite}
 @keyframes borderLight{0%{left:-100%}100%{left:150%}}
-
-.transfer-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding-bottom:20px;
-  border-bottom:2px solid rgba(255,210,31,.8);
-}
-.transfer-bank-name{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  min-width:0;
-}
-.transfer-bank-icon{
-  width:58px;
-  height:58px;
-  flex-shrink:0;
-  color:var(--gold);
-  filter:drop-shadow(0 0 8px rgba(255,210,31,.35));
-}
-.transfer-bank-name h4{
-  margin:0;
-  font-size:clamp(18px,4vw,29px);
-  font-weight:900;
-  letter-spacing:-1px;
-  overflow-wrap:anywhere;
-}
-.transfer-label{
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  gap:7px;
-  padding:10px 13px;
-  border:2px solid var(--gold);
-  border-radius:50px;
-  color:var(--gold);
-  font-size:10px;
-  font-weight:900;
-  white-space:nowrap;
-}
-.transfer-info-section{
-  padding:23px 3px;
-  border-bottom:1px solid rgba(255,210,31,.5);
-}
-.transfer-info-label{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin-bottom:9px;
-  color:#e6e6e6;
-  font-size:16px;
-  font-weight:700;
-}
-.transfer-info-icon{
-  width:30px;
-  height:30px;
-  flex-shrink:0;
-  color:var(--gold);
-}
-.transfer-info-value{
-  color:var(--gold);
-  font-size:clamp(22px,5.5vw,34px);
-  font-weight:900;
-  overflow-wrap:anywhere;
-  letter-spacing:.3px;
-}
-.transfer-account-section{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
+.transfer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:2px solid rgba(255,210,31,.8)}
+.transfer-bank-name{display:flex;align-items:center;gap:13px;min-width:0}
+.transfer-bank-icon{width:58px;height:58px;flex-shrink:0;color:var(--gold);filter:drop-shadow(0 0 8px rgba(255,210,31,.35))}
+.transfer-bank-name h4{margin:0;font-size:clamp(18px,4vw,29px);font-weight:900;letter-spacing:-1px;overflow-wrap:anywhere}
+.transfer-label{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:10px 13px;border:2px solid var(--gold);border-radius:50px;color:var(--gold);font-size:10px;font-weight:900;white-space:nowrap}
+.transfer-info-section{padding:23px 3px;border-bottom:1px solid rgba(255,210,31,.5)}
+.transfer-info-label{display:flex;align-items:center;gap:11px;margin-bottom:9px;color:#e6e6e6;font-size:16px;font-weight:700}
+.transfer-info-icon{width:30px;height:30px;flex-shrink:0;color:var(--gold)}
+.transfer-info-value{color:var(--gold);font-size:clamp(22px,5.5vw,34px);font-weight:900;overflow-wrap:anywhere;letter-spacing:.3px}
+.transfer-account-section{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .transfer-account-data{min-width:0;flex:1}
-.transfer-copy-btn{
-  position:relative;
-  overflow:hidden;
-  flex-shrink:0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  min-width:120px;
-  padding:14px 17px;
-  border:0;
-  border-radius:60px;
-  background:linear-gradient(135deg,#fff18a 0%,#ffd52b 35%,#e9a400 100%);
-  color:#080808;
-  font-size:16px;
-  font-weight:900;
-  cursor:pointer;
-  box-shadow:0 0 12px rgba(255,210,31,.65),0 0 25px rgba(255,190,0,.3),inset 0 2px 4px rgba(255,255,255,.65);
-  animation:goldPulse 2s ease-in-out infinite;
-  transition:transform .2s,box-shadow .2s;
-}
-.transfer-copy-btn:before{
-  content:"";
-  position:absolute;
-  top:-50%;
-  left:-100%;
-  width:55%;
-  height:200%;
-  transform:rotate(25deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);
-  animation:shine 3s ease-in-out infinite;
-}
+.transfer-copy-btn{position:relative;overflow:hidden;flex-shrink:0;display:flex;justify-content:center;align-items:center;gap:8px;min-width:120px;padding:14px 17px;border:0;border-radius:60px;background:linear-gradient(135deg,#fff18a 0%,#ffd52b 35%,#e9a400 100%);color:#080808;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 0 12px rgba(255,210,31,.65),0 0 25px rgba(255,190,0,.3),inset 0 2px 4px rgba(255,255,255,.65);animation:goldPulse 2s ease-in-out infinite;transition:transform .2s,box-shadow .2s}
+.transfer-copy-btn:before{content:"";position:absolute;top:-50%;left:-100%;width:55%;height:200%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:shine 3s ease-in-out infinite}
 @keyframes shine{0%{left:-100%}45%,100%{left:150%}}
-@keyframes goldPulse{
-  0%,100%{box-shadow:0 0 10px rgba(255,210,31,.45),0 0 20px rgba(255,190,0,.2)}
-  50%{box-shadow:0 0 18px rgba(255,225,75,.9),0 0 35px rgba(255,190,0,.55)}
-}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 10px rgba(255,210,31,.45),0 0 20px rgba(255,190,0,.2)}50%{box-shadow:0 0 18px rgba(255,225,75,.9),0 0 35px rgba(255,190,0,.55)}}
 .transfer-copy-btn:hover{transform:translateY(-3px) scale(1.03)}
 .transfer-copy-btn:active{transform:scale(.94)}
 .transfer-copy-btn svg,.transfer-copy-btn span{position:relative;z-index:1}
-.transfer-copy-btn.copied{
-  background:linear-gradient(135deg,#aaffaa,#29cf52);
-  animation:copiedEffect .5s ease;
-}
+.transfer-copy-btn.copied{background:linear-gradient(135deg,#aaffaa,#29cf52);animation:copiedEffect .5s ease}
 @keyframes copiedEffect{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .transfer-copy-btn[hidden]{display:none!important}
-
-.transfer-notice{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-top:20px;
-  padding:16px;
-  border:1.5px solid var(--gold2);
-  border-radius:20px;
-  background:linear-gradient(120deg,rgba(255,210,31,.07),rgba(255,210,31,.015));
-}
-.transfer-shield{
-  width:48px;
-  height:55px;
-  flex-shrink:0;
-  color:var(--gold);
-  filter:drop-shadow(0 0 7px rgba(255,210,31,.3));
-}
-.transfer-notice p{
-  margin:0;
-  font-size:13px;
-  line-height:1.5;
-  color:#f5f5f5;
-}
+.transfer-notice{display:flex;align-items:center;gap:13px;margin-top:20px;padding:16px;border:1.5px solid var(--gold2);border-radius:20px;background:linear-gradient(120deg,rgba(255,210,31,.07),rgba(255,210,31,.015))}
+.transfer-shield{width:48px;height:55px;flex-shrink:0;color:var(--gold);filter:drop-shadow(0 0 7px rgba(255,210,31,.3))}
+.transfer-notice p{margin:0;font-size:13px;line-height:1.5;color:#f5f5f5}
 .payment-status{min-height:16px;margin:10px 0 0;color:#f1d477;font-size:11px}
 .payment-status:empty{display:none}
 .payment-hint{display:none}
-.payment-toast{
-  position:fixed;
-  left:50%;
-  bottom:25px;
-  transform:translate(-50%,100px);
-  opacity:0;
-  z-index:1000;
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:14px 20px;
-  border:1px solid var(--gold);
-  border-radius:50px;
-  background:#15120a;
-  color:var(--gold);
-  font-size:13px;
-  font-weight:bold;
-  box-shadow:0 0 25px rgba(255,210,31,.25);
-  transition:.4s ease;
-  white-space:nowrap;
-  pointer-events:none;
-}
+.payment-toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,100px);opacity:0;z-index:1000;display:flex;align-items:center;gap:9px;padding:14px 20px;border:1px solid var(--gold);border-radius:50px;background:#15120a;color:var(--gold);font-size:13px;font-weight:bold;box-shadow:0 0 25px rgba(255,210,31,.25);transition:.4s ease;white-space:nowrap;pointer-events:none}
 .payment-toast.show{transform:translate(-50%,0);opacity:1}
 
-/* COMPROBANTE */
 .receipt-upload{margin:16px 0 20px}
 .receipt-title{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#eee;font-size:13px;font-weight:800}
 .receipt-title-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:18px}
@@ -346,45 +180,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .status.approved,.status.confirmed{background:#123e2c;color:#70e6ae}
 .status.pending{background:#493a12;color:#ffe17b}
 .status.rejected,.status.cancelled{background:#481c1c;color:#ff9999}
-
-/* BOLETOS Y PREMIOS EN LA VERIFICACIÓN */
-.verified-tickets{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin:12px 0;
-}
-.verified-ticket{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:5px;
- padding:9px 12px;
- border:1px solid #59491e;
- border-radius:9px;
- background:#111;
- color:#eee;
- font-size:12px;
- font-weight:900;
-}
-.verified-ticket.winning{
- border:1px solid #20c77a;
- background:linear-gradient(145deg,#123d2b,#092016);
- color:#7dffc0;
- box-shadow:0 0 12px #20c77a35;
-}
-.winning-label{
- display:block;
- margin-top:3px;
- color:#20e58a;
- font-size:9px;
- font-weight:1000;
- letter-spacing:.5px;
-}
-.ticket-result .ticket-state{
- display:inline-block;
- margin-top:8px;
-}
+.verified-tickets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.verified-ticket{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;border:1px solid #59491e;border-radius:9px;background:#111;color:#eee;font-size:12px;font-weight:900}
+.verified-ticket.winning{border:1px solid #20c77a;background:linear-gradient(145deg,#123d2b,#092016);color:#7dffc0;box-shadow:0 0 12px #20c77a35}
+.winning-label{display:block;margin-top:3px;color:#20e58a;font-size:9px;font-weight:1000;letter-spacing:.5px}
+.ticket-result .ticket-state{display:inline-block;margin-top:8px}
 
 .winner-heading{margin:35px -15px 0;padding:15px 5px;text-align:center;background:linear-gradient(90deg,#090909,#382709,#090909);border-top:2px solid #a17a18;border-bottom:2px solid #a17a18}
 .winner-heading h2{margin:0;color:var(--gold);font-size:30px;font-weight:1000;font-style:italic;text-shadow:0 0 12px #e8a800}
@@ -556,9 +356,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </button>
 </div>
 
-<!-- TARJETA DE TRANSFERENCIA -->
 <div class="payment-details" aria-live="polite">
-
  <header class="transfer-header">
   <div class="transfer-bank-name">
    <svg class="transfer-bank-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -613,7 +411,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </svg>
   <p id="paymentHint">Realiza la transferencia y adjunta tu comprobante al completar la compra.</p>
  </div>
-
  <p class="payment-status" id="paymentStatus" role="status"></p>
 </div>
 
@@ -766,23 +563,15 @@ function numbersInRequest(q){
  return Array.isArray(q.numbers)?q.numbers:(Array.isArray(q.boletos)?q.boletos:[]);
 }
 
-/* DETERMINAR SI UN BOLETO ES PREMIADO */
 function isWinningTicket(request,number){
  const status=String(request.status??request.estado??'pending').toLowerCase();
-
- // Solo las solicitudes aprobadas o confirmadas pueden tener premios.
  if(!['approved','confirmed'].includes(status))return false;
 
- // Buscar la rifa a la que pertenece la solicitud.
  const id=String(request.raffleId??request.raffle_id??'');
  const raffle=getRaffles().find(r=>raffleId(r)===id);
-
  if(!raffle)return false;
 
- // Leer los números especiales configurados para esa rifa.
  const special=Array.isArray(raffle.specialNumbers)?raffle.specialNumbers:[];
-
- // Comparar los números usando el mismo formato de la rifa.
  const ticket=normalizeNumber(number,raffle);
 
  return special.some(n=>normalizeNumber(n,raffle)===ticket);
@@ -840,12 +629,13 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
 $('menuButton').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 
+/* TARJETAS DE RIFAS: SIN DESCRIPCIÓN NI CONTADORES */
 function renderRaffles(){
  const list=getRaffles().filter(isActive);
+
  $('raffleList').innerHTML=list.length?list.map(r=>{
   const total=totalNumbers(r);
   const occupied=soldCount(r);
-  const available=availableCount(r);
   const pct=total?Math.min(100,occupied/total*100):0;
   const special=(r.specialNumbers||[]).slice(0,3);
   const sold=isSoldOut(r);
@@ -856,26 +646,23 @@ function renderRaffles(){
     <div class="feature-label">${sold?'RIFA FINALIZADA':'★ RIFA DESTACADA'}</div>
     ${sold?'<div class="soldout-overlay"><span class="soldout-label">AGOTADO</span></div>':''}
    </div>
+
    <div class="special-box">
     <h4>SI TE SALE UNO DE ESTOS NÚMEROS TE GANAS</h4>
     <div class="special-amount">${esc(r.specialPrize||'')}</div>
-    <div class="special-numbers">${[0,1,2].map(i=>`<div class="special-number">${special[i]?esc(special[i]):'DISPONIBLE'}</div>`).join('')}</div>
+    <div class="special-numbers">
+     ${[0,1,2].map(i=>`<div class="special-number">${special[i]?esc(special[i]):'DISPONIBLE'}</div>`).join('')}
+    </div>
    </div>
+
    <div class="rafflebody">
     <div class="rafflehead">
      <h3>${esc(r.name||'Rifa')}</h3>
      <div class="price">${money(r.price)} <small>por boleto</small></div>
-     <div class="muted">${esc(r.description||'Participa ahora.')}</div>
     </div>
-    <div class="progress-info">
-     <span>${sold?'<b class="soldout-note">TODOS LOS BOLETOS OCUPADOS</b>':available.toLocaleString('es-DO')+' disponibles'}</span>
-     <span>${Math.round(pct)}% ocupado</span>
-    </div>
+
     <div class="progress"><i style="width:${pct}%"></i></div>
-    <div class="progress-info">
-     <span>${occupied.toLocaleString('es-DO')} ocupados</span>
-     <span>${total.toLocaleString('es-DO')} boletos</span>
-    </div>
+
     <div class="raffle-date">
      <div class="date-icon">📅</div>
      <div>
@@ -884,6 +671,7 @@ function renderRaffles(){
       <div class="date-description">${sold?'Esta rifa ya no acepta nuevas solicitudes.':'La fecha será anunciada próximamente.'}</div>
      </div>
     </div>
+
     ${sold?'<button class="goldbtn" disabled>AGOTADO</button>':`<button class="goldbtn" onclick="openCheckout('${encodeURIComponent(raffleId(r))}')">PARTICIPAR →</button>`}
    </div>
   </article>`;
@@ -1024,7 +812,6 @@ $('customQty').addEventListener('input',()=>{
  updateTotal();
 });
 
-/* DATOS DE LOS MÉTODOS DE PAGO */
 const paymentData={
  popular:{
   name:'Banco Popular',
@@ -1128,7 +915,6 @@ function selectPayment(id){
  const incomplete=data.holder.startsWith('Agrega')||data.account.startsWith('Agrega');
 
  $('copyAccount').hidden=cash||incomplete;
-
  $('copyAccountText').textContent='Copiar';
  $('copyAccount').classList.remove('copied');
  $('paymentToast').classList.remove('show');
@@ -1138,7 +924,6 @@ function selectPayment(id){
  }
 }
 
-/* COPIAR CUENTA BANCARIA */
 function showPaymentToast(message){
  $('paymentToastText').textContent=message;
  $('paymentToast').classList.add('show');
@@ -1199,7 +984,6 @@ $('copyAccount').addEventListener('click',async()=>{
  }
 });
 
-/* CARGA DEL COMPROBANTE */
 const receiptInput=$('receipt');
 const dropZone=$('dropZone');
 
@@ -1286,7 +1070,6 @@ function makeRequestId(){
  return 'REQ-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
 }
 
-/* ENVIAR SOLICITUD */
 function submitPurchase(){
  const name=$('buyerName').value.trim();
  const phone=$('buyerPhone').value.trim();
@@ -1415,7 +1198,6 @@ function submitPurchase(){
  reader.readAsDataURL(file);
 }
 
-/* VERIFICAR BOLETOS Y MOSTRAR LOS PREMIADOS */
 function verifyTickets(){
  const term=$('verifyInput').value.trim().toLowerCase();
 
@@ -1439,7 +1221,6 @@ function verifyTickets(){
    const raw=String(n??'').trim().toLowerCase();
 
    if(raw===term)return true;
-
    if(!raffle||!digits)return false;
 
    return normalizeNumber(n,raffle)===normalizeNumber(digits,raffle);
@@ -1489,7 +1270,6 @@ function verifyTickets(){
  }).join(''):'<div class="empty">No encontramos solicitudes con esos datos.</div>';
 }
 
-/* GANADORES */
 function renderWinners(){
  const w=read(KEYS.winners,[]);
 
@@ -1507,7 +1287,6 @@ function renderWinners(){
  $('winnerListPage').innerHTML=html;
 }
 
-/* ACTUALIZACIÓN DE LA PÁGINA */
 function refresh(){
  renderRaffles();
  renderWinners();
@@ -1526,7 +1305,6 @@ function refresh(){
   }
  }
 
- // Si la persona tiene abierta la verificación, actualizar los resultados.
  if($('verify').classList.contains('show')&&$('verifyInput').value.trim()){
   verifyTickets();
  }
