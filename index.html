@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -57,8 +58,39 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .special-box{padding:14px 12px;text-align:center;background:linear-gradient(180deg,#17130a,#090909);border-bottom:1px solid #604b17}
 .special-box h4{margin:0 0 7px;font-size:13px}
 .special-amount{color:var(--gold);font-size:35px;font-weight:1000;text-shadow:0 0 13px #d99d00}
-.special-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.special-number{padding:12px 4px;border:1px solid #604b17;border-radius:9px;background:#15120b;color:#ffe17a;font-size:10px;font-weight:1000}
+
+/* NÚMEROS ESPECIALES CON BARRA DESPLAZABLE */
+.special-numbers{
+ display:flex;
+ gap:9px;
+ margin-top:10px;
+ padding:5px 2px 12px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ scroll-behavior:smooth;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:#d9a900 #252525;
+}
+.special-numbers::-webkit-scrollbar{height:7px}
+.special-numbers::-webkit-scrollbar-track{background:#252525;border-radius:20px}
+.special-numbers::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#a87913,#ffe66b);border-radius:20px}
+.special-number{
+ flex:0 0 105px;
+ min-height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px 5px;
+ border:1px solid #604b17;
+ border-radius:9px;
+ background:#15120b;
+ color:#ffe17a;
+ font-size:13px;
+ font-weight:1000;
+ white-space:nowrap;
+}
+
 .rafflebody{padding:17px}
 .rafflehead{display:flex;flex-direction:column;gap:8px}
 .raffle h3{margin:0;font-size:24px}
@@ -637,7 +669,9 @@ function renderRaffles(){
   const total=totalNumbers(r);
   const occupied=soldCount(r);
   const pct=total?Math.min(100,occupied/total*100):0;
-  const special=(r.specialNumbers||[]).slice(0,3);
+
+  /* AHORA SE LEEN TODOS LOS NÚMEROS ESPECIALES */
+  const special=Array.isArray(r.specialNumbers)?r.specialNumbers:[];
   const sold=isSoldOut(r);
 
   return `<article class="raffle ${sold?'is-sold-out':''}">
@@ -651,7 +685,9 @@ function renderRaffles(){
     <h4>SI TE SALE UNO DE ESTOS NÚMEROS TE GANAS</h4>
     <div class="special-amount">${esc(r.specialPrize||'')}</div>
     <div class="special-numbers">
-     ${[0,1,2].map(i=>`<div class="special-number">${special[i]?esc(special[i]):'DISPONIBLE'}</div>`).join('')}
+     ${special.length
+      ?special.map(n=>`<div class="special-number">${esc(n)}</div>`).join('')
+      :'<div class="special-number">DISPONIBLE</div>'}
     </div>
    </div>
 
@@ -1125,7 +1161,7 @@ function submitPurchase(){
  const available=availableNumbers(fresh);
 
  if(available.length<qty){
-  message.textContent=isSoldOut(fresh)?'¡Esta rifa acaba de agotarse! Ya no acepta solicitudes.':'No quedan suficientes boletos disponibles. Selecciona una cantidad menor.';
+  message.textContent=isSoldOut(fresh)?'¡Esta rifa acaba de agotarse! Ya no acepta nuevas solicitudes.':'No quedan suficientes boletos disponibles. Selecciona una cantidad menor.';
   renderRaffles();
   return;
  }
