@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -56,35 +55,51 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .raffle img.cover{display:block;width:100%;height:290px;object-fit:cover;background:#222}
 .feature-label{position:absolute;bottom:13px;left:15px;padding:9px 13px;border-radius:30px;color:#171000;background:linear-gradient(135deg,#ffe66b,#e6a300);font-size:10px;font-weight:1000;box-shadow:0 3px 10px #0008}
 
-/* SÚPER BOLETOS MÁS ESTRECHOS Y CON SCROLL VERTICAL */
+/* =========================================
+   NÚMEROS ESPECIALES - ESTILO PREMIUM
+   MORADO, DORADO Y NÚMERO PREMIADO
+========================================= */
+
 .special-box{
- padding:15px 12px;
+ padding:17px 12px 19px;
  text-align:center;
- background:linear-gradient(180deg,#17130a,#090909);
- border-bottom:1px solid #604b17;
+ background:
+  radial-gradient(ellipse at center,#261900 0%,transparent 65%),
+  linear-gradient(180deg,#080808,#030303);
+ border-bottom:2px solid #b88a0b;
 }
 
 .special-box h4{
- margin:0 0 7px;
- font-size:13px;
+ margin:0 0 5px;
+ color:#fff;
+ font-size:clamp(12px,3.2vw,19px);
+ font-weight:1000;
+ letter-spacing:.4px;
+ text-shadow:0 2px 5px #000;
 }
 
 .special-amount{
- color:var(--gold);
- font-size:35px;
+ color:#ffd21f;
+ font-size:clamp(42px,10vw,65px);
+ line-height:1.05;
  font-weight:1000;
- text-shadow:0 0 13px #d99d00;
+ letter-spacing:2px;
+ text-shadow:
+ 0 0 7px #ffd21f,
+ 0 0 17px #e99e00,
+ 0 0 30px #d18c00;
 }
 
-/* CUADROS Y BARRA DESPLAZADORA */
+/* CUADRÍCULA DE NÚMEROS ESPECIALES */
+
 .special-numbers{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
- gap:8px 9px;
- max-height:100px;
- margin-top:12px;
- padding:5px 10px 5px 5px;
- overflow-y:scroll;
+ gap:16px 9px;
+ max-height:190px;
+ margin-top:20px;
+ padding:13px 10px 10px 5px;
+ overflow-y:auto;
  overflow-x:hidden;
  scroll-behavior:smooth;
  -webkit-overflow-scrolling:touch;
@@ -93,6 +108,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 
 /* BARRA VERTICAL */
+
 .special-numbers::-webkit-scrollbar{
  width:7px;
 }
@@ -107,52 +123,143 @@ button:disabled{opacity:.5;cursor:not-allowed}
  border-radius:20px;
 }
 
-/* BOLETOS MÁS BAJITOS */
+/* CUADROS MORADOS */
+
 .special-number{
  position:relative;
  min-width:0;
- height:48px;
- min-height:48px;
+ height:68px;
+ min-height:68px;
  display:flex;
  align-items:center;
  justify-content:center;
  padding:5px 3px;
- border:2px solid #756027;
- border-radius:13px;
- background:linear-gradient(145deg,#211b0d,#100e08 65%,#171207);
- color:#ffe99a;
- font-size:clamp(12px,2.7vw,20px);
+ border:4px solid #f4c51b;
+ border-radius:24px;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.13),transparent 30%),
+  linear-gradient(145deg,#7900a9 0%,#4c006f 48%,#25003b 100%);
+ color:#fff;
+ font-size:clamp(17px,5vw,27px);
  font-weight:1000;
  letter-spacing:1px;
  white-space:nowrap;
- text-shadow:0 0 7px #ffe17a88;
+ text-shadow:0 2px 5px #000,0 0 8px #fff5;
  box-shadow:
- 0 0 5px #d6a51a35,
- inset 0 0 12px #d9a90012;
- overflow:hidden;
+ 0 0 6px #ffcf24,
+ 0 0 13px #e5a90055,
+ inset 0 2px 7px #ffffff25,
+ inset 0 -7px 12px #090009;
+ overflow:visible;
+ transition:transform .2s ease,box-shadow .2s ease;
 }
 
-/* MUESCAS LATERALES */
-.special-number::before,
-.special-number::after{
- content:"";
- position:absolute;
- top:50%;
- width:12px;
- height:12px;
- border-radius:50%;
- background:#090909;
- transform:translateY(-50%);
-}
+/* BRILLO INTERIOR */
 
 .special-number::before{
- left:-7px;
+ content:"";
+ position:absolute;
+ inset:4px;
+ border-radius:17px;
+ border:1px solid #ffffff25;
+ pointer-events:none;
 }
 
-.special-number::after{
- right:-7px;
+.special-number-value{
+ position:relative;
+ z-index:2;
 }
 
+/* NÚMERO PREMIADO */
+
+.special-number.is-winning{
+ z-index:3;
+ height:76px;
+ min-height:76px;
+ margin-top:0;
+ border:4px solid #fff000;
+ border-radius:23px;
+ background:
+  radial-gradient(circle at 50% 35%,#fff9a5 0%,#ffe82d 28%,#ffbd00 62%,#d88700 100%);
+ color:#080600;
+ text-shadow:
+ 0 1px 1px #fff,
+ 0 0 8px #fff4a0;
+ box-shadow:
+ 0 0 8px #fff000,
+ 0 0 19px #ffca00,
+ 0 0 35px #e99e00,
+ inset 0 0 13px #fff9a8;
+ animation:winnerGlow 1.8s ease-in-out infinite;
+}
+
+/* CORONA DEL NÚMERO PREMIADO */
+
+.winning-crown{
+ position:absolute;
+ z-index:5;
+ top:-25px;
+ left:50%;
+ transform:translateX(-50%);
+ font-size:30px;
+ line-height:1;
+ filter:drop-shadow(0 2px 3px #0009);
+}
+
+/* CINTA ROJA DE PREMIADO */
+
+.winning-ribbon{
+ position:absolute;
+ z-index:6;
+ left:-8px;
+ right:-8px;
+ bottom:4px;
+ min-height:25px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:3px 2px;
+ border-top:2px solid #ffcf45;
+ border-bottom:2px solid #ffcf45;
+ background:linear-gradient(180deg,#ff3d24 0%,#bd0011 48%,#7d0009 100%);
+ color:#fff500;
+ font-size:clamp(9px,2.5vw,13px);
+ font-weight:1000;
+ letter-spacing:.3px;
+ text-shadow:0 2px 3px #500;
+ box-shadow:0 3px 7px #0009;
+ white-space:nowrap;
+}
+
+.winning-ribbon::before,
+.winning-ribbon::after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ bottom:-8px;
+ width:15px;
+ height:13px;
+ background:#780008;
+}
+
+.winning-ribbon::before{
+ left:3px;
+ transform:skewY(25deg);
+}
+
+.winning-ribbon::after{
+ right:3px;
+ transform:skewY(-25deg);
+}
+
+@keyframes winnerGlow{
+ 0%,100%{
+  box-shadow:0 0 8px #fff000,0 0 19px #ffca00,0 0 30px #e99e00,inset 0 0 13px #fff9a8;
+ }
+ 50%{
+  box-shadow:0 0 13px #fff000,0 0 28px #ffca00,0 0 45px #e99e00,inset 0 0 20px #fff;
+ }
+}
 
 .rafflebody{padding:17px}
 .rafflehead{display:flex;flex-direction:column;gap:8px}
@@ -297,6 +404,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .soldout-overlay{height:380px}
  .winner{flex-basis:27%}
 }
+
 @media(max-width:580px){
  .payment-methods{gap:7px;padding:9px}
  .payment-method{min-height:96px;padding:7px 3px;gap:7px}
@@ -329,7 +437,39 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .drop-zone{min-height:0;padding:17px 13px;border-radius:23px}
  .receipt-preview{flex-wrap:wrap}
  .preview-name{flex-basis:calc(100% - 40px)}
+
+ /* NÚMEROS ESPECIALES EN MÓVILES */
+ .special-box{padding:15px 8px 17px}
+ .special-numbers{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px 7px;
+  max-height:190px;
+  padding:13px 8px 10px 4px;
+ }
+ .special-number{
+  height:61px;
+  min-height:61px;
+  border-width:3px;
+  border-radius:19px;
+  font-size:clamp(15px,4.5vw,23px);
+ }
+ .special-number.is-winning{
+  height:69px;
+  min-height:69px;
+ }
+ .winning-crown{
+  top:-22px;
+  font-size:26px;
+ }
+ .winning-ribbon{
+  left:-6px;
+  right:-6px;
+  bottom:4px;
+  min-height:22px;
+  font-size:clamp(8px,2.3vw,11px);
+ }
 }
+
 @media(max-width:380px){
  .brandname{font-size:15px}
  .brandmark{width:48px;height:48px;font-size:28px}
@@ -350,7 +490,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .transfer-bank-name h4{font-size:17px}
  .transfer-label{font-size:8px;padding:7px}
  .transfer-copy-btn{padding:11px 9px;font-size:12px}
+ .special-number{font-size:15px;border-radius:16px}
+ .winning-ribbon{font-size:8px}
 }
+
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -672,6 +815,24 @@ function isWinningTicket(request,number){
  return special.some(n=>normalizeNumber(n,raffle)===ticket);
 }
 
+/* COMPRUEBA SI UN NÚMERO ESPECIAL YA FUE PREMIADO */
+function isSpecialNumberWon(raffle,number){
+ const id=raffleId(raffle);
+ const target=normalizeNumber(number,raffle);
+
+ return getRequests().some(request=>{
+  const requestRaffleId=String(request.raffleId??request.raffle_id??'');
+
+  if(requestRaffleId!==id)return false;
+
+  const ownsNumber=numbersInRequest(request).some(ticket=>
+   normalizeNumber(ticket,raffle)===target
+  );
+
+  return ownsNumber&&isWinningTicket(request,number);
+ });
+}
+
 function reserved(r){
  const id=raffleId(r);
  return getRequests()
@@ -724,7 +885,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
 $('menuButton').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 
-/* TARJETAS DE RIFAS: SIN DESCRIPCIÓN NI CONTADORES */
+/* TARJETAS DE RIFAS: NÚMEROS ESPECIALES CON ESTILO PREMIUM */
 function renderRaffles(){
  const list=getRaffles().filter(isActive);
 
@@ -747,10 +908,21 @@ function renderRaffles(){
    <div class="special-box">
     <h4>SI TE SALE UNO DE ESTOS NÚMEROS TE GANAS</h4>
     <div class="special-amount">${esc(r.specialPrize||'')}</div>
+
     <div class="special-numbers">
      ${special.length
-      ?special.map(n=>`<div class="special-number">${esc(n)}</div>`).join('')
-      :'<div class="special-number">DISPONIBLE</div>'
+      ?special.map(n=>{
+       const won=isSpecialNumberWon(r,n);
+
+       return `
+        <div class="special-number ${won?'is-winning':''}">
+         ${won?'<span class="winning-crown">👑</span>':''}
+         <span class="special-number-value">${esc(n)}</span>
+         ${won?'<span class="winning-ribbon">★ PREMIADO ★</span>':''}
+        </div>
+       `;
+      }).join('')
+      :'<div class="special-number"><span class="special-number-value">DISPONIBLE</span></div>'
      }
     </div>
    </div>
