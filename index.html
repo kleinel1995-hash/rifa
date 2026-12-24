@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -55,11 +56,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .raffle img.cover{display:block;width:100%;height:290px;object-fit:cover;background:#222}
 .feature-label{position:absolute;bottom:13px;left:15px;padding:9px 13px;border-radius:30px;color:#171000;background:linear-gradient(135deg,#ffe66b,#e6a300);font-size:10px;font-weight:1000;box-shadow:0 3px 10px #0008}
 
-/* =========================================
-   NÚMEROS ESPECIALES - ESTILO PREMIUM
-   MORADO, DORADO Y NÚMERO PREMIADO
-========================================= */
-
+/* NÚMEROS ESPECIALES */
 .special-box{
  padding:17px 12px 19px;
  text-align:center;
@@ -68,7 +65,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   linear-gradient(180deg,#080808,#030303);
  border-bottom:2px solid #b88a0b;
 }
-
 .special-box h4{
  margin:0 0 5px;
  color:#fff;
@@ -77,27 +73,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
  letter-spacing:.4px;
  text-shadow:0 2px 5px #000;
 }
-
 .special-amount{
  color:#ffd21f;
  font-size:clamp(42px,10vw,65px);
  line-height:1.05;
  font-weight:1000;
  letter-spacing:2px;
- text-shadow:
- 0 0 7px #ffd21f,
- 0 0 17px #e99e00,
- 0 0 30px #d18c00;
+ text-shadow:0 0 7px #ffd21f,0 0 17px #e99e00,0 0 30px #d18c00;
 }
 
-/* CUADRÍCULA DE NÚMEROS ESPECIALES */
-
+/* CUADRÍCULA */
 .special-numbers{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
- gap:16px 9px;
+ gap:10px 9px;
  max-height:190px;
- margin-top:20px;
+ margin-top:15px;
  padding:13px 10px 10px 5px;
  overflow-y:auto;
  overflow-x:hidden;
@@ -106,159 +97,106 @@ button:disabled{opacity:.5;cursor:not-allowed}
  scrollbar-width:thin;
  scrollbar-color:#e5b91c #252525;
 }
+.special-numbers::-webkit-scrollbar{width:7px}
+.special-numbers::-webkit-scrollbar-track{background:#252525;border-radius:20px}
+.special-numbers::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffe66b,#d9a900);border-radius:20px}
 
-/* BARRA VERTICAL */
-
-.special-numbers::-webkit-scrollbar{
- width:7px;
-}
-
-.special-numbers::-webkit-scrollbar-track{
- background:#252525;
- border-radius:20px;
-}
-
-.special-numbers::-webkit-scrollbar-thumb{
- background:linear-gradient(180deg,#ffe66b,#d9a900);
- border-radius:20px;
-}
-
-/* CUADROS MORADOS */
-
+/* CUADROS MÁS ESTRECHOS DE ARRIBA HACIA ABAJO */
 .special-number{
  position:relative;
  min-width:0;
- height:68px;
- min-height:68px;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:5px 3px;
- border:4px solid #f4c51b;
- border-radius:24px;
- background:
-  linear-gradient(180deg,rgba(255,255,255,.13),transparent 30%),
-  linear-gradient(145deg,#7900a9 0%,#4c006f 48%,#25003b 100%);
- color:#fff;
- font-size:clamp(17px,5vw,27px);
- font-weight:1000;
- letter-spacing:1px;
- white-space:nowrap;
- text-shadow:0 2px 5px #000,0 0 8px #fff5;
- box-shadow:
- 0 0 6px #ffcf24,
- 0 0 13px #e5a90055,
- inset 0 2px 7px #ffffff25,
- inset 0 -7px 12px #090009;
- overflow:visible;
- transition:transform .2s ease,box-shadow .2s ease;
-}
-
-/* BRILLO INTERIOR */
-
-.special-number::before{
- content:"";
- position:absolute;
- inset:4px;
- border-radius:17px;
- border:1px solid #ffffff25;
- pointer-events:none;
-}
-
-.special-number-value{
- position:relative;
- z-index:2;
-}
-
-/* NÚMERO PREMIADO */
-
-.special-number.is-winning{
- z-index:3;
- height:76px;
- min-height:76px;
- margin-top:0;
- border:4px solid #fff000;
- border-radius:23px;
- background:
-  radial-gradient(circle at 50% 35%,#fff9a5 0%,#ffe82d 28%,#ffbd00 62%,#d88700 100%);
- color:#080600;
- text-shadow:
- 0 1px 1px #fff,
- 0 0 8px #fff4a0;
- box-shadow:
- 0 0 8px #fff000,
- 0 0 19px #ffca00,
- 0 0 35px #e99e00,
- inset 0 0 13px #fff9a8;
- animation:winnerGlow 1.8s ease-in-out infinite;
-}
-
-/* CORONA DEL NÚMERO PREMIADO */
-
-.winning-crown{
- position:absolute;
- z-index:5;
- top:-25px;
- left:50%;
- transform:translateX(-50%);
- font-size:30px;
- line-height:1;
- filter:drop-shadow(0 2px 3px #0009);
-}
-
-/* CINTA ROJA DE PREMIADO */
-
-.winning-ribbon{
- position:absolute;
- z-index:6;
- left:-8px;
- right:-8px;
- bottom:4px;
- min-height:25px;
+ height:48px;
+ min-height:48px;
  display:flex;
  align-items:center;
  justify-content:center;
  padding:3px 2px;
+ border:3px solid #f4c51b;
+ border-radius:16px;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.13),transparent 30%),
+  linear-gradient(145deg,#7900a9 0%,#4c006f 48%,#25003b 100%);
+ color:#fff;
+ font-size:clamp(15px,4.5vw,24px);
+ font-weight:1000;
+ letter-spacing:1px;
+ white-space:nowrap;
+ text-shadow:0 2px 5px #000,0 0 8px #fff5;
+ box-shadow:0 0 6px #ffcf24,0 0 13px #e5a90055,inset 0 2px 7px #ffffff25,inset 0 -7px 12px #090009;
+ overflow:visible;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.special-number::before{
+ content:"";
+ position:absolute;
+ inset:3px;
+ border-radius:11px;
+ border:1px solid #ffffff25;
+ pointer-events:none;
+}
+.special-number-value{position:relative;z-index:2}
+
+/* NÚMERO PREMIADO */
+.special-number.is-winning{
+ z-index:3;
+ height:55px;
+ min-height:55px;
+ margin-top:0;
+ border:3px solid #fff000;
+ border-radius:16px;
+ background:radial-gradient(circle at 50% 35%,#fff9a5 0%,#ffe82d 28%,#ffbd00 62%,#d88700 100%);
+ color:#080600;
+ text-shadow:0 1px 1px #fff,0 0 8px #fff4a0;
+ box-shadow:0 0 8px #fff000,0 0 19px #ffca00,0 0 35px #e99e00,inset 0 0 13px #fff9a8;
+ animation:winnerGlow 1.8s ease-in-out infinite;
+}
+.winning-crown{
+ position:absolute;
+ z-index:5;
+ top:-22px;
+ left:50%;
+ transform:translateX(-50%);
+ font-size:25px;
+ line-height:1;
+ filter:drop-shadow(0 2px 3px #0009);
+}
+.winning-ribbon{
+ position:absolute;
+ z-index:6;
+ left:-6px;
+ right:-6px;
+ bottom:3px;
+ min-height:20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:2px;
  border-top:2px solid #ffcf45;
  border-bottom:2px solid #ffcf45;
  background:linear-gradient(180deg,#ff3d24 0%,#bd0011 48%,#7d0009 100%);
  color:#fff500;
- font-size:clamp(9px,2.5vw,13px);
+ font-size:clamp(8px,2.2vw,11px);
  font-weight:1000;
  letter-spacing:.3px;
  text-shadow:0 2px 3px #500;
  box-shadow:0 3px 7px #0009;
  white-space:nowrap;
 }
-
-.winning-ribbon::before,
-.winning-ribbon::after{
+.winning-ribbon::before,.winning-ribbon::after{
  content:"";
  position:absolute;
  z-index:-1;
- bottom:-8px;
- width:15px;
- height:13px;
+ bottom:-7px;
+ width:12px;
+ height:11px;
  background:#780008;
 }
-
-.winning-ribbon::before{
- left:3px;
- transform:skewY(25deg);
-}
-
-.winning-ribbon::after{
- right:3px;
- transform:skewY(-25deg);
-}
+.winning-ribbon::before{left:3px;transform:skewY(25deg)}
+.winning-ribbon::after{right:3px;transform:skewY(-25deg)}
 
 @keyframes winnerGlow{
- 0%,100%{
-  box-shadow:0 0 8px #fff000,0 0 19px #ffca00,0 0 30px #e99e00,inset 0 0 13px #fff9a8;
- }
- 50%{
-  box-shadow:0 0 13px #fff000,0 0 28px #ffca00,0 0 45px #e99e00,inset 0 0 20px #fff;
- }
+ 0%,100%{box-shadow:0 0 8px #fff000,0 0 19px #ffca00,0 0 30px #e99e00,inset 0 0 13px #fff9a8}
+ 50%{box-shadow:0 0 13px #fff000,0 0 28px #ffca00,0 0 45px #e99e00,inset 0 0 20px #fff}
 }
 
 .rafflebody{padding:17px}
@@ -438,35 +376,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .receipt-preview{flex-wrap:wrap}
  .preview-name{flex-basis:calc(100% - 40px)}
 
- /* NÚMEROS ESPECIALES EN MÓVILES */
+ /* CUADROS COMPACTOS EN MÓVILES */
  .special-box{padding:15px 8px 17px}
  .special-numbers{
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px 7px;
+  gap:10px 7px;
   max-height:190px;
-  padding:13px 8px 10px 4px;
+  padding:11px 8px 9px 4px;
  }
  .special-number{
-  height:61px;
-  min-height:61px;
+  height:44px;
+  min-height:44px;
   border-width:3px;
-  border-radius:19px;
-  font-size:clamp(15px,4.5vw,23px);
+  border-radius:14px;
+  font-size:clamp(14px,4.3vw,21px);
  }
  .special-number.is-winning{
-  height:69px;
-  min-height:69px;
+  height:51px;
+  min-height:51px;
  }
- .winning-crown{
-  top:-22px;
-  font-size:26px;
- }
+ .winning-crown{top:-20px;font-size:23px}
  .winning-ribbon{
-  left:-6px;
-  right:-6px;
-  bottom:4px;
-  min-height:22px;
-  font-size:clamp(8px,2.3vw,11px);
+  left:-5px;
+  right:-5px;
+  bottom:3px;
+  min-height:19px;
+  font-size:clamp(7px,2.1vw,10px);
  }
 }
 
@@ -490,8 +425,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .transfer-bank-name h4{font-size:17px}
  .transfer-label{font-size:8px;padding:7px}
  .transfer-copy-btn{padding:11px 9px;font-size:12px}
- .special-number{font-size:15px;border-radius:16px}
- .winning-ribbon{font-size:8px}
+ .special-number{font-size:14px;border-radius:13px}
+ .special-number.is-winning{height:49px;min-height:49px}
+ .winning-ribbon{font-size:7px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -800,7 +736,6 @@ function numbersInRequest(q){
  return Array.isArray(q.numbers)?q.numbers:(Array.isArray(q.boletos)?q.boletos:[]);
 }
 
-/* SOLO LOS NÚMEROS CONFIGURADOS DESDE ADMIN PUEDEN SER PREMIADOS */
 function isWinningTicket(request,number){
  const status=String(request.status??request.estado??'pending').toLowerCase();
  if(!['approved','confirmed'].includes(status))return false;
@@ -815,20 +750,17 @@ function isWinningTicket(request,number){
  return special.some(n=>normalizeNumber(n,raffle)===ticket);
 }
 
-/* COMPRUEBA SI UN NÚMERO ESPECIAL YA FUE PREMIADO */
 function isSpecialNumberWon(raffle,number){
  const id=raffleId(raffle);
  const target=normalizeNumber(number,raffle);
 
  return getRequests().some(request=>{
   const requestRaffleId=String(request.raffleId??request.raffle_id??'');
-
   if(requestRaffleId!==id)return false;
 
   const ownsNumber=numbersInRequest(request).some(ticket=>
    normalizeNumber(ticket,raffle)===target
   );
-
   return ownsNumber&&isWinningTicket(request,number);
  });
 }
@@ -885,7 +817,6 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
 $('menuButton').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 
-/* TARJETAS DE RIFAS: NÚMEROS ESPECIALES CON ESTILO PREMIUM */
 function renderRaffles(){
  const list=getRaffles().filter(isActive);
 
@@ -893,8 +824,6 @@ function renderRaffles(){
   const total=totalNumbers(r);
   const occupied=soldCount(r);
   const pct=total?Math.min(100,occupied/total*100):0;
-
-  /* MOSTRAR TODOS LOS NÚMEROS QUE EL ADMIN CONFIGURÓ */
   const special=Array.isArray(r.specialNumbers)?r.specialNumbers:[];
   const sold=isSoldOut(r);
 
@@ -904,37 +833,29 @@ function renderRaffles(){
     <div class="feature-label">${sold?'RIFA FINALIZADA':'★ RIFA DESTACADA'}</div>
     ${sold?'<div class="soldout-overlay"><span class="soldout-label">AGOTADO</span></div>':''}
    </div>
-
    <div class="special-box">
     <h4>SI TE SALE UNO DE ESTOS NÚMEROS TE GANAS</h4>
     <div class="special-amount">${esc(r.specialPrize||'')}</div>
-
     <div class="special-numbers">
      ${special.length
       ?special.map(n=>{
        const won=isSpecialNumberWon(r,n);
-
-       return `
-        <div class="special-number ${won?'is-winning':''}">
+       return `<div class="special-number ${won?'is-winning':''}">
          ${won?'<span class="winning-crown">👑</span>':''}
          <span class="special-number-value">${esc(n)}</span>
          ${won?'<span class="winning-ribbon">★ PREMIADO ★</span>':''}
-        </div>
-       `;
+        </div>`;
       }).join('')
       :'<div class="special-number"><span class="special-number-value">DISPONIBLE</span></div>'
      }
     </div>
    </div>
-
    <div class="rafflebody">
     <div class="rafflehead">
      <h3>${esc(r.name||'Rifa')}</h3>
      <div class="price">${money(r.price)} <small>por boleto</small></div>
     </div>
-
     <div class="progress"><i style="width:${pct}%"></i></div>
-
     <div class="raffle-date">
      <div class="date-icon">📅</div>
      <div>
@@ -943,7 +864,6 @@ function renderRaffles(){
       <div class="date-description">${sold?'Esta rifa ya no acepta nuevas solicitudes.':'La fecha será anunciada próximamente.'}</div>
      </div>
     </div>
-
     ${sold?'<button class="goldbtn" disabled>AGOTADO</button>':`<button class="goldbtn" onclick="openCheckout('${encodeURIComponent(raffleId(r))}')">PARTICIPAR →</button>`}
    </div>
   </article>`;
@@ -963,7 +883,6 @@ function clearReceipt(){
 function openCheckout(encodedId){
  const id=decodeURIComponent(encodedId);
  const r=getRaffles().find(x=>raffleId(x)===id);
-
  if(!r||!isActive(r)||isSoldOut(r)){
   renderRaffles();
   alert('Esta rifa ya está agotada o no está activa.');
@@ -1034,7 +953,6 @@ function renderPackages(){
 function choosePackage(i){
  const p=currentRaffle?.packages||[];
  if(!p[i])return;
-
  selectedPackage=i;
  selectionMode='package';
 
@@ -1064,9 +982,7 @@ function totalPrice(){
  return quantity()*Number(currentRaffle.price||0);
 }
 
-function updateTotal(){
- $('checkoutTotal').textContent=money(totalPrice());
-}
+function updateTotal(){$('checkoutTotal').textContent=money(totalPrice())}
 
 $('customQty').addEventListener('input',()=>{
  const n=Number($('customQty').value);
@@ -1085,58 +1001,19 @@ $('customQty').addEventListener('input',()=>{
 });
 
 const paymentData={
- popular:{
-  name:'Banco Popular',
-  type:'TRANSFERENCIA',
-  holderLabel:'Titular',
-  holder:'Carmen andujar',
-  accountLabel:'Cuenta',
-  account:'0127834097',
-  hint:'Realiza la transferencia y adjunta tu comprobante al completar la compra.'
- },
- reservas:{
-  name:'Banreservas',
-  type:'TRANSFERENCIA',
-  holderLabel:'Titular',
-  holder:'Agrega el titular',
-  accountLabel:'Cuenta',
-  account:'Agrega el número de cuenta',
-  hint:'Completa los datos reales de Banreservas antes de recibir pagos.'
- },
- qik:{
-  name:'Qik Banco Digital',
-  type:'PAGO DIGITAL',
-  holderLabel:'Titular',
-  holder:'Agrega el titular',
-  accountLabel:'Cuenta',
-  account:'Agrega el número o identificador',
-  hint:'Completa los datos reales de Qik antes de recibir pagos.'
- },
- efectivo:{
-  name:'Pago en efectivo',
-  type:'PAGO PRESENCIAL',
-  holderLabel:'Modalidad',
-  holder:'Pago en efectivo',
-  accountLabel:'Instrucciones',
-  account:'Entrega el dinero al encargado',
-  hint:'Solicita y conserva tu comprobante de pago.'
- }
+ popular:{name:'Banco Popular',type:'TRANSFERENCIA',holderLabel:'Titular',holder:'Carmen andujar',accountLabel:'Cuenta',account:'0127834097',hint:'Realiza la transferencia y adjunta tu comprobante al completar la compra.'},
+ reservas:{name:'Banreservas',type:'TRANSFERENCIA',holderLabel:'Titular',holder:'Agrega el titular',accountLabel:'Cuenta',account:'Agrega el número de cuenta',hint:'Completa los datos reales de Banreservas antes de recibir pagos.'},
+ qik:{name:'Qik Banco Digital',type:'PAGO DIGITAL',holderLabel:'Titular',holder:'Agrega el titular',accountLabel:'Cuenta',account:'Agrega el número o identificador',hint:'Completa los datos reales de Qik antes de recibir pagos.'},
+ efectivo:{name:'Pago en efectivo',type:'PAGO PRESENCIAL',holderLabel:'Modalidad',holder:'Pago en efectivo',accountLabel:'Instrucciones',account:'Entrega el dinero al encargado',hint:'Solicita y conserva tu comprobante de pago.'}
 };
 
 function applyPaymentSettings(){
  const configured=read(KEYS.payments,[]);
  if(!Array.isArray(configured))return;
-
  configured.forEach(p=>{
   const id=String(p.id||'').toLowerCase();
   const name=String(p.name||p.method||'').toLowerCase();
-
-  let key=paymentData[id]?id:
-   name.includes('popular')?'popular':
-   name.includes('reservas')?'reservas':
-   name.includes('qik')?'qik':
-   name.includes('efectivo')?'efectivo':'';
-
+  let key=paymentData[id]?id:name.includes('popular')?'popular':name.includes('reservas')?'reservas':name.includes('qik')?'qik':name.includes('efectivo')?'efectivo':'';
   if(key){
    if(p.holder||p.titular)paymentData[key].holder=p.holder||p.titular;
    if(p.account||p.numero)paymentData[key].account=p.account||p.numero;
@@ -1147,26 +1024,17 @@ function applyPaymentSettings(){
 
 function renderPaymentMethods(){
  applyPaymentSettings();
-
  document.querySelectorAll('.payment-method').forEach(b=>{
   b.onclick=()=>selectPayment(b.dataset.method);
  });
-
  selectPayment('popular');
 }
 
 function selectPayment(id){
  const data=paymentData[id];
  if(!data)return;
-
  currentPayment=id;
- selectedBank={
-  id,
-  name:data.name,
-  holder:data.holder,
-  account:data.account,
-  instructions:data.hint
- };
+ selectedBank={id,name:data.name,holder:data.holder,account:data.account,instructions:data.hint};
 
  $('paymentName').textContent=data.name;
  $('paymentType').textContent=data.type;
@@ -1185,31 +1053,24 @@ function selectPayment(id){
 
  const cash=id==='efectivo';
  const incomplete=data.holder.startsWith('Agrega')||data.account.startsWith('Agrega');
-
  $('copyAccount').hidden=cash||incomplete;
  $('copyAccountText').textContent='Copiar';
  $('copyAccount').classList.remove('copied');
  $('paymentToast').classList.remove('show');
 
- if(cash){
-  $('paymentHint').textContent='Coordina la entrega del dinero con el encargado y solicita tu comprobante.';
- }
+ if(cash)$('paymentHint').textContent='Coordina la entrega del dinero con el encargado y solicita tu comprobante.';
 }
 
 function showPaymentToast(message){
  $('paymentToastText').textContent=message;
  $('paymentToast').classList.add('show');
-
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>{
-  $('paymentToast').classList.remove('show');
- },2500);
+ toastTimer=setTimeout(()=>$('paymentToast').classList.remove('show'),2500);
 }
 
 async function copyPaymentText(value){
  const text=String(value||'').trim();
  if(!text)return false;
-
  try{
   if(navigator.clipboard&&window.isSecureContext){
    await navigator.clipboard.writeText(text);
@@ -1225,7 +1086,6 @@ async function copyPaymentText(value){
    temporary.remove();
    if(!copied)throw new Error('No se pudo copiar');
   }
-
   $('paymentStatus').textContent='¡Copiado correctamente!';
   return true;
  }catch(error){
@@ -1238,16 +1098,12 @@ $('copyAccount').addEventListener('click',async()=>{
  const account=$('paymentAccount').textContent.trim();
  const button=$('copyAccount');
  const text=$('copyAccountText');
-
  const copied=await copyPaymentText(account);
-
  if(copied){
   button.classList.add('copied');
   text.textContent='¡Copiado!';
   showPaymentToast('¡Número de cuenta copiado!');
-
   if(navigator.vibrate)navigator.vibrate(80);
-
   clearTimeout(copyResetTimer);
   copyResetTimer=setTimeout(()=>{
    button.classList.remove('copied');
@@ -1266,10 +1122,7 @@ function formatSize(bytes){
 }
 
 function isAllowed(file){
- return !!file&&(
-  ['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)||
-  /\.(jpe?g|png|webp|pdf)$/i.test(file.name)
- );
+ return !!file&&(['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)||/\.(jpe?g|png|webp|pdf)$/i.test(file.name));
 }
 
 function showReceiptFile(file){
@@ -1278,13 +1131,11 @@ function showReceiptFile(file){
   clearReceipt();
   return false;
  }
-
  if(file.size>1500000){
   alert('El comprobante no puede superar 1.5 MB.');
   clearReceipt();
   return false;
  }
-
  receiptFile=file;
  $('fileStatus').textContent=file.name;
  $('previewName').textContent=file.name;
@@ -1295,7 +1146,6 @@ function showReceiptFile(file){
 }
 
 $('chooseButton').addEventListener('click',()=>receiptInput.click());
-
 receiptInput.addEventListener('change',()=>{
  const f=receiptInput.files&&receiptInput.files[0];
  if(f)showReceiptFile(f);
@@ -1308,34 +1158,22 @@ receiptInput.addEventListener('change',()=>{
   dropZone.classList.add('dragover');
  });
 });
-
 ['dragleave','drop'].forEach(t=>{
  dropZone.addEventListener(t,e=>{
   e.preventDefault();
   dropZone.classList.remove('dragover');
  });
 });
-
 dropZone.addEventListener('drop',e=>{
  const f=e.dataTransfer.files&&e.dataTransfer.files[0];
  if(!f)return;
-
- if(!isAllowed(f)){
-  alert('Formato de archivo no válido.');
-  return;
- }
-
- if(f.size>1500000){
-  alert('El comprobante no puede superar 1.5 MB.');
-  return;
- }
-
+ if(!isAllowed(f)){alert('Formato de archivo no válido.');return}
+ if(f.size>1500000){alert('El comprobante no puede superar 1.5 MB.');return}
  const dt=new DataTransfer();
  dt.items.add(f);
  receiptInput.files=dt.files;
  showReceiptFile(f);
 });
-
 $('removeFile').addEventListener('click',clearReceipt);
 
 function makeRequestId(){
@@ -1349,53 +1187,28 @@ function submitPurchase(){
  const file=receiptFile||receiptInput.files[0];
  const qty=quantity();
  const message=$('purchaseMessage');
-
  message.textContent='';
 
- if(!currentRaffle){
-  message.textContent='Selecciona una rifa primero.';
-  return;
- }
-
+ if(!currentRaffle){message.textContent='Selecciona una rifa primero.';return}
  if(!name||name.length<3||!phone||phone.replace(/\D/g,'').length<8){
   message.textContent='Escribe tu nombre completo y un teléfono válido.';
   return;
  }
-
- if(!qty){
-  message.textContent='Selecciona un paquete o indica una cantidad válida de al menos 2 boletos.';
-  return;
- }
-
- if(!selectedBank){
-  message.textContent='Selecciona un método de pago.';
-  return;
- }
-
+ if(!qty){message.textContent='Selecciona un paquete o indica una cantidad válida de al menos 2 boletos.';return}
+ if(!selectedBank){message.textContent='Selecciona un método de pago.';return}
  if(selectedBank.id!=='efectivo'&&(selectedBank.holder.startsWith('Agrega')||selectedBank.account.startsWith('Agrega'))){
   message.textContent='Este método de pago todavía no tiene sus datos bancarios configurados.';
   return;
  }
-
  if(!file||!isAllowed(file)||file.size>1500000){
   message.textContent='Adjunta un comprobante válido de máximo 1.5 MB.';
   return;
  }
-
- if(!$('acceptTerms').checked){
-  message.textContent='Debes confirmar tus datos.';
-  return;
- }
+ if(!$('acceptTerms').checked){message.textContent='Debes confirmar tus datos.';return}
 
  const fresh=getRaffles().find(r=>raffleId(r)===raffleId(currentRaffle));
-
- if(!fresh||!isActive(fresh)){
-  message.textContent='Esta rifa ya no está activa.';
-  return;
- }
-
+ if(!fresh||!isActive(fresh)){message.textContent='Esta rifa ya no está activa.';return}
  const available=availableNumbers(fresh);
-
  if(available.length<qty){
   message.textContent=isSoldOut(fresh)?'¡Esta rifa acaba de agotarse! Ya no acepta solicitudes.':'No quedan suficientes boletos disponibles. Selecciona una cantidad menor.';
   renderRaffles();
@@ -1406,33 +1219,26 @@ function submitPurchase(){
   const j=Math.floor(Math.random()*(i+1));
   [available[i],available[j]]=[available[j],available[i]];
  }
-
  const nums=available.slice(0,qty).sort((a,b)=>Number(a)-Number(b));
  const btn=$('submitButton');
-
  btn.disabled=true;
  btn.textContent='PROCESANDO SOLICITUD...';
 
  const reader=new FileReader();
-
  reader.onload=()=>{
   try{
    const finalRaffle=getRaffles().find(r=>raffleId(r)===raffleId(currentRaffle));
    const finalAvailable=finalRaffle?availableNumbers(finalRaffle):[];
-
    if(!finalRaffle||!isActive(finalRaffle)||nums.some(n=>!finalAvailable.includes(n))){
     throw new Error('Los boletos seleccionados ya fueron ocupados. Actualiza la página y vuelve a intentarlo.');
    }
 
    const requests=getRequests();
-
    const req={
     id:makeRequestId(),
     raffleId:raffleId(finalRaffle),
     raffleName:finalRaffle.name,
-    name,
-    phone,
-    email,
+    name,phone,email,
     bank:selectedBank.name,
     paymentMethod:selectedBank.id,
     paymentHolder:selectedBank.holder,
@@ -1446,13 +1252,10 @@ function submitPurchase(){
     status:'pending',
     createdAt:new Date().toISOString()
    };
-
    requests.unshift(req);
    write(KEYS.requests,requests);
    localStorage.setItem('rlrd_last_request_id',req.id);
-
    window.location.href='confirmacion.html?id='+encodeURIComponent(req.id);
-
   }catch(err){
    console.error(err);
    message.textContent=err.message||'No se pudo guardar la solicitud. Revisa el espacio disponible.';
@@ -1460,24 +1263,17 @@ function submitPurchase(){
    btn.textContent='ENVIAR SOLICITUD';
   }
  };
-
  reader.onerror=()=>{
   btn.disabled=false;
   btn.textContent='ENVIAR SOLICITUD';
   message.textContent='No se pudo leer el comprobante. Intenta nuevamente.';
  };
-
  reader.readAsDataURL(file);
 }
 
 function verifyTickets(){
  const term=$('verifyInput').value.trim().toLowerCase();
-
- if(!term){
-  alert('Escribe tu teléfono o boleto.');
-  return;
- }
-
+ if(!term){alert('Escribe tu teléfono o boleto.');return}
  const digits=term.replace(/\D/g,'');
  const requests=getRequests();
  const raffles=getRaffles();
@@ -1485,66 +1281,44 @@ function verifyTickets(){
  const matches=requests.filter(q=>{
   const phone=String(q.phone||'').replace(/\D/g,'');
   const phoneMatch=digits.length>=8&&phone.includes(digits);
-
   const id=String(q.raffleId??q.raffle_id??'');
   const raffle=raffles.find(r=>raffleId(r)===id);
-
   const ticketMatch=numbersInRequest(q).some(n=>{
    const raw=String(n??'').trim().toLowerCase();
-
    if(raw===term)return true;
    if(!raffle||!digits)return false;
-
    return normalizeNumber(n,raffle)===normalizeNumber(digits,raffle);
   });
-
   return phoneMatch||ticketMatch;
  });
 
  $('verifyResults').innerHTML=matches.length?matches.map(q=>{
   const status=String(q.status??q.estado??'pending').toLowerCase();
-
-  const statusLabels={
-   pending:'Pendiente de aprobación',
-   approved:'Aprobado',
-   confirmed:'Confirmado',
-   rejected:'Rechazado',
-   cancelled:'Cancelado'
-  };
-
+  const statusLabels={pending:'Pendiente de aprobación',approved:'Aprobado',confirmed:'Confirmado',rejected:'Rechazado',cancelled:'Cancelado'};
   const safeStatus=['pending','approved','confirmed','rejected','cancelled'].includes(status)?status:'pending';
-
   const tickets=numbersInRequest(q).map(n=>{
    const winning=isWinningTicket(q,n);
-
    return `<span class="verified-ticket ${winning?'winning':''}">
     <span>${winning?'🎉 ':''}${esc(n)}</span>
     ${winning?'<span class="winning-label">PREMIADO</span>':''}
    </span>`;
   }).join('');
 
-  return `
-   <div class="ticket-result">
+  return `<div class="ticket-result">
     <strong>${esc(q.raffleName||'Rifa')}</strong><br>
     Solicitud: ${esc(q.id||'—')}<br>
     Nombre: ${esc(q.name||'—')}<br>
     Método de pago: ${esc(q.bank||'—')}<br>
-
     <strong>Mis boletos:</strong>
-    <div class="verified-tickets">
-     ${tickets||'<span class="muted">No hay boletos registrados.</span>'}
-    </div>
-
+    <div class="verified-tickets">${tickets||'<span class="muted">No hay boletos registrados.</span>'}</div>
     Total: ${money(q.amount)}<br>
     <span class="status ${safeStatus} ticket-state">${statusLabels[safeStatus]}</span>
-   </div>
-  `;
+   </div>`;
  }).join(''):'<div class="empty">No encontramos solicitudes con esos datos.</div>';
 }
 
 function renderWinners(){
  const w=read(KEYS.winners,[]);
-
  const html=w.length?w.slice().reverse().map(x=>`
   <article class="winner">
    ${x.image?`<img src="${esc(x.image)}" alt="Ganador">`:`<div style="height:175px;display:grid;place-items:center;color:#d5a900;font-size:42px">★</div>`}
@@ -1554,7 +1328,6 @@ function renderWinners(){
    </div>
   </article>
  `).join(''):'<div class="empty">Aún no hay ganadores registrados.</div>';
-
  $('winnerList').innerHTML=html;
  $('winnerListPage').innerHTML=html;
 }
@@ -1562,33 +1335,23 @@ function renderWinners(){
 function refresh(){
  renderRaffles();
  renderWinners();
-
  if(currentRaffle&&$('checkout').classList.contains('show')){
   const fresh=getRaffles().find(r=>raffleId(r)===raffleId(currentRaffle));
-
   if(fresh){
    currentRaffle=fresh;
    $('checkoutInfo').textContent=`Cada boleto cuesta ${money(fresh.price)} · ${availableCount(fresh)} disponibles`;
-
    if(isSoldOut(fresh)){
     $('purchaseMessage').textContent='Esta rifa se ha agotado. No envíes una nueva solicitud.';
     $('submitButton').disabled=true;
    }
   }
  }
-
- if($('verify').classList.contains('show')&&$('verifyInput').value.trim()){
-  verifyTickets();
- }
+ if($('verify').classList.contains('show')&&$('verifyInput').value.trim())verifyTickets();
 }
 
 window.addEventListener('storage',refresh);
 window.addEventListener('focus',refresh);
-
-document.addEventListener('visibilitychange',()=>{
- if(!document.hidden)refresh();
-});
-
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 if(channel)channel.onmessage=refresh;
 
 renderRaffles();
