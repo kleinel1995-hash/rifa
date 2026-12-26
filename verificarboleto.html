@@ -23,7 +23,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -145,33 +144,139 @@ button{cursor:pointer}
   font-weight:800;
 }
 
+/* SELECTOR DORADO PERSONALIZADO */
+
 .select-wrap{
   position:relative;
   margin-bottom:19px;
 }
 
-select{
-  width:100%;
-  height:53px;
-  padding:0 42px 0 15px;
-  appearance:none;
-  border:1px solid #6b5010;
-  border-radius:12px;
-  outline:none;
-  background:#090909;
-  color:white;
-  font-size:14px;
-}
-
-.select-wrap:after{
-  content:"⌄";
+.native-select{
   position:absolute;
-  right:15px;
-  top:12px;
-  color:var(--gold);
-  font-size:23px;
+  width:1px;
+  height:1px;
+  opacity:0;
   pointer-events:none;
 }
+
+.raffle-trigger{
+  width:100%;
+  min-height:58px;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border:1px solid var(--gold);
+  border-radius:13px;
+  background:linear-gradient(135deg,#ffe66a,#e9a900);
+  color:#111;
+  font-size:15px;
+  font-weight:900;
+  text-align:left;
+  box-shadow:0 4px 16px #ffd21f20;
+  transition:.2s;
+}
+
+.raffle-trigger:active{
+  transform:scale(.99);
+}
+
+.raffle-trigger:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.raffle-arrow{
+  font-size:24px;
+  color:#171000;
+  transition:transform .2s;
+}
+
+.raffle-trigger.open .raffle-arrow{
+  transform:rotate(180deg);
+}
+
+.raffle-dropdown{
+  position:absolute;
+  top:calc(100% + 7px);
+  left:0;
+  right:0;
+  z-index:1000;
+  overflow:hidden;
+  border:1px solid #ffd21f;
+  border-radius:15px;
+  background:linear-gradient(145deg,#ffe66a,#e9a900);
+  box-shadow:0 12px 30px #000b;
+  animation:dropdownIn .18s ease;
+}
+
+.raffle-dropdown[hidden]{
+  display:none;
+}
+
+@keyframes dropdownIn{
+  from{
+    opacity:0;
+    transform:translateY(-6px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.raffle-option{
+  width:100%;
+  min-height:65px;
+  padding:15px 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border:0;
+  border-bottom:1px solid #b88b17;
+  background:transparent;
+  color:#111;
+  font-size:15px;
+  font-weight:900;
+  text-align:left;
+}
+
+.raffle-option:last-child{
+  border-bottom:0;
+}
+
+.raffle-option:active{
+  background:#d99b00;
+}
+
+.raffle-option.selected{
+  background:linear-gradient(135deg,#d99b00,#bd8100);
+  color:#fff;
+}
+
+.raffle-option.selected::after{
+  content:"✓";
+  width:25px;
+  height:25px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#171000;
+  color:#ffd21f;
+  font-size:15px;
+}
+
+.raffle-empty{
+  padding:18px;
+  color:#171000;
+  font-size:13px;
+  font-weight:800;
+  text-align:center;
+}
+
+/* BUSCADOR DE TEXTO */
 
 select:focus,
 .search-input:focus{
@@ -290,7 +395,7 @@ select:focus,
   font-weight:900;
 }
 
-/* TARJETA DE JUGADA */
+/* TARJETAS */
 
 .play-card{
   overflow:hidden;
@@ -430,7 +535,7 @@ select:focus,
   font-size:12px;
 }
 
-/* BOLETOS INDIVIDUALES */
+/* BOLETOS */
 
 .tickets-section{
   margin-top:22px;
@@ -572,7 +677,7 @@ select:focus,
   line-height:1.6;
 }
 
-/* PIE DE PÁGINA */
+/* PIE */
 
 .footer{
   margin-top:35px;
@@ -591,9 +696,7 @@ select:focus,
 @media(max-width:600px){
 
   .page{width:calc(100% - 22px)}
-
   .header{padding:13px 0}
-
   .brand-name{font-size:16px}
   .brand-subtitle{font-size:8px}
 
@@ -688,112 +791,97 @@ select:focus,
 
 <main class="page">
 
-  <!-- ENCABEZADO -->
+<header class="header">
+  <div class="brand">
+    <div class="brand-name">BELTRE<span>SOLUTION</span></div>
+    <div class="brand-subtitle">RIFAS EXCLUSIVAS</div>
+  </div>
+  <a class="home-button" href="index.html" aria-label="Inicio">⌂</a>
+</header>
 
-  <header class="header">
+<section class="hero">
+  <div class="hero-tag">✦ ÁREA DE PARTICIPANTES ✦</div>
+  <h1>Mis <span>boletos</span></h1>
+  <p>Consulta tus jugadas, verifica tus números y revisa el estado de tus participaciones.</p>
+</section>
 
-    <div class="brand">
-      <div class="brand-name">BELTRE<span>SOLUTION</span></div>
-      <div class="brand-subtitle">RIFAS EXCLUSIVAS</div>
+<section class="search-panel">
+
+  <label class="field-label" for="raffleTrigger">SELECCIONA LA RIFA</label>
+
+  <div class="select-wrap">
+
+    <select id="raffleSelect" required class="native-select" tabindex="-1" aria-hidden="true">
+      <option value="">Selecciona una rifa</option>
+    </select>
+
+    <button
+      type="button"
+      class="raffle-trigger"
+      id="raffleTrigger"
+      aria-expanded="false"
+      aria-controls="raffleDropdown"
+    >
+      <span id="raffleSelectedText">Selecciona una rifa</span>
+      <span class="raffle-arrow">⌄</span>
+    </button>
+
+    <div
+      class="raffle-dropdown"
+      id="raffleDropdown"
+      role="listbox"
+      aria-label="Lista de rifas"
+      hidden
+    ></div>
+
+  </div>
+
+  <label class="field-label" for="searchInput">
+    TELÉFONO, NÚMERO DE BOLETO O ENLACE
+  </label>
+
+  <div class="search-row">
+    <div class="input-wrap">
+      <input
+        class="search-input"
+        id="searchInput"
+        type="text"
+        autocomplete="off"
+        placeholder="Ej. 8090000000 o #025"
+      >
+      <button class="clear-button" id="clearButton" type="button" aria-label="Limpiar">×</button>
     </div>
 
-    <a class="home-button" href="index.html" aria-label="Inicio">⌂</a>
+    <button class="search-button" id="searchButton" type="button">
+      🔍 BUSCAR
+    </button>
+  </div>
 
-  </header>
-
-  <!-- PRESENTACIÓN -->
-
-  <section class="hero">
-
-    <div class="hero-tag">✦ ÁREA DE PARTICIPANTES ✦</div>
-
-    <h1>Mis <span>boletos</span></h1>
-
-    <p>
-      Consulta tus jugadas, verifica tus números y revisa
-      el estado de tus participaciones.
-    </p>
-
-  </section>
-
-  <!-- BUSCADOR -->
-
-  <section class="search-panel">
-
-    <label class="field-label" for="raffleSelect">
-      SELECCIONA LA RIFA
-    </label>
-
-    <div class="select-wrap">
-
-      <select id="raffleSelect" required>
-        <option value="">Cargando rifas...</option>
-      </select>
-
+  <div class="search-hint">
+    <span>ⓘ</span>
+    <div>
+      Selecciona primero la rifa que deseas consultar.
+      Busca con tu teléfono para ver todas tus jugadas
+      o escribe un número para consultar un boleto específico.
     </div>
+  </div>
 
-    <label class="field-label" for="searchInput">
-      TELÉFONO, NÚMERO DE BOLETO O ENLACE
-    </label>
+  <div class="message" id="message" role="status" aria-live="polite"></div>
 
-    <div class="search-row">
+</section>
 
-      <div class="input-wrap">
+<section id="result" aria-live="polite"></section>
 
-        <input
-          class="search-input"
-          id="searchInput"
-          type="text"
-          autocomplete="off"
-          placeholder="Ej. 8090000000 o #025"
-        >
-
-        <button
-          class="clear-button"
-          id="clearButton"
-          type="button"
-          aria-label="Limpiar"
-        >×</button>
-
-      </div>
-
-      <button class="search-button" id="searchButton" type="button">
-        🔍 BUSCAR
-      </button>
-
-    </div>
-
-    <div class="search-hint">
-      <span>ⓘ</span>
-      <div>
-        Selecciona primero la rifa que deseas consultar.
-        Busca con tu teléfono para ver todas tus jugadas
-        o escribe un número para consultar un boleto específico.
-      </div>
-    </div>
-
-    <div class="message" id="message" role="status" aria-live="polite"></div>
-
-  </section>
-
-  <!-- RESULTADOS -->
-
-  <section id="result" aria-live="polite"></section>
-
-  <!-- PIE DE PÁGINA -->
-
-  <footer class="footer">
-    <span>BELTRESOLUTION</span> · REPÚBLICA DOMINICANA
-  </footer>
+<footer class="footer">
+  <span>BELTRESOLUTION</span> · REPÚBLICA DOMINICANA
+</footer>
 
 </main>
 
 <script>
 'use strict';
 
-/* =====================================
-   CONFIGURACIÓN Y ALMACENAMIENTO
-===================================== */
+/* CONFIGURACIÓN */
 
 const KEYS = {
   raffles:'rlrd_raffles',
@@ -803,638 +891,469 @@ const KEYS = {
 const $ = id => document.getElementById(id);
 
 function read(key,fallback){
-
   try{
-
     const value = JSON.parse(localStorage.getItem(key));
-
     return value ?? fallback;
-
   }catch(error){
-
     return fallback;
-
   }
-
 }
 
 function getRaffles(){
-
   const data = read(KEYS.raffles,[]);
-
   return Array.isArray(data) ? data : [];
-
 }
 
 function getRequests(){
-
   const data = read(KEYS.requests,[]);
-
   return Array.isArray(data) ? data : [];
-
 }
 
-/* =====================================
-   SEGURIDAD Y FORMATO
-===================================== */
+/* SEGURIDAD Y FORMATO */
 
 function escapeHTML(value){
-
   return String(value ?? '').replace(/[&<>"']/g,char => ({
-
     '&':'&amp;',
     '<':'&lt;',
     '>':'&gt;',
     '"':'&quot;',
     "'":'&#39;'
-
   })[char]);
-
 }
 
 function normalizePhone(value){
-
   return String(value ?? '').replace(/\D/g,'');
-
 }
 
 function getTicketValue(ticket){
-
   if(ticket && typeof ticket === 'object'){
-
     return String(
       ticket.number ??
       ticket.numero ??
       ticket.id ??
       ''
     );
-
   }
-
   return String(ticket ?? '');
-
 }
 
 function formatDate(value){
-
   if(!value) return 'No disponible';
 
   const date = new Date(value);
 
   if(Number.isNaN(date.getTime())){
-
     return String(value);
-
   }
 
   return new Intl.DateTimeFormat('es-DO',{
-
     day:'numeric',
     month:'short',
     year:'numeric',
     hour:'numeric',
     minute:'2-digit'
-
   }).format(date);
-
 }
 
-/* =====================================
-   ESTADOS
-===================================== */
+/* SELECTOR PERSONALIZADO */
+
+function closeRaffleDropdown(){
+  $('raffleDropdown').hidden = true;
+  $('raffleTrigger').classList.remove('open');
+  $('raffleTrigger').setAttribute('aria-expanded','false');
+}
+
+function updateRaffleSelection(){
+  const select = $('raffleSelect');
+  const dropdown = $('raffleDropdown');
+  const raffles = getRaffles();
+
+  const selected = raffles.find(r =>
+    String(r.id) === String(select.value)
+  );
+
+  $('raffleSelectedText').textContent =
+    selected?.name || 'Selecciona una rifa';
+
+  dropdown.querySelectorAll('.raffle-option').forEach(item => {
+    const active = item.dataset.value === String(select.value);
+    item.classList.toggle('selected',active);
+    item.setAttribute('aria-selected',String(active));
+  });
+}
+
+function populateRaffles(){
+
+  const select = $('raffleSelect');
+  const trigger = $('raffleTrigger');
+  const dropdown = $('raffleDropdown');
+
+  const current = select.value;
+  const raffles = getRaffles();
+
+  select.innerHTML = '<option value="">Selecciona una rifa</option>';
+  dropdown.innerHTML = '';
+
+  raffles.forEach(raffle => {
+
+    const id = String(raffle.id);
+    const name = raffle.name || 'Rifa sin nombre';
+
+    const option = document.createElement('option');
+    option.value = id;
+    option.textContent = name;
+    select.appendChild(option);
+
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'raffle-option';
+    item.setAttribute('role','option');
+    item.dataset.value = id;
+    item.textContent = name;
+
+    item.addEventListener('click',() => {
+      select.value = id;
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      updateRaffleSelection();
+      closeRaffleDropdown();
+    });
+
+    dropdown.appendChild(item);
+  });
+
+  if(raffles.some(r => String(r.id) === current)){
+    select.value = current;
+  }
+
+  if(!raffles.length){
+    dropdown.innerHTML =
+      '<div class="raffle-empty">No hay rifas disponibles</div>';
+    $('raffleSelectedText').textContent = 'No hay rifas disponibles';
+    trigger.disabled = true;
+  }else{
+    trigger.disabled = false;
+    updateRaffleSelection();
+  }
+}
+
+$('raffleTrigger').addEventListener('click',() => {
+
+  const dropdown = $('raffleDropdown');
+  const willOpen = dropdown.hidden;
+
+  dropdown.hidden = !willOpen;
+  $('raffleTrigger').classList.toggle('open',willOpen);
+  $('raffleTrigger').setAttribute('aria-expanded',String(willOpen));
+
+});
+
+document.addEventListener('click',event => {
+  if(!event.target.closest('.select-wrap')){
+    closeRaffleDropdown();
+  }
+});
+
+document.addEventListener('keydown',event => {
+  if(event.key === 'Escape'){
+    closeRaffleDropdown();
+  }
+});
+
+/* ESTADOS */
 
 function getStatus(status){
 
   const value = String(status || 'pending').toLowerCase();
 
   const statuses = {
-
     approved:{
       label:'ACTIVA',
       ticket:'ADQUIRIDO',
       icon:'✓',
       css:'approved'
     },
-
     pending:{
       label:'PENDIENTE',
       ticket:'PENDIENTE',
       icon:'◷',
       css:'pending'
     },
-
     rejected:{
       label:'RECHAZADA',
       ticket:'RECHAZADO',
       icon:'!',
       css:'rejected'
     },
-
     cancelled:{
       label:'CANCELADA',
       ticket:'CANCELADO',
       icon:'!',
       css:'cancelled'
     }
-
   };
 
   return statuses[value] || {
-
     label:value.toUpperCase(),
     ticket:value.toUpperCase(),
     icon:'◷',
     css:'pending'
-
   };
-
 }
 
-/* =====================================
-   RIFAS
-===================================== */
+/* RIFAS */
 
 function raffleFor(request){
-
   return getRaffles().find(raffle =>
-
     String(raffle.id) === String(request.raffleId)
-
   );
-
 }
 
-/* CARGAR RIFAS EN EL SELECTOR */
-
-function populateRaffles(){
-
-  const select = $('raffleSelect');
-
-  const current = select.value;
-
-  const raffles = getRaffles();
-
-  select.innerHTML =
-
-    '<option value="">Selecciona una rifa</option>' +
-
-    raffles.map(raffle => `
-
-      <option value="${escapeHTML(raffle.id)}">
-
-        ${escapeHTML(raffle.name || 'Rifa sin nombre')}
-
-      </option>
-
-    `).join('');
-
-  // CONSERVAR LA RIFA SELECCIONADA
-
-  if(raffles.some(raffle =>
-
-    String(raffle.id) === current
-
-  )){
-
-    select.value = current;
-
-  }
-
-  // SI NO HAY RIFAS
-
-  if(!raffles.length){
-
-    select.innerHTML =
-      '<option value="">No hay rifas disponibles</option>';
-
-  }
-
-}
-
-/* =====================================
-   MENSAJES
-===================================== */
+/* MENSAJES */
 
 function showMessage(text){
-
   const message = $('message');
-
   message.textContent = text;
-
   message.classList.add('show');
-
 }
 
 function clearMessage(){
-
   const message = $('message');
-
   message.textContent = '';
-
   message.classList.remove('show');
-
 }
 
 function showNoResults(text){
-
   $('result').innerHTML = `
-
     <div class="no-result">
-
       <div class="no-result-icon">🔎</div>
-
       <strong>No encontramos resultados</strong>
-
       <p>${escapeHTML(text)}</p>
-
     </div>
-
   `;
-
 }
 
-/* =====================================
-   ESTADO VISUAL
-===================================== */
+/* ESTADO VISUAL */
 
 function statusMarkup(status){
-
   const data = getStatus(status);
 
   return `
-
     <div class="status ${data.css}">
-
       ${data.icon} ${data.label}
-
     </div>
-
   `;
-
 }
 
-/* =====================================
-   BOLETOS INDIVIDUALES
-===================================== */
+/* BOLETOS */
 
 function renderTicket(number,status){
-
   const data = getStatus(status);
 
   return `
-
     <div class="ticket-item ${data.css}">
-
       <strong>${escapeHTML(number)}</strong>
-
       <small>${data.icon} ${data.ticket}</small>
-
     </div>
-
   `;
-
 }
 
-/* =====================================
-   TARJETA DE JUGADA
-===================================== */
+/* TARJETA DE JUGADA */
 
 function renderRequest(request){
 
   const raffle = raffleFor(request);
 
   const raffleName =
-
     request.raffleName ||
-
     raffle?.name ||
-
     'Rifa';
 
   const image =
-
     raffle?.image ||
-
     request.raffleImage ||
-
     '';
 
   const phone = normalizePhone(request.phone);
 
   const maskedPhone = phone.length >= 4
-
     ? '******' + phone.slice(-4)
-
     : phone || 'No disponible';
 
   const numbers = Array.isArray(request.numbers)
-
     ? request.numbers
-
     : [];
 
   const order =
-
     request.orderNumber ||
-
     request.order ||
-
     request.id ||
-
     '—';
 
   const email = request.email || 'No disponible';
 
   const imageMarkup = image
-
     ? `
-
       <img
-
         class="vehicle-image"
-
         src="${escapeHTML(image)}"
-
         alt="${escapeHTML(raffleName)}"
-
         onerror="this.outerHTML='<div class=&quot;vehicle-placeholder&quot;>🚘</div>'"
-
       >
-
     `
-
     : `
-
       <div class="vehicle-placeholder">🚘</div>
-
     `;
 
   const ticketsMarkup = numbers.length
-
     ? numbers.map(number =>
-
-        renderTicket(
-
-          getTicketValue(number),
-
-          request.status
-
-        )
-
+        renderTicket(getTicketValue(number),request.status)
       ).join('')
-
     : `
-
       <div class="no-tickets">
-
         Esta jugada no tiene boletos registrados.
-
       </div>
-
     `;
 
   return `
-
     <article class="play-card">
 
       <div class="play-header">
-
         <div class="play-title">
-
           <small>Tu participación</small>
-
           <strong>${escapeHTML(raffleName)}</strong>
-
         </div>
-
         ${statusMarkup(request.status)}
-
       </div>
 
       <div class="play-body">
 
         <div class="vehicle-area">
 
-          <div>
-            ${imageMarkup}
-          </div>
+          <div>${imageMarkup}</div>
 
           <div class="details">
 
             <div class="detail">
-
               <div class="detail-icon">🧾</div>
-
               <div class="detail-text">
-
                 <small>Número de orden</small>
-
                 <strong>#${escapeHTML(order)}</strong>
-
               </div>
-
             </div>
 
             <div class="detail">
-
               <div class="detail-icon">👤</div>
-
               <div class="detail-text">
-
                 <small>Participante</small>
-
                 <strong>${escapeHTML(request.name || 'No disponible')}</strong>
-
               </div>
-
             </div>
 
             <div class="detail">
-
               <div class="detail-icon">☎</div>
-
               <div class="detail-text">
-
                 <small>Teléfono</small>
-
                 <strong>${escapeHTML(maskedPhone)}</strong>
-
               </div>
-
             </div>
 
             <div class="detail">
-
               <div class="detail-icon">✉</div>
-
               <div class="detail-text">
-
                 <small>Correo</small>
-
                 <strong>${escapeHTML(email)}</strong>
-
               </div>
-
             </div>
 
           </div>
-
         </div>
 
         <div class="tickets-section">
 
           <div class="tickets-heading">
-
             <strong>🎟 TUS BOLETOS</strong>
-
             <span>${numbers.length} número(s)</span>
-
           </div>
 
           <div class="ticket-grid">
-
             ${ticketsMarkup}
-
           </div>
 
         </div>
-
       </div>
 
       <div class="play-footer">
-
         <span>Fecha de registro</span>
-
         <strong>${escapeHTML(formatDate(request.createdAt))}</strong>
-
       </div>
 
     </article>
-
   `;
-
 }
 
-/* =====================================
-   IDENTIFICAR ENLACES
-===================================== */
+/* IDENTIFICAR ENLACES */
 
 function extractRequestId(raw){
 
   let id = '';
 
   try{
-
     const url = new URL(raw,window.location.href);
-
     id =
-
       url.searchParams.get('id') ||
-
       url.searchParams.get('request') ||
-
       '';
-
-  }catch(error){
-
-    // Se interpreta como búsqueda normal.
-
-  }
+  }catch(error){}
 
   if(!id && /^(REQ-|ORD-)/i.test(raw)){
-
     id = raw;
-
   }
 
   return id;
-
 }
 
-/* =====================================
-   BÚSQUEDA PRINCIPAL
-===================================== */
+/* BÚSQUEDA PRINCIPAL */
 
 function search(){
 
   clearMessage();
 
   const raw = $('searchInput').value.trim();
-
   const raffleId = $('raffleSelect').value;
-
-  // LIMPIAR RESULTADOS ANTERIORES
 
   $('result').innerHTML = '';
 
-  // 1. LA RIFA ES OBLIGATORIA
-
   if(!raffleId){
-
-    showMessage(
-      '⚠️ Primero debes seleccionar la rifa que deseas consultar.'
-    );
-
-    $('raffleSelect').focus();
-
+    showMessage('⚠️ Primero debes seleccionar la rifa que deseas consultar.');
+    $('raffleTrigger').focus();
     return;
-
   }
-
-  // 2. VALIDAR EL TEXTO DE BÚSQUEDA
 
   if(!raw){
-
-    showMessage(
-      'Escribe tu teléfono, número de boleto o pega el enlace de tu jugada.'
-    );
-
+    showMessage('Escribe tu teléfono, número de boleto o pega el enlace de tu jugada.');
     $('searchInput').focus();
-
     return;
-
   }
 
-  // 3. VERIFICAR QUE LA RIFA EXISTA
-
   const selectedRaffle = getRaffles().find(raffle =>
-
     String(raffle.id) === String(raffleId)
-
   );
 
   if(!selectedRaffle){
-
-    showMessage(
-      'La rifa seleccionada ya no está disponible. Selecciona otra rifa.'
-    );
-
+    showMessage('La rifa seleccionada ya no está disponible. Selecciona otra rifa.');
     populateRaffles();
-
     return;
-
   }
-
-  // 4. OBTENER SOLICITUDES
 
   const requests = getRequests();
 
   if(!requests.length){
-
-    showNoResults(
-      'Todavía no hay solicitudes registradas.'
-    );
-
+    showNoResults('Todavía no hay solicitudes registradas.');
     return;
-
   }
 
-  // 5. IDENTIFICAR TIPO DE BÚSQUEDA
-
   const linkId = extractRequestId(raw);
-
   const digits = normalizePhone(raw);
-
   const isPhone = digits.length >= 8;
 
   const exactTicket = raw
@@ -1442,227 +1361,120 @@ function search(){
     .trim()
     .toLowerCase();
 
-  // 6. FILTRAR PRIMERO POR LA RIFA SELECCIONADA
-
   const raffleRequests = requests.filter(request =>
-
     String(request.raffleId) === String(raffleId)
-
   );
 
   let matches = [];
 
-  // =====================================
-  // BÚSQUEDA POR ENLACE O ID
-  // =====================================
-
   if(linkId){
 
     matches = raffleRequests.filter(request =>
-
-      String(request.id).toLowerCase() ===
-      linkId.toLowerCase()
-
+      String(request.id).toLowerCase() === linkId.toLowerCase()
     );
 
-  }
-
-  // =====================================
-  // BÚSQUEDA POR TELÉFONO
-  // =====================================
-
-  else if(isPhone){
+  }else if(isPhone){
 
     matches = raffleRequests.filter(request =>
-
       normalizePhone(request.phone) === digits
-
     );
 
-  }
-
-  // =====================================
-  // BÚSQUEDA POR NÚMERO DE BOLETO
-  // =====================================
-
-  else{
+  }else{
 
     matches = raffleRequests.filter(request => {
 
       const numbers = Array.isArray(request.numbers)
-
         ? request.numbers
-
         : [];
 
       return numbers.some(number =>
-
-        getTicketValue(number)
-          .trim()
-          .toLowerCase() === exactTicket
-
+        getTicketValue(number).trim().toLowerCase() === exactTicket
       );
 
     });
 
   }
 
-  // =====================================
-  // SI NO EXISTEN RESULTADOS
-  // =====================================
-
   if(!matches.length){
 
     if(linkId){
-
-      showNoResults(
-        'Este enlace no pertenece a la rifa seleccionada o la solicitud no existe.'
-      );
-
+      showNoResults('Este enlace no pertenece a la rifa seleccionada o la solicitud no existe.');
     }else if(isPhone){
-
-      showNoResults(
-        'No encontramos jugadas registradas con este teléfono en la rifa seleccionada.'
-      );
-
+      showNoResults('No encontramos jugadas registradas con este teléfono en la rifa seleccionada.');
     }else{
-
-      showNoResults(
-        'Este número de boleto no pertenece a la rifa seleccionada o no está registrado.'
-      );
-
+      showNoResults('Este número de boleto no pertenece a la rifa seleccionada o no está registrado.');
     }
 
     return;
-
   }
 
-  // =====================================
-  // POR TELÉFONO:
-  // MOSTRAR TODAS LAS JUGADAS Y BOLETOS
-  // =====================================
-
-  // No se filtran los números.
-  // Cada solicitud conserva todos sus boletos.
-
-  // =====================================
-  // POR BOLETO:
-  // MOSTRAR SOLAMENTE EL NÚMERO BUSCADO
-  // =====================================
+  /* POR NÚMERO: MOSTRAR SOLO ESE BOLETO */
 
   if(!linkId && !isPhone){
 
     matches = matches.map(request => {
 
       const numbers = Array.isArray(request.numbers)
-
         ? request.numbers
-
         : [];
 
       return {
-
         ...request,
-
         numbers:numbers.filter(number =>
-
-          getTicketValue(number)
-            .trim()
-            .toLowerCase() === exactTicket
-
+          getTicketValue(number).trim().toLowerCase() === exactTicket
         )
-
       };
 
     });
 
   }
 
-  // =====================================
-  // MOSTRAR RESULTADOS
-  // =====================================
-
   $('result').innerHTML = `
-
     <div class="results-title">
-
       <h2>Resultados de tu búsqueda</h2>
-
-      <span class="results-count">
-
-        ${matches.length} jugada(s)
-
-      </span>
-
+      <span class="results-count">${matches.length} jugada(s)</span>
     </div>
 
     ${matches.map(renderRequest).join('')}
-
   `;
 
   $('result').scrollIntoView({
-
     behavior:'smooth',
-
     block:'start'
-
   });
 
 }
 
-/* =====================================
-   EVENTOS
-===================================== */
-
-// BOTÓN BUSCAR
+/* EVENTOS */
 
 $('searchButton').addEventListener('click',search);
 
-// BUSCAR AL PRESIONAR ENTER
-
 $('searchInput').addEventListener('keydown',event => {
-
   if(event.key === 'Enter'){
-
     search();
-
   }
-
 });
-
-// LIMPIAR BÚSQUEDA
 
 $('clearButton').addEventListener('click',() => {
-
   $('searchInput').value = '';
-
   $('result').innerHTML = '';
-
   clearMessage();
-
   $('searchInput').focus();
-
 });
-
-// CAMBIAR DE RIFA
 
 $('raffleSelect').addEventListener('change',() => {
 
+  updateRaffleSelection();
   clearMessage();
-
   $('result').innerHTML = '';
 
   if($('searchInput').value.trim()){
-
     search();
-
   }
 
 });
 
-/* =====================================
-   ACTUALIZAR DESDE OTRA PESTAÑA
-===================================== */
+/* ACTUALIZAR DESDE OTRA PESTAÑA */
 
 window.addEventListener('storage',event => {
 
@@ -1672,21 +1484,22 @@ window.addEventListener('storage',event => {
     event.key === null
   ){
 
+    const previousRaffle = $('raffleSelect').value;
+
     populateRaffles();
 
-    if($('searchInput').value.trim()){
-
+    if(
+      previousRaffle &&
+      $('searchInput').value.trim()
+    ){
       search();
-
     }
 
   }
 
 });
 
-/* =====================================
-   ACTUALIZAR AL REGRESAR A LA PÁGINA
-===================================== */
+/* ACTUALIZAR AL REGRESAR */
 
 window.addEventListener('focus',() => {
 
@@ -1698,43 +1511,32 @@ window.addEventListener('focus',() => {
     previousRaffle &&
     $('searchInput').value.trim()
   ){
-
     search();
-
   }
 
 });
 
-/* =====================================
-   INICIALIZACIÓN
-===================================== */
+/* INICIALIZACIÓN */
 
 populateRaffles();
 
-/* =====================================
-   ABRIR JUGADA DESDE ENLACE
-===================================== */
+/* ABRIR JUGADA DESDE ENLACE */
 
 const params = new URLSearchParams(window.location.search);
 
 const requestId =
-
   params.get('id') ||
-
   params.get('request');
 
 if(requestId){
 
   $('searchInput').value = requestId;
 
-  // La búsqueda exigirá seleccionar primero la rifa.
-
   showMessage(
     'Selecciona la rifa correspondiente a tu solicitud y presiona BUSCAR.'
   );
 
 }
-
 </script>
 
 </body>
