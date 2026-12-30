@@ -296,7 +296,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .tickets-panel{padding:15px 10px}
 .tickets-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
 
-/* BOLETOS CON ACTIVE ANIMADO */
+/* BOLETOS: ESTILO MORADO CON BORDE DORADO BRILLANTE */
 .raffle-ticket{
  position:relative;isolation:isolate;min-width:0;min-height:82px;
  display:grid;grid-template-columns:35% 1fr;align-items:center;
@@ -323,13 +323,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 .raffle-ticket.selected{
  transform:translateY(-3px) scale(1.025);
- filter:drop-shadow(0 0 8px #fff18b) drop-shadow(0 0 12px #ffb700);
+ background:linear-gradient(145deg,#a000ff 0%,#7200bd 35%,#3c006d 75%,#19002e 100%);
+ filter:drop-shadow(0 0 5px #d78aff)
+        drop-shadow(0 0 12px #a000ff)
+        drop-shadow(0 0 18px #ffcc22);
  animation:ticketActive .45s ease-out
 }
 .raffle-ticket.selected:before{
- border-color:#fff6a3;
- box-shadow:inset 0 0 10px #ffdb4a,0 0 9px #ffdb4a;
- animation:ticketBorder 1.5s ease-in-out infinite
+ border:2px solid #ffe66b;
+ box-shadow:inset 0 0 10px #d78aff,
+ inset 0 0 18px #8300ff,
+ 0 0 8px #ffe66b,0 0 15px #ffb700;
+ animation:ticketBorder 1.2s ease-in-out infinite
 }
 .raffle-ticket.selected:after{
  animation:ticketShine 1.5s ease-in-out infinite
@@ -349,10 +354,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 .raffle-ticket-word{margin-top:3px;color:#fff;font-size:14px;font-weight:1000;font-style:italic}
 .raffle-ticket.selected .raffle-ticket-number{
- color:#fff4a0;text-shadow:0 0 7px #ffd21f,0 0 16px #ffb700,2px 3px 2px #000
+ color:#fff;
+ text-shadow:0 0 5px #fff,0 0 10px #d78aff,
+ 0 0 18px #a000ff,2px 3px 2px #000
 }
 .raffle-ticket.selected .raffle-ticket-icon{
- color:#fff4a0;text-shadow:0 0 12px #ffd21f
+ color:#ffe66b;
+ text-shadow:0 0 7px #ffe66b,0 0 15px #a000ff
 }
 @keyframes ticketActive{
  0%{transform:scale(.88) translateY(5px)}
@@ -360,8 +368,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
  100%{transform:scale(1.025) translateY(-3px)}
 }
 @keyframes ticketBorder{
- 0%,100%{border-color:#f8c52c}
- 50%{border-color:#fff8b5}
+ 0%,100%{
+  border-color:#ffe66b;
+  box-shadow:inset 0 0 8px #a000ff,
+  0 0 7px #ffd21f,0 0 12px #a000ff
+ }
+ 50%{
+  border-color:#fff;
+  box-shadow:inset 0 0 15px #d78aff,
+  0 0 12px #fff,0 0 22px #a000ff,0 0 30px #ffd21f
+ }
 }
 @keyframes ticketShine{
  0%{left:-110%}
