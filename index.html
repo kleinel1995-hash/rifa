@@ -336,9 +336,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  0 0 8px #ffe66b,0 0 15px #ffb700;
  animation:ticketBorder 1.2s ease-in-out infinite
 }
-.raffle-ticket.selected:after{
- animation:ticketShine 1.5s ease-in-out infinite
-}
+.raffle-ticket.selected:after{animation:ticketShine 1.5s ease-in-out infinite}
 .raffle-ticket-icon{
  z-index:3;height:65%;display:flex;align-items:center;justify-content:center;
  border-right:2px solid #e5b52a;color:#ffd52e;font-size:30px;
@@ -359,8 +357,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  0 0 18px #a000ff,2px 3px 2px #000
 }
 .raffle-ticket.selected .raffle-ticket-icon{
- color:#ffe66b;
- text-shadow:0 0 7px #ffe66b,0 0 15px #a000ff
+ color:#ffe66b;text-shadow:0 0 7px #ffe66b,0 0 15px #a000ff
 }
 @keyframes ticketActive{
  0%{transform:scale(.88) translateY(5px)}
@@ -368,21 +365,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
  100%{transform:scale(1.025) translateY(-3px)}
 }
 @keyframes ticketBorder{
- 0%,100%{
-  border-color:#ffe66b;
-  box-shadow:inset 0 0 8px #a000ff,
-  0 0 7px #ffd21f,0 0 12px #a000ff
- }
- 50%{
-  border-color:#fff;
-  box-shadow:inset 0 0 15px #d78aff,
-  0 0 12px #fff,0 0 22px #a000ff,0 0 30px #ffd21f
- }
+ 0%,100%{border-color:#ffe66b;box-shadow:inset 0 0 8px #a000ff,0 0 7px #ffd21f,0 0 12px #a000ff}
+ 50%{border-color:#fff;box-shadow:inset 0 0 15px #d78aff,0 0 12px #fff,0 0 22px #a000ff,0 0 30px #ffd21f}
 }
-@keyframes ticketShine{
- 0%{left:-110%}
- 65%,100%{left:150%}
-}
+@keyframes ticketShine{0%{left:-110%}65%,100%{left:150%}}
 
 .free-box{display:none;margin-top:13px;padding:14px;border:1px solid #b78318;border-radius:15px;background:#101010}
 .free-box.show{display:block}
@@ -937,6 +923,23 @@ function renderRaffles(){
   const special=Array.isArray(r.specialNumbers)?r.specialNumbers:[];
   const sold=isSoldOut(r);
 
+  // Mostrar el aviso solamente cuando la fecha está pendiente.
+  const drawDate=String(r.drawDate||'').trim();
+  const normalizedDate=drawDate.toLowerCase();
+  const pendingDate=[
+   '',
+   'fecha pendiente',
+   'pendiente',
+   'por anunciar',
+   'por definir'
+  ].includes(normalizedDate);
+
+  const dateMessage=pendingDate
+   ? `<div class="date-description">
+       La fecha del sorteo será publicada cuando se complete el 75% de los boletos vendidos.
+      </div>`
+   : '';
+
   return `<article class="raffle ${sold?'is-sold-out':''}">
    <div class="cover-wrap">
     <img class="cover" src="${esc(r.image||'')}" alt="${esc(r.name||'Rifa')}" onerror="this.style.display='none'">
@@ -968,8 +971,8 @@ function renderRaffles(){
      <div class="date-icon">📅</div>
      <div>
       <div class="date-label">FECHA DEL SORTEO</div>
-      <div class="date-value">${esc(r.drawDate||'FECHA PENDIENTE')}</div>
-      <div class="date-description">${sold?'Esta rifa ya no acepta nuevas solicitudes.':'La fecha será anunciada próximamente.'}</div>
+      <div class="date-value">${esc(drawDate||'FECHA PENDIENTE')}</div>
+      ${dateMessage}
      </div>
     </div>
     ${sold?'<button class="goldbtn" disabled>AGOTADO</button>':`<button class="goldbtn" onclick="openCheckout('${encodeURIComponent(raffleId(r))}')">PARTICIPAR →</button>`}
